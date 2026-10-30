@@ -28,15 +28,6 @@ import java.util.Observable;
 import java.util.Observer;
 
 
-
-
-/*
-
-
-- onWindowClose(): void
-*/
-
-
 public class ReversiView extends Application implements Observer {
 	// TODO
 	
@@ -47,6 +38,11 @@ public class ReversiView extends Application implements Observer {
 		BorderPane borderLayout = new BorderPane(); // layout with borderpane
 		
 		Scene scene = new Scene(borderLayout, 900, 400); // Will need to remove the hard coded values
+		
+		// Call createBoard to create board
+		
+		// Add the board to the center of boarder pane
+		
 		programStage.setScene(scene); // Set scene to stage
 		programStage.show(); // Show stage
 		
@@ -57,6 +53,11 @@ public class ReversiView extends Application implements Observer {
 	}
 	
 	private GridPane createBoard() {
+		
+		GridPane gameGrid = new GridPane();
+		
+		// Constrain the board to be 8x8
+	//	gameGrid.
 		
 		return null; // stub
 	}
