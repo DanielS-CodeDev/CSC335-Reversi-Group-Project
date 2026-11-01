@@ -14,6 +14,8 @@ import java.util.ArrayList;
  * save and load the state of the game. Loading happens automatically when a
  * model is created if the file save_game.dat exists, otherwise a new game of
  * Reversi is created
+ * 
+ * @author Kevin Arguelles
  */
 public class ReversiModel {
 	/**
@@ -249,7 +251,8 @@ public class ReversiModel {
 	public void placePiece(int row, int col) {
 		Piece playerPiece = isHumanTurn() ? Piece.WHITE : Piece.BLACK;
 		Piece enemyPiece = isHumanTurn() ? Piece.BLACK : Piece.WHITE;
-		setPiece(playerPiece, row, col);
+		if (!board.isOutOfBounds(row, col))
+			setPiece(playerPiece, row, col);
 		for (int[] dir : GRID_DIRECTIONS) {
 			int i = row + dir[0];
 			int j = col + dir[1];
@@ -276,7 +279,6 @@ public class ReversiModel {
 				// Move back to the start of the line but one position forward
 				i = row + dir[0];
 				j = col + dir[1];
-				System.out.println(i+ " "+j);
 				// Flip pieces now that we know the move is valid
 				for (int n = 0; n < piecesCaptured; n++) {
 					setPiece(playerPiece, i, j);
@@ -331,6 +333,7 @@ public class ReversiModel {
 	/**
 	 * Returning the winning player Piece color.
 	 * 
+	 * @author Kevin Arguelles
 	 * @return the winning player
 	 */
 	public Piece winner() {

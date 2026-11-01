@@ -60,6 +60,15 @@ public class ReversiBoard implements Serializable {
 		return isHumanTurn;
 	}
 	
+	/**
+	 * Returns true if the index (i, j) is out of the bounds of the Reversi
+	 * board, otherwise false.
+	 * 
+	 * @author Kevin Arguelles
+	 * @param i the row index
+	 * @param j the column index
+	 * @return ture if the index (i, j) is out of bounds
+	 */
 	public boolean isOutOfBounds(int i, int j) {
 		return i > 7 || i < 0 || j > 7 || j < 0;
 	}
@@ -110,8 +119,7 @@ public class ReversiBoard implements Serializable {
 	
 	/**
 	 * Loads the board from the file save_game.dat and returns true if the load
-	 * succeeds. If the file doesn't exist, false is returned. If the load
-	 * fails, a stack trace will be printed and false is returned.
+	 * succeeds. If the file doesn't exist, false is returned.
 	 * 
 	 * @author Kevin Arguelles
 	 * @throws IOException raised if a file doesn't exist after the constructor
@@ -133,8 +141,7 @@ public class ReversiBoard implements Serializable {
 	}
 	
 	/**
-	 * Saves the board from the file save_game.dat. If the save fails a stack
-	 * trace will be printed and nothing will happen.
+	 * Saves the board to the file save_game.dat.
 	 * 
 	 * @author Kevin Arguelles
 	 * @throws IOException if there is an issue saving the game state
