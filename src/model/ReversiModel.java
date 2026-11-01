@@ -5,6 +5,7 @@
 package model;
 
 import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
 
 /**
@@ -55,8 +56,12 @@ public class ReversiModel {
 	 * Initializes the model by setting up the ReversiBoard.
 	 * 
 	 * @author Kevin Arguelles
+	 * @throws IOException raised if a file doesn't exist after the constructor
+	 * determines it exists or some other unknown IO issue.
+	 * @throws ClassNotFoundException should not be raised under normal
+	 * circumstances
 	 */
-	public ReversiModel() {
+	public ReversiModel() throws IOException, ClassNotFoundException {
 		board = new ReversiBoard();
 		boolean noPreviousSave = !board.load();
 		if (noPreviousSave) {
@@ -72,8 +77,9 @@ public class ReversiModel {
 	 * the relative directory the program is running 
 	 * 
 	 * @author Kevin Arguelles
+	 * @throws IOException if there is an issue saving the game state
 	 */
-	public void save() {
+	public void save() throws IOException {
 		board.save();
 	}
 	
@@ -346,53 +352,6 @@ public class ReversiModel {
 		} else {
 			throw new IllegalStateException("Expected seperate check for tie. "
 					+ "Please handle ties with isTie().");
-		}
-	}
-	public static void main() {
-		ReversiModel rm = new ReversiModel();
-		for (int i = 0; i < 4; i++) {
-			for (int j = 0; j < 8; j++) {
-				rm.setPiece(Piece.BLACK,i,j);
-				rm.setPiece(Piece.WHITE,i+4,j);
-			}
-		}
-		
-		rm.setPiece(Piece.BLACK, 6, 6);
-		rm.printGrid();
-		if (rm.isTie()) {
-			
-		} else {
-			System.out.println(rm.winner().name());
-		}
-	}
-	/**
-	 * Prints the text version of the Reversi board
-	 * 
-	 * @author Kevin Arguelles
-	 */
-	public void printGrid() {
-		ArrayList<int[]> spots = getValidSpots();
-		System.out.println("  0 1 2 3 4 5 6 7");
-		for (int i = 0; i < 8; i++) {
-			System.out.print(i + " ");
-			for (int j = 0; j < 8; j++) {
-				boolean validSpot = false;
-				
-				for (int[] spot : spots) {
-					if (spot[0] == i && spot[1] == j) {
-						validSpot = true;
-					}
-				}
-				
-				if (validSpot)
-					System.out.print("*");
-				else
-					System.out.print(board.pieceAt(i, j));
-				if (j != 7)
-					System.out.print(" ");
-				else
-					System.out.print("\n");
-			}
 		}
 	}
 }
