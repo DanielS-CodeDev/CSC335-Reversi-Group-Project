@@ -1,5 +1,5 @@
 /*
- * File: ReversiModel.java
+ * File: ReversiTests.java
  * Author: Kevin Arguelles, Daniel Shapiro
  */
 package tests;
