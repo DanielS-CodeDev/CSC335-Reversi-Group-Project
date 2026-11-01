@@ -114,44 +114,35 @@ public class ReversiBoard implements Serializable {
 	 * fails, a stack trace will be printed and false is returned.
 	 * 
 	 * @author Kevin Arguelles
+	 * @throws IOException raised if a file doesn't exist after the constructor
+	 * determines it exists or some other unknown IO issue.
+	 * @throws ClassNotFoundException should not be raised under normal
+	 * circumstances
 	 */
-	public boolean load() {
+	public boolean load() throws ClassNotFoundException, IOException {
 		File file = new File("save_game.dat");
 		if (!file.exists())
 			return false;
 		
-		try {
-			FileInputStream loadFile = new FileInputStream(file);
-			ObjectInputStream in = new ObjectInputStream(loadFile);
-			ReversiBoard board = (ReversiBoard) in.readObject();
-			in.close();
-			grid = board.grid;
-			return true;
-			
-		} catch (IOException e) {
-			e.printStackTrace();
-			
-		} catch (ClassNotFoundException e) { // Should never happen
-			e.printStackTrace();
-		}
-		return false;
+		FileInputStream loadFile = new FileInputStream(file);
+		ObjectInputStream in = new ObjectInputStream(loadFile);
+		ReversiBoard board = (ReversiBoard) in.readObject();
+		in.close();
+		grid = board.grid;
+		return true;
 	}
 	
 	/**
 	 * Saves the board from the file save_game.dat. If the save fails a stack
 	 * trace will be printed and nothing will happen.
 	 * 
-	 * @Author Kevin Arguelles
+	 * @author Kevin Arguelles
+	 * @throws IOException if there is an issue saving the game state
 	 */
-	public void save(){
-		try {
-			FileOutputStream file = new FileOutputStream("save_game.dat");
-			ObjectOutputStream out = new ObjectOutputStream(file);
-			out.writeObject(this);
-			out.close();
-			
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
+	public void save() throws IOException{
+		FileOutputStream file = new FileOutputStream("save_game.dat");
+		ObjectOutputStream out = new ObjectOutputStream(file);
+		out.writeObject(this);
+		out.close();
 	}
 }
