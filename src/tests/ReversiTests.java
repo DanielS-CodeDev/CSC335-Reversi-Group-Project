@@ -1,8 +1,11 @@
+/*
+ * File: ReversiModel.java
+ * Author: Kevin Arguelles, Daniel Shapiro
+ */
 package tests;
 
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.fail;
-import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertEquals;
 
 import java.io.File;
@@ -15,7 +18,19 @@ import model.ReversiBoard;
 import model.ReversiModel;
 import model.ReversiModel.Piece;
 
+/**
+ * Provides 100% branch coverage for the ReversiBoard, ReversiModel, and
+ * ReversiController.
+ * 
+ * @author Kevin Arguelles
+ * @author Daniel Shapiro
+ */
 public class ReversiTests {
+	/**
+	 * Tests the normal cases for usage of the ReversiBoard.
+	 * 
+	 * @author Kevin Arguelles
+	 */
 	@Test
 	public void test_ReversiBoard_normalCases() {
 		ReversiBoard board = new ReversiBoard();
@@ -48,6 +63,15 @@ public class ReversiTests {
 		assertEquals(' ', board.pieceAt(1, 4));
 		assertEquals(' ', board.pieceAt(4, 6));
 	}
+	/**
+	 * Tests the load/save functionality of the ReversiBoard.
+	 * 
+	 * @author Kevin Arguelles
+	 * @throws IOException should not be raised under normal conditions.
+	 * Expected to be handled by program using the board.
+	 * @throws ClassNotFoundException should not be raised under normal
+	 * conditions. Expected to be handled by program using the board.
+	 */
 	@Test
 	public void test_ReversiBoard_serializable()
 			throws IOException, ClassNotFoundException {
@@ -73,6 +97,12 @@ public class ReversiTests {
 		loaded = board.load();
 		assertEquals(false, loaded);
 	}
+	/**
+	 * Tests the error cases of the ReversiBoard that raise unchecked
+	 * exceptions.
+	 * 
+	 * @author Kevin Arguelles
+	 */
 	@Test
 	public void test_ReversiBoard_errorCases() {
 		ReversiBoard board = new ReversiBoard();
@@ -92,6 +122,16 @@ public class ReversiTests {
 			board.pieceAt(5, -1);
 		});
 	}
+	/**
+	 * Tests all the piece placement and checking functionality for the 
+	 * ReversiModel.
+	 * 
+	 * @author Kevin Arguelles
+	 * @throws IOException should not be raised under normal cases.
+	 * Expected to be handled by program using the board.
+	 * @throws ClassNotFoundException should not be raised under normal
+	 * conditions. Expected to be handled by program using the board.
+	 */
 	@Test
 	public void tests_ReversiModel_normalCases1() throws
 			ClassNotFoundException, IOException {
@@ -180,6 +220,16 @@ public class ReversiTests {
 		model.setPiece(Piece.BLACK, 0, 0); 
 		validSpots = model.getValidSpots();
 	}
+	/**
+	 * Tests the game win and tie logic with normal cases using the
+	 * ReversiModel.
+	 * 
+	 * @author Kevin Arguelles
+	 * @throws IOException should not be raised under normal cases.
+	 * Expected to be handled by program using the board.
+	 * @throws ClassNotFoundException should not be raised under normal
+	 * conditions. Expected to be handled by program using the board.
+	 */
 	@Test
 	public void tests_ReversiModel_normalCases2() throws
 			ClassNotFoundException, IOException {
@@ -247,8 +297,18 @@ public class ReversiTests {
 		}
 		assertEquals(true, model.isTie());
 	}
+	/**
+	 * Tests for a checked exception when attempting to check for a winner when
+	 * a tie is present using the ReversiModel.
+	 * 
+	 * @author Kevin Arguelles
+	 * @throws IOException should not be raised under normal cases.
+	 * Expected to be handled by program using the board.
+	 * @throws ClassNotFoundException should not be raised under normal
+	 * conditions. Expected to be handled by program using the board.
+	 */
 	@Test
-	public void tests_ReversiModel_errorCases() throws
+	public void tests_ReversiModel_errorCase() throws
 			ClassNotFoundException, IOException {
 		File saveFile = new File("save_game.dat");
 		if (saveFile.exists()) {
@@ -277,6 +337,15 @@ public class ReversiTests {
 			model.winner();
 		});
 	}
+	/**
+	 * Tests save/load functionality of the ReversiModel
+	 * 
+	 * @author Kevin Arguelles
+	 * @throws IOException should not be raised under normal cases.
+	 * Expected to be handled by program using the board.
+	 * @throws ClassNotFoundException should not be raised under normal
+	 * conditions. Expected to be handled by program using the board.
+	 */
 	@Test
 	public void tests_ReversiModel_savingAndLoading()
 			throws ClassNotFoundException, IOException {
