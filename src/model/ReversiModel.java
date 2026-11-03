@@ -1,23 +1,25 @@
 /*
  * File: ReversiModel.java
- * Author Kevin Arguelles
+ * Author: Kevin Arguelles
  */
 package model;
 
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Observable;
 
 /**
  * Represents the model of the Reversi game using the MVC architecture. Provides
  * a board that can track the game state, simulate captures, and the ability to
  * save and load the state of the game. Loading happens automatically when a
  * model is created if the file save_game.dat exists, otherwise a new game of
- * Reversi is created
+ * Reversi is created.
  * 
  * @author Kevin Arguelles
  */
-public class ReversiModel {
+@SuppressWarnings("deprecation")
+public class ReversiModel extends Observable {
 	/**
 	 * Represents a piece on the Reversi board. BLACK and WHITE are the players
 	 * respective pieces and EMPTY represents the absence of a piece at a
@@ -51,7 +53,7 @@ public class ReversiModel {
 	}
 	
 	private ReversiBoard board;
-	public static final int[][] GRID_DIRECTIONS = new int[][] {{-1, 1}, 
+	private static final int[][] GRID_DIRECTIONS = new int[][] {{-1, 1}, 
 		{0, 1}, {1, 1}, {1, 0}, {1, -1}, {0, -1}, {-1, -1}, {-1, 0}};
 		
 	/**
@@ -90,7 +92,7 @@ public class ReversiModel {
 	 * 
 	 * @author Kevin Arguelles
 	 */
-	public void deleteSaveDataIfExists() {
+	public void deleteSaveIfExists() {
 		File saveFile = new File("save_game.dat");
 		if (saveFile.exists()) {
 			saveFile.delete();
@@ -98,16 +100,21 @@ public class ReversiModel {
 	}
 	
 	/**
-	 * Sets the piece at i, j to the character piece on the board.
+	 * Sets the piece at i, j to the character piece on the board. Also notifies
+	 * any added Observers that the board had a piece placed / flipped at the
+	 * coordinates (i, j). The color of the piece can be deciphered with
+	 * isHumanTurn().
 	 * 
 	 * @author Kevin Arguelles
 	 * @param piece the piece to set position (i, j) to
 	 * @param i the row index
 	 * @param j the column index
-	 * 
 	 */
 	public void setPiece(Piece piece, int i, int j) {
 		board.setPiece(piece.getValue(), i, j);
+		setChanged();
+		// Observers should know the coordinates of the change
+		notifyObservers(new int[]{i, j}); 
 	}
 	
 	/**
@@ -118,7 +125,7 @@ public class ReversiModel {
 	 * @param j the column index
 	 * @return the piece at position (i, j) on the board
 	 */
-	public Piece pieceAt(int i, int j) {
+	private Piece pieceAt(int i, int j) {
 		char pieceChar = board.pieceAt(i, j);
 		if (pieceChar == Piece.EMPTY.getValue()) {
 			return Piece.EMPTY;
@@ -153,7 +160,7 @@ public class ReversiModel {
 	 * Returns true if position (i, j) is a next to a piece placed
 	 * on the board and false otherwise. Any position on the board that is
 	 * not empty is not considered a bordering spot and this method will return
-	 * false.
+	 * false. Used as a helper method for getBorderingSpots().
 	 * 
 	 * @author Kevin Arguelles
 	 * @param i the row index
@@ -240,9 +247,10 @@ public class ReversiModel {
 	}
 	
 	/**
-	 * Places a piece at the specified row and column and makes all the captures
-	 * resulting from the move. Assumes the move is valid by checking the valid
-	 * moves from getValidSpots().
+	 * Places a piece for the current player at the specified row and column and
+	 * makes all the captures resulting from the move. The move at the
+	 * coordinates (row, col) is assumed to be valid for placement to work
+	 * correctly.
 	 * 
 	 * @author Kevin Arguelles
 	 * @param row the row index
@@ -337,6 +345,7 @@ public class ReversiModel {
 	 * @return the winning player
 	 */
 	public Piece winner() {
+		// Count captured pieces
 		int player1Pieces = 0;
 		int player2Pieces = 0;
 		for (int i = 0; i < 8; i ++) {
@@ -348,6 +357,7 @@ public class ReversiModel {
 				}
 			}
 		}
+		// Determine winner
 		if (player1Pieces > player2Pieces) {
 			return Piece.WHITE;
 		} else if (player2Pieces > player1Pieces) {
