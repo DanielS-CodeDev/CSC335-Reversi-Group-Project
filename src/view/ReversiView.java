@@ -19,7 +19,8 @@ import javafx.scene.layout.RowConstraints;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.TilePane;
 import javafx.scene.layout.VBox;
-
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Circle;
 
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
@@ -37,9 +38,10 @@ public class ReversiView extends Application implements Observer {
 		
 		
 		programStage.setTitle("Reversi"); // Set the window title
+		programStage.setResizable(false); // Can't resize window
 		BorderPane borderLayout = new BorderPane(); // layout with borderpane
 		
-		Scene scene = new Scene(borderLayout); // Will need to remove the hard coded values
+		Scene scene = new Scene(borderLayout);
 		
 		// Call createBoard to create board
 		GridPane gameGrid = createBoard();
@@ -66,42 +68,47 @@ public class ReversiView extends Application implements Observer {
 	// TODO
 	private GridPane createBoard() {
 		
+		// Create, add background color and add 8 px inset around whole grid
 		GridPane gameGrid = new GridPane();
-		
-		// Set the background color to green
 		gameGrid.setStyle("-fx-background-color: green;");
+		gameGrid.setPadding(new Insets(8)); 
 		
-		gameGrid.setPadding( new Insets(8));
-		
-		
-		// Row
+		// Row of the board
 		for (int i = 0; i < 8; ++i) {
 			
-			// Column
+			// Column of the board
 			for (int j = 0; j < 8; ++j) {
+				StackPane indivCell = createCell(); // Create the indiv cell
 				
-				// Create the StackPane for Circle
-				StackPane indivCell = new StackPane();
+				// Create the Circle with 20 px radius, default transparent
+				Circle piece = new Circle(0.0 ,0.0, 20.0, Color.TRANSPARENT);
+				indivCell.getChildren().add(piece);
 				
-				// Set the stackpane boarder color to 1 px black
-				indivCell.setStyle("-fx-border-color: black; -fx-border-width: 1px;");
-				
-				// Cell is 44 x 44 pixels
-				indivCell.setPrefSize(44, 44);
-				
-				// column, row
-				gameGrid.add(indivCell, j, i);
-				
+				gameGrid.add(indivCell, j, i); // Add cell: column, row
 			}
 		}
 		return gameGrid;
 	}
 	
-
-	
-	// TODO
+	/**
+	 * Creates the individual cell square for {@link #createBoard()} method.
+	 * 
+	 * <p>The cell has a black 1 pixel boarder and is 44 by 44 pixels.</p>
+	 * 
+	 * @return A StackPane object of the created cell.
+	 */
 	private StackPane createCell() {
-		return null;
+		
+		// Create the StackPane for Circle
+		StackPane cell = new StackPane();
+		
+		// Set the stackpane boarder color to 1 px black
+		cell.setStyle("-fx-border-color: black; -fx-border-width: 1px;");
+		
+		// Cell is 44 x 44 pixels
+		cell.setPrefSize(44, 44);
+		
+		return cell;
 	}
 	
 	// TODO
