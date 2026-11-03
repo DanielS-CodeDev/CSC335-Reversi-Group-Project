@@ -29,7 +29,7 @@ public class ReversiBoard implements Serializable {
 	 * 
 	 * @author Kevin Arguelles
 	 */
-	public ReversiBoard() {
+	ReversiBoard() {
 		grid = new char[8][8];
 		for (int i = 0; i < 8; i++) {
 			grid[i] = new char[8];
@@ -45,7 +45,7 @@ public class ReversiBoard implements Serializable {
 	 * 
 	 * @author Kevin Arguelles
 	 */
-	public void nextPlayer() {
+	void nextPlayer() {
 		isHumanTurn = !isHumanTurn;
 	}
 	
@@ -56,20 +56,11 @@ public class ReversiBoard implements Serializable {
 	 * @author Kevin Arguelles
 	 * @return true if the game is on the human turn
 	 */
-	public boolean isHumanTurn() {
+	boolean isHumanTurn() {
 		return isHumanTurn;
 	}
 	
-	/**
-	 * Returns true if the index (i, j) is out of the bounds of the Reversi
-	 * board, otherwise false.
-	 * 
-	 * @author Kevin Arguelles
-	 * @param i the row index
-	 * @param j the column index
-	 * @return ture if the index (i, j) is out of bounds
-	 */
-	public boolean isOutOfBounds(int i, int j) {
+	boolean isOutOfBounds(int i, int j) {
 		return i > 7 || i < 0 || j > 7 || j < 0;
 	}
 	
@@ -84,7 +75,7 @@ public class ReversiBoard implements Serializable {
 	 * @throws IllegalStateException if attempting to remove a piece from the
 	 * board by overriding it with a ' ' character.
 	 */
-	public void setPiece(char piece, int i, int j) {
+	void setPiece(char piece, int i, int j) {
 		if (piece != ' ' && piece != 'W' && piece != 'B') {
 			throw new IllegalStateException("The piece at any position on the"
 					+ " grid can only be the characters W, B, or a ' ' "
@@ -110,7 +101,7 @@ public class ReversiBoard implements Serializable {
 	 * @throws IndexOutOfBoundsException if the index (i, j) is out of the
 	 * bounds of 8x8 ReversiBoard.
 	 */
-	public char pieceAt(int i, int j) {
+	char pieceAt(int i, int j) {
 		if (isOutOfBounds(i, j))
 			throw new IndexOutOfBoundsException("Invalid board position at: (" +
 					i + ", " + j + ")");
@@ -119,7 +110,8 @@ public class ReversiBoard implements Serializable {
 	
 	/**
 	 * Loads the board from the file save_game.dat and returns true if the load
-	 * succeeds. If the file doesn't exist, false is returned.
+	 * succeeds. If the file doesn't exist, false is returned. If the load
+	 * fails, a stack trace will be printed and false is returned.
 	 * 
 	 * @author Kevin Arguelles
 	 * @throws IOException raised if a file doesn't exist after the constructor
@@ -127,7 +119,7 @@ public class ReversiBoard implements Serializable {
 	 * @throws ClassNotFoundException should not be raised under normal
 	 * circumstances
 	 */
-	public boolean load() throws ClassNotFoundException, IOException {
+	boolean load() throws ClassNotFoundException, IOException {
 		File file = new File("save_game.dat");
 		if (!file.exists())
 			return false;
@@ -141,12 +133,13 @@ public class ReversiBoard implements Serializable {
 	}
 	
 	/**
-	 * Saves the board to the file save_game.dat.
+	 * Saves the board from the file save_game.dat. If the save fails a stack
+	 * trace will be printed and nothing will happen.
 	 * 
 	 * @author Kevin Arguelles
 	 * @throws IOException if there is an issue saving the game state
 	 */
-	public void save() throws IOException{
+	void save() throws IOException{
 		FileOutputStream file = new FileOutputStream("save_game.dat");
 		ObjectOutputStream out = new ObjectOutputStream(file);
 		out.writeObject(this);
