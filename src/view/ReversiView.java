@@ -10,6 +10,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.MenuBar;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.TextField;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.ColumnConstraints;
@@ -25,6 +26,7 @@ import javafx.scene.shape.Circle;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Observable;
@@ -32,8 +34,13 @@ import java.util.Observer;
 
 
 public class ReversiView extends Application implements Observer {
-	// TODO
 	
+	/**
+	 * HashMap: Key: String "Row Col", Value: Circle obj.
+	 */
+	private HashMap<String, Circle> coordCircle = new HashMap<>();
+	
+	// TODO
 	public void start(Stage programStage) {
 		
 		
@@ -45,9 +52,6 @@ public class ReversiView extends Application implements Observer {
 		
 		// Call createBoard to create board
 		GridPane gameGrid = createBoard();
-		
-		// Add margins to the gameGrid 8 pxs all around
-		//BorderPane.setMargin(gameGrid, new Insets(8, 8, 8, 8));
 		
 		// Add the board to the center of boarder pane
 		borderLayout.setCenter(gameGrid);
@@ -65,7 +69,7 @@ public class ReversiView extends Application implements Observer {
 	
 	
 	
-	// TODO
+	// TODO -- Add each piece to a HashMap
 	private GridPane createBoard() {
 		
 		// Create, add background color and add 8 px inset around whole grid
@@ -80,13 +84,24 @@ public class ReversiView extends Application implements Observer {
 			for (int j = 0; j < 8; ++j) {
 				StackPane indivCell = createCell(); // Create the indiv cell
 				
-				// Create the Circle with 20 px radius, default transparent
-				Circle piece = new Circle(0.0 ,0.0, 20.0, Color.TRANSPARENT);
+				// Create the circle and add it to the coordCircle field HMap
+				Circle piece = createPiece(i, j);
+				
+				// Add piece to the cell
 				indivCell.getChildren().add(piece);
 				
 				gameGrid.add(indivCell, j, i); // Add cell: column, row
 			}
 		}
+		
+		// Set the gameGrid 
+		gameGrid.setOnMouseClicked((MouseEvent event) -> {
+			
+			System.out.println(event.getX() + " " + event.getY());
+			clickEvent(event.getX() , event.getY());
+			
+			});
+		
 		return gameGrid;
 	}
 	
@@ -111,6 +126,44 @@ public class ReversiView extends Application implements Observer {
 		return cell;
 	}
 	
+	private Circle createPiece(int row, int col) {
+		
+		// Create the Circle with 20 px radius, default transparent
+		Circle piece = new Circle(0.0 ,0.0, 20.0, Color.TRANSPARENT);
+		
+		// Create coord with String, not mutable
+		String coord = row + " " + col;
+		
+		// Put the coordinate and piece into the hashmap field
+		this.coordCircle.put(coord, piece);
+		
+		return piece;
+	}
+	
+	// TODO 
+	private void clickEvent(double x, double y) {
+		
+		// [0, 8) px and (359, 368], out of bounds checking
+		if ( (x < 8) || (y < 8) || (x > 359) || (y > 359) ) {
+			System.out.println("OUT OF BOUNDS");
+			return;
+		}
+		
+		// Get int of row (y axis), col (x axis)
+		int row = (int) (y - 8) / 44;
+		int col = (int) (x - 8) / 44;
+		
+		
+		System.out.println("Calc Coord: " + row + " " + col);
+		
+		// Testing turning on the color
+		String coord = row + " " + col;
+		
+		Circle currPiece = this.coordCircle.get(coord);
+		currPiece.setFill(Color.BLUE);
+		
+	}
+	
 	// TODO
 	private MenuBar createMenu() {
 		
@@ -121,11 +174,6 @@ public class ReversiView extends Application implements Observer {
 	private TilePane createScoreboard() {
 		
 		return null;
-	}
-	
-	// TODO
-	private void clickEvent() {
-		
 	}
 	
 	// TODO
