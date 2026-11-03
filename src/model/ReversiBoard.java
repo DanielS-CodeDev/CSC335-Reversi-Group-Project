@@ -19,7 +19,7 @@ import java.io.Serializable;
  * 
  * @author Kevin Arguelles
  */
-public class ReversiBoard implements Serializable {	
+class ReversiBoard implements Serializable {	
 	private static final long serialVersionUID = 1L;
 	private char[][] grid;
 	private boolean isHumanTurn;
