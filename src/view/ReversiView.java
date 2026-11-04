@@ -7,34 +7,25 @@
 package view;
 import javafx.application.Application;
 import javafx.geometry.Insets;
-import javafx.geometry.Pos;
 import javafx.stage.Stage;
 import javafx.scene.Scene;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Alert.AlertType;
-import javafx.scene.control.Button;
-import javafx.scene.control.MenuBar;
-import javafx.scene.control.CheckBox;
-import javafx.scene.control.TextField;
 import javafx.scene.input.MouseEvent;
-import javafx.scene.control.Label;
-import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.ColumnConstraints;
-import javafx.scene.layout.GridPane;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.RowConstraints;
-import javafx.scene.layout.StackPane;
-import javafx.scene.layout.TilePane;
-import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 
-import java.io.FileNotFoundException;
-import java.util.ArrayList;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
+import javafx.scene.control.Menu;
+import javafx.scene.control.MenuBar;
+import javafx.scene.control.MenuItem;
+import javafx.scene.control.Label;
+
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.StackPane;
+import javafx.scene.layout.TilePane;
+
 import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
 import java.util.Observable;
 import java.util.Observer;
 
@@ -56,10 +47,14 @@ public class ReversiView extends Application implements Observer {
 		Scene scene = new Scene(borderLayout);
 		
 		// Call createBoard to create board
-		GridPane gameGrid = createBoard();
+		GridPane gameGrid = this.createBoard();
 		
 		// Add the board to the center of boarder pane
 		borderLayout.setCenter(gameGrid);
+		
+		// Create the menu bar and add to boardlayout
+		MenuBar menuBar = this.createMenu();
+		borderLayout.setTop(menuBar);
 		
 		programStage.setScene(scene); // Set scene to stage
 		programStage.show(); // Show stage
@@ -82,6 +77,8 @@ public class ReversiView extends Application implements Observer {
 	 * 
 	 * @return A GridPane object that holds a 8 x 8 grid that holds
 	 * 44 x 44 pixel cells with transparent Circle objects.
+	 * 
+	 * @author Daniel Shapiro
 	 */
 	private GridPane createBoard() {
 		
@@ -124,6 +121,8 @@ public class ReversiView extends Application implements Observer {
 	 * <p>The cell has a black 1 pixel boarder and is 44 by 44 pixels.</p>
 	 * 
 	 * @return A StackPane object of the created cell.
+	 * 
+	 * @author Daniel Shapiro
 	 */
 	private StackPane createCell() {
 		
@@ -149,6 +148,8 @@ public class ReversiView extends Application implements Observer {
 	 * @param col An integer that represents the column the circle will be
 	 * @return A Circle object that has a 20 pixel radius with a transparent
 	 * color.
+	 * 
+	 * @author Daniel Shapiro
 	 */
 	private Circle createPiece(int row, int col) {
 		
@@ -188,10 +189,42 @@ public class ReversiView extends Application implements Observer {
 		
 	}
 	
-	// TODO
+	/**
+	 * Creates the menu bar that holds a drop down menu for creating a new
+	 * game.
+	 * 
+	 * <p>Method is called in the {@link start(Stage)} method. The MenuBar
+	 * holds a Menu object titled 'File' and it holds a MenuItem object that
+	 * is titled 'New Game' that hasa {@code .setOnAction()} handler to create
+	 * a new game.</p>
+	 * 
+	 * @return A MenuBar object that holds a Menu object with 'File' as the
+	 * title and the Menu holds a MenuItem with the 'New Game' title.
+	 */
 	private MenuBar createMenu() {
 		
-		return null; // stub
+		// Create the menu bar
+		MenuBar menuBar = new MenuBar();
+		
+		// Create the 'file' menu
+		Menu fileMenu = new Menu("File");
+		
+		// Create the file menu options
+		MenuItem newGameOption = new MenuItem("New Game");
+		
+		// Create the handler for newGameOption
+		newGameOption.setOnAction( (event) -> {
+			// TODO
+			System.out.println("TODO: NEW GAME");
+		});
+		
+		// Add the menu option to the fileMenu
+		fileMenu.getItems().add(newGameOption);
+		
+		// Add the file menu to the menu bar
+		menuBar.getMenus().add(fileMenu);
+		
+		return menuBar;
 	}
 	
 	// TODO
