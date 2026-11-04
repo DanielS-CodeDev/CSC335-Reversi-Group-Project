@@ -1,6 +1,11 @@
 /**
+ * This program is the GUI of the Reversi game. Contains a 8x8 game grid, a drop
+ * down menu to have the option to save the game and also a score display. There
+ * are pop up menus for when errors occur or if the user won, lost or tied the
+ * game.
  * 
  *  @author Daniel Shapiro
+ *  @author Kevin Arguelles
  *  @version 1.0
  */
 
@@ -28,7 +33,7 @@ import java.util.HashMap;
 import java.util.Observable;
 import java.util.Observer;
 
-
+@SuppressWarnings("deprecation") // Suppresses Observer/ Observable warning
 public class ReversiView extends Application implements Observer {
 	
 	/**
@@ -49,7 +54,20 @@ public class ReversiView extends Application implements Observer {
 	 * ReversiModel, holds an instance of the model class.
 	 */
 	
-	// TODO
+	/**
+	 * Creates, setsup and shows the programStage (Reversi GUI).
+	 * 
+	 * <p>Method creates the Window for the GUI and the main container is a
+	 * BorderPane. Method calls the {@code #createBoard()} method to create the
+	 * grid that is set to the center of the BorderPane. Calls the
+	 * {@link #createMenu()} method to create the menu bar and drop down which
+	 * is then set to the top of the BorderPane. Next a label is created and
+	 * sets the {@link #scoreLabel} field. Lastly, the event of closing the
+	 * window is defined and the {@link onWindowClose()} method is called.
+	 * 
+	 * @param programStage A Stage object that is being added to.
+	 */
+	@Override
 	public void start(Stage programStage) {
 		
 		programStage.setTitle("Reversi"); // Set the window title
@@ -73,6 +91,14 @@ public class ReversiView extends Application implements Observer {
 		borderLayout.setBottom(this.scoreLabel);
 		
 		programStage.setScene(scene); // Set scene to stage
+		
+		// Set what happends when the window is closed
+		programStage.setOnCloseRequest( (event) -> {
+			event.consume(); // Consume event so closing does not occur
+			onWindowClose(); // Method to handle saving board
+			programStage.close(); // Finally close the window
+		});
+		
 		programStage.show(); // Show stage
 	}
 	
@@ -276,14 +302,13 @@ public class ReversiView extends Application implements Observer {
 		Alert popUp = new Alert(alertType);
 		popUp.setTitle(title); // Set the title top of window
 		popUp.setContentText(msg); // Set message
-		
 		popUp.showAndWait(); // Show the pop up
 	}
 	
 	// TODO
 	private void onWindowClose() {
 		
+		System.out.println("TODO: LOAD");
+		
 	}
-	
-	
 }
