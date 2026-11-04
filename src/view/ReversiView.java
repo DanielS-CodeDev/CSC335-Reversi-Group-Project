@@ -23,7 +23,6 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
-import javafx.scene.layout.TilePane;
 
 import java.util.HashMap;
 import java.util.Observable;
@@ -36,6 +35,19 @@ public class ReversiView extends Application implements Observer {
 	 * HashMap: Key: String "Row Col", Value: Circle obj.
 	 */
 	private HashMap<String, Circle> coordCircle = new HashMap<>();
+	
+	/**
+	 * Label for the score of the game: "White: # - Black: #"
+	 */
+	private Label scoreLabel;
+	
+	/**
+	 * ReversiController, holds an instance of the controller class.
+	 */
+	
+	/**
+	 * ReversiModel, holds an instance of the model class.
+	 */
 	
 	// TODO
 	public void start(Stage programStage) {
@@ -56,9 +68,12 @@ public class ReversiView extends Application implements Observer {
 		MenuBar menuBar = this.createMenu();
 		borderLayout.setTop(menuBar);
 		
+		// Create the label for the score and set the field value
+		this.scoreLabel = new Label("White: 0 - Black: 0");
+		borderLayout.setBottom(this.scoreLabel);
+		
 		programStage.setScene(scene); // Set scene to stage
 		programStage.show(); // Show stage
-		
 	}
 	
 	// TODO
@@ -140,7 +155,7 @@ public class ReversiView extends Application implements Observer {
 	
 	/**
 	 * Creates an single 20 pixel radius Circle object that is default to
-	 * transparent and adds it to the coordCircle field.
+	 * transparent and adds it to the {@link #coordCircle} field.
 	 * 
 	 * <p>Method is called within the {@link #createBoard()} method.</p>
 	 * 
@@ -229,15 +244,40 @@ public class ReversiView extends Application implements Observer {
 		return menuBar;
 	}
 	
-	// TODO
-	private TilePane createScoreboard() {
+	/**
+	 * Updates the text label {@link #scoreLabel} field.
+	 * 
+	 * <p> TODO controller methods. </p>
+	 */
+	private void updateScoreLabel() {
 		
-		return null;
+		// TODO
+		// Get the Human (White) score
+		int humanScore = 0; // use controller
+		
+		// Get the Computer (Blank) score
+		int computerScore = 0; // use controller
+		
+		// Update the score label
+		this.scoreLabel.setText(
+				"White: " + humanScore + " - Black: " + computerScore);
 	}
 	
-	// TODO
-	private void createPopup(AlertType alertType, String message) {
+	/**
+	 * Creates and displays an Alert object setting the type, title and message.
+	 * 
+	 * @param alertType A AlertType enum for the type of Alert object.
+	 * @param title A String, title of the Alert object.
+	 * @param msg A String, the content message of the Alert object.
+	 * @return An Alert object with all 3 parameters setting in place.
+	 */
+	private void createPopUp(AlertType alertType, String title, String msg) {
 		
+		Alert popUp = new Alert(alertType);
+		popUp.setTitle(title); // Set the title top of window
+		popUp.setContentText(msg); // Set message
+		
+		popUp.showAndWait(); // Show the pop up
 	}
 	
 	// TODO
