@@ -200,6 +200,8 @@ public class ReversiView extends Application implements Observer {
 	 * 
 	 * @return A MenuBar object that holds a Menu object with 'File' as the
 	 * title and the Menu holds a MenuItem with the 'New Game' title.
+	 * 
+	 * @author Daniel Shapiro
 	 */
 	private MenuBar createMenu() {
 		
