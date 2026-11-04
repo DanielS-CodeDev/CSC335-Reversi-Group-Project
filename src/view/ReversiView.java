@@ -1,3 +1,9 @@
+/**
+ * 
+ *  @author Daniel Shapiro
+ *  @version 1.0
+ */
+
 package view;
 import javafx.application.Application;
 import javafx.geometry.Insets;
@@ -43,7 +49,6 @@ public class ReversiView extends Application implements Observer {
 	// TODO
 	public void start(Stage programStage) {
 		
-		
 		programStage.setTitle("Reversi"); // Set the window title
 		programStage.setResizable(false); // Can't resize window
 		BorderPane borderLayout = new BorderPane(); // layout with borderpane
@@ -66,10 +71,18 @@ public class ReversiView extends Application implements Observer {
 		
 	}
 	
-	
-	
-	
-	// TODO -- Add each piece to a HashMap
+	/**
+	 * Creates an 8 x 8 GridPane and each cell is 44 x 44 pixels that contains
+	 * a StackPane in each cell that holds a transparent Circle object.
+	 * 
+	 * <p>Method is called in the {@link start(Stage)} method. Method calls the
+	 * {@link createCell()} method to create a single cell. Calls the
+	 * {@link createPiece()} method to create the circle that is added to the
+	 * cell. The background color of the GridPane is set to green. </p>
+	 * 
+	 * @return A GridPane object that holds a 8 x 8 grid that holds
+	 * 44 x 44 pixel cells with transparent Circle objects.
+	 */
 	private GridPane createBoard() {
 		
 		// Create, add background color and add 8 px inset around whole grid
@@ -94,7 +107,7 @@ public class ReversiView extends Application implements Observer {
 			}
 		}
 		
-		// Set the gameGrid 
+		// TODO - Set the gameGrid 
 		gameGrid.setOnMouseClicked((MouseEvent event) -> {
 			
 			System.out.println(event.getX() + " " + event.getY());
@@ -126,6 +139,17 @@ public class ReversiView extends Application implements Observer {
 		return cell;
 	}
 	
+	/**
+	 * Creates an single 20 pixel radius Circle object that is default to
+	 * transparent and adds it to the coordCircle field.
+	 * 
+	 * <p>Method is called within the {@link #createBoard()} method.</p>
+	 * 
+	 * @param row An integer that represents the row the circle will be
+	 * @param col An integer that represents the column the circle will be
+	 * @return A Circle object that has a 20 pixel radius with a transparent
+	 * color.
+	 */
 	private Circle createPiece(int row, int col) {
 		
 		// Create the Circle with 20 px radius, default transparent
