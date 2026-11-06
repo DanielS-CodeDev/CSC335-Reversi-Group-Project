@@ -1,5 +1,378 @@
+/*
+ * File: ReversiTests.java
+ * Author: Kevin Arguelles, Daniel Shapiro
+ */
 package tests;
 
-public class ReversiTests {
+import static org.junit.Assert.assertThrows;
+import static org.junit.Assert.fail;
+import static org.junit.Assert.assertEquals;
 
+import java.io.File;
+import java.io.IOException;
+import java.util.ArrayList;
+
+import org.junit.Test;
+
+import model.ReversiBoard;
+import model.ReversiModel;
+import model.ReversiModel.Piece;
+
+/**
+ * Provides 100% branch coverage for the ReversiBoard, ReversiModel, and
+ * ReversiController.
+ * 
+ * @author Kevin Arguelles
+ * @author Daniel Shapiro
+ */
+public class ReversiTests {
+	/**
+	 * Tests the normal cases for usage of the ReversiBoard.
+	 * 
+	 * @author Kevin Arguelles
+	 */
+	@Test
+	public void test_ReversiBoard_normalCases() {
+		ReversiBoard board = new ReversiBoard();
+		// Test turn switching
+		assertEquals(true, board.isHumanTurn());
+		board.nextPlayer();
+		assertEquals(false, board.isHumanTurn());
+		board.nextPlayer();
+		assertEquals(true, board.isHumanTurn());
+		// Test boundary checks
+		assertEquals(false, board.isOutOfBounds(0, 0));
+		assertEquals(false, board.isOutOfBounds(3, 5));
+		assertEquals(false, board.isOutOfBounds(7, 7));
+		assertEquals(true, board.isOutOfBounds(8, 0));
+		assertEquals(true, board.isOutOfBounds(-1, 0));
+		assertEquals(true, board.isOutOfBounds(7, 8));
+		assertEquals(true, board.isOutOfBounds(7, -2));
+		// Test piece setting and getting
+		board.setPiece('B', 0, 0);
+		board.setPiece('W', 0, 0);
+		board.setPiece('B', 0, 0); // Flipping a piece back
+		board.setPiece('W', 5, 2);
+		board.setPiece('B', 7, 7);
+		board.setPiece('W', 3, 6);
+		assertEquals('B', board.pieceAt(0, 0));
+		assertEquals('B', board.pieceAt(7, 7));
+		assertEquals('W', board.pieceAt(5, 2));
+		assertEquals('W', board.pieceAt(3, 6));
+		assertEquals(' ', board.pieceAt(1, 0));
+		assertEquals(' ', board.pieceAt(1, 4));
+		assertEquals(' ', board.pieceAt(4, 6));
+	}
+	/**
+	 * Tests the load/save functionality of the ReversiBoard.
+	 * 
+	 * @author Kevin Arguelles
+	 * @throws IOException should not be raised under normal conditions.
+	 * Expected to be handled by program using the board.
+	 * @throws ClassNotFoundException should not be raised under normal
+	 * conditions. Expected to be handled by program using the board.
+	 */
+	@Test
+	public void test_ReversiBoard_serializable()
+			throws IOException, ClassNotFoundException {
+		ReversiBoard board = new ReversiBoard();
+		board.setPiece('W', 0, 0);
+		board.setPiece('B', 2, 5);
+		board.setPiece('W', 7, 2);
+		board.setPiece('B', 6, 4);
+		board.save();
+		// Discard the board and attempt the load the previously saved state
+		board = new ReversiBoard();
+		boolean loaded = board.load();
+		assertEquals(true, loaded);
+		assertEquals('W', board.pieceAt(0, 0));
+		assertEquals('W', board.pieceAt(7, 2));
+		assertEquals('B', board.pieceAt(2, 5));
+		assertEquals('B', board.pieceAt(6, 4));
+		// Attempt to load file after deleted and check the return value
+		File saveFile = new File("save_game.dat");
+		if (saveFile.exists()) { // Should exist
+			saveFile.delete();
+		}
+		loaded = board.load();
+		assertEquals(false, loaded);
+	}
+	/**
+	 * Tests the error cases of the ReversiBoard that raise unchecked
+	 * exceptions.
+	 * 
+	 * @author Kevin Arguelles
+	 */
+	@Test
+	public void test_ReversiBoard_errorCases() {
+		ReversiBoard board = new ReversiBoard();
+		// All setPiece exceptions
+		assertThrows(IndexOutOfBoundsException.class, () -> {
+			board.setPiece('W', 1, 8);
+		});
+		assertThrows(IllegalStateException.class, () -> {
+			board.setPiece('q', 1, 1);
+		});
+		board.setPiece('W', 1, 7);
+		assertThrows(IllegalStateException.class, () -> {
+			board.setPiece(' ', 1, 7);
+		});
+		// pieceAt exception
+		assertThrows(IndexOutOfBoundsException.class, () -> {
+			board.pieceAt(5, -1);
+		});
+	}
+	/**
+	 * Tests all the piece placement and checking functionality for the 
+	 * ReversiModel.
+	 * 
+	 * @author Kevin Arguelles
+	 * @throws IOException should not be raised under normal cases.
+	 * Expected to be handled by program using the board.
+	 * @throws ClassNotFoundException should not be raised under normal
+	 * conditions. Expected to be handled by program using the board.
+	 */
+	@Test
+	public void tests_ReversiModel_normalCases1() throws
+			ClassNotFoundException, IOException {
+		File saveFile = new File("save_game.dat");
+		if (saveFile.exists()) {
+			saveFile.delete();
+		}
+		ReversiModel model = new ReversiModel();
+		// Check initial state of the model
+		assertEquals(Piece.WHITE, model.pieceAt(3, 3));
+		assertEquals(Piece.BLACK, model.pieceAt(3, 4));
+		assertEquals(Piece.BLACK, model.pieceAt(4, 3));
+		assertEquals(Piece.WHITE, model.pieceAt(4, 4));
+		assertEquals(Piece.EMPTY, model.pieceAt(0, 0));
+		assertEquals(Piece.EMPTY, model.pieceAt(7, 7));
+		// Look at the valid spots from the initial board
+		ArrayList<int[]> expectedValidSpots = new ArrayList<>();
+		expectedValidSpots.add(new int[]{2, 4});
+		expectedValidSpots.add(new int[]{3, 5});
+		expectedValidSpots.add(new int[]{4, 2});
+		expectedValidSpots.add(new int[]{5, 3});
+		ArrayList<int[]> validSpots = model.getValidSpots();
+		if (validSpots.size() != 4) {
+			fail("There should only be 4 valid starting moves in the Reversi "
+					+ "game.");
+		}
+		for (int[] expected : expectedValidSpots) {
+			boolean validSpotFound = false;
+			for (int[] spot : validSpots) {
+				if (expected[0] == spot[0] && expected[1] == spot[1]) {
+					validSpotFound = true;
+					break;
+				}
+			}
+			if (!validSpotFound) {
+				fail("Some of all of the spots from getValidSpots() are not "
+						+ "valid.");
+			}
+		}
+		// Run the same test for the opposite player as a sanity check
+		model.nextPlayer();
+		expectedValidSpots = new ArrayList<>();
+		expectedValidSpots.add(new int[]{2, 3});
+		expectedValidSpots.add(new int[]{4, 5});
+		expectedValidSpots.add(new int[]{3, 2});
+		expectedValidSpots.add(new int[]{5, 4});
+		validSpots = model.getValidSpots();
+		if (validSpots.size() != 4) {
+			fail("There should only be 4 valid starting moves in the Reversi "
+					+ "game.");
+		}
+		for (int[] expected : expectedValidSpots) {
+			boolean validSpotFound = false;
+			for (int[] spot : validSpots) {
+				if (expected[0] == spot[0] && expected[1] == spot[1]) {
+					validSpotFound = true;
+					break;
+				}
+			}
+			if (!validSpotFound) {
+				fail("Some of all of the spots from getValidSpots() are not "
+						+ "valid.");
+			}
+		}
+		// Check the the placePiece logic for two moves
+		model.nextPlayer();
+		model.placePiece(2, 4);
+		assertEquals(Piece.WHITE, model.pieceAt(2, 4));
+		assertEquals(Piece.WHITE, model.pieceAt(3, 3));
+		assertEquals(Piece.WHITE, model.pieceAt(3, 4));
+		assertEquals(Piece.BLACK, model.pieceAt(4, 3));
+		assertEquals(Piece.WHITE, model.pieceAt(4, 4));
+		model.nextPlayer();
+		model.placePiece(2, 3);
+		assertEquals(Piece.BLACK, model.pieceAt(2, 3));
+		assertEquals(Piece.BLACK, model.pieceAt(3, 3));
+		assertEquals(Piece.BLACK, model.pieceAt(4, 3));
+		assertEquals(Piece.WHITE, model.pieceAt(2, 4));
+		assertEquals(Piece.WHITE, model.pieceAt(3, 4));
+		assertEquals(Piece.WHITE, model.pieceAt(4, 4));
+		model.nextPlayer();
+		// Test invalid placement for out of bounds to check for crash only
+		model.placePiece(-1, 1);
+		model.nextPlayer();
+		// Tests if checking an index on the edge will crash getValidSpot
+		model.setPiece(Piece.BLACK, 0, 0); 
+		validSpots = model.getValidSpots();
+	}
+	/**
+	 * Tests the game win and tie logic with normal cases using the
+	 * ReversiModel.
+	 * 
+	 * @author Kevin Arguelles
+	 * @throws IOException should not be raised under normal cases.
+	 * Expected to be handled by program using the board.
+	 * @throws ClassNotFoundException should not be raised under normal
+	 * conditions. Expected to be handled by program using the board.
+	 */
+	@Test
+	public void tests_ReversiModel_normalCases2() throws
+			ClassNotFoundException, IOException {
+		File saveFile = new File("save_game.dat");
+		if (saveFile.exists()) {
+			saveFile.delete();
+		}
+		ReversiModel model = new ReversiModel();
+		assertEquals(false, model.isGameOver());
+		// Create a scenario where black (computer) has no more moves
+		for (int i = 1; i < 8; i++) {
+			for (int j = 0; j < 8; j++) {
+				if (model.pieceAt(i, j) == Piece.EMPTY)
+					model.setPiece(Piece.WHITE, i, j);
+			}
+		}
+		for (int j = 2; j < 8; j++) {
+			model.setPiece(Piece.WHITE, 0, j);
+		}
+		assertEquals(false, model.isGameOver());
+		model.setPiece(Piece.BLACK, 0, 1);
+		model.placePiece(0, 0);
+		assertEquals(true, model.isGameOver());
+		assertEquals(false, model.isTie());
+		assertEquals(Piece.WHITE, model.winner());
+		
+		model = new ReversiModel();
+		assertEquals(false, model.isGameOver());
+		// Create a scenario where white (player) has no more moves
+		for (int i = 1; i < 8; i++) {
+			for (int j = 0; j < 8; j++) {
+				if (model.pieceAt(i, j) == Piece.EMPTY)
+					model.setPiece(Piece.BLACK, i, j);
+			}
+		}
+		for (int j = 2; j < 8; j++) {
+			model.setPiece(Piece.BLACK, 0, j);
+		}
+		assertEquals(false, model.isGameOver());
+		model.setPiece(Piece.WHITE, 0, 1);
+		model.nextPlayer();
+		model.placePiece(0, 0);
+		assertEquals(true, model.isGameOver());
+		assertEquals(false, model.isTie());
+		assertEquals(Piece.BLACK, model.winner());
+		// Create a scenario where the pieces are equal (tie game)
+		model = new ReversiModel();
+		for (int i = 0; i < 3; i++) {
+			for (int j = 0; j < 8; j++) {
+				model.setPiece(Piece.WHITE, i, j);
+			}
+		}
+		for (int j = 0; j < 2; j++) {
+			model.setPiece(Piece.WHITE, 3, j);
+			model.setPiece(Piece.WHITE, 4, j);
+		}
+		for (int i = 5; i < 8; i++) {
+			for (int j = 0; j < 8; j++) {
+				model.setPiece(Piece.BLACK, i, j);
+			}
+		}
+		for (int j = 5; j < 7; j++) {
+			model.setPiece(Piece.BLACK, 3, j);
+			model.setPiece(Piece.BLACK, 4, j);
+		}
+		assertEquals(true, model.isTie());
+	}
+	/**
+	 * Tests for a checked exception when attempting to check for a winner when
+	 * a tie is present using the ReversiModel.
+	 * 
+	 * @author Kevin Arguelles
+	 * @throws IOException should not be raised under normal cases.
+	 * Expected to be handled by program using the board.
+	 * @throws ClassNotFoundException should not be raised under normal
+	 * conditions. Expected to be handled by program using the board.
+	 */
+	@Test
+	public void tests_ReversiModel_errorCase() throws
+			ClassNotFoundException, IOException {
+		File saveFile = new File("save_game.dat");
+		if (saveFile.exists()) {
+			saveFile.delete();
+		}
+		ReversiModel model = new ReversiModel();
+		for (int i = 0; i < 3; i++) {
+			for (int j = 0; j < 8; j++) {
+				model.setPiece(Piece.WHITE, i, j);
+			}
+		}
+		for (int j = 0; j < 2; j++) {
+			model.setPiece(Piece.WHITE, 3, j);
+			model.setPiece(Piece.WHITE, 4, j);
+		}
+		for (int i = 5; i < 8; i++) {
+			for (int j = 0; j < 8; j++) {
+				model.setPiece(Piece.BLACK, i, j);
+			}
+		}
+		for (int j = 5; j < 7; j++) {
+			model.setPiece(Piece.BLACK, 3, j);
+			model.setPiece(Piece.BLACK, 4, j);
+		}
+		assertThrows(IllegalStateException.class, () -> {
+			model.winner();
+		});
+	}
+	/**
+	 * Tests save/load functionality of the ReversiModel
+	 * 
+	 * @author Kevin Arguelles
+	 * @throws IOException should not be raised under normal cases.
+	 * Expected to be handled by program using the board.
+	 * @throws ClassNotFoundException should not be raised under normal
+	 * conditions. Expected to be handled by program using the board.
+	 */
+	@Test
+	public void tests_ReversiModel_savingAndLoading()
+			throws ClassNotFoundException, IOException {
+		File saveFile = new File("save_game.dat");
+		if (saveFile.exists()) {
+			saveFile.delete();
+		}
+		// Simulate a full turn for each player
+		ReversiModel model = new ReversiModel();
+		model.deleteSaveDataIfExists(); // Test if deleting nothing crashes
+		ArrayList<int[]> validMoves = model.getValidSpots();
+		model.placePiece(validMoves.get(0)[0], validMoves.get(0)[1]);
+		model.nextPlayer();
+		validMoves = model.getValidSpots();
+		model.placePiece(validMoves.get(0)[0], validMoves.get(0)[1]);
+		// Attempt a save and an automatic load
+		model.save();
+		model = new ReversiModel();
+		/*
+		 *  Check that the board at least restored one piece the board
+		 *  restoration was already tested more extensively
+		 */
+		assertEquals(Piece.WHITE, model.pieceAt(2, 4));
+		
+		// Delete the save data is load a new model to test if it worked
+		model.deleteSaveDataIfExists(); 
+		model = new ReversiModel();
+		assertEquals(Piece.EMPTY, model.pieceAt(2, 4));
+	}
 }

@@ -1,5 +1,6 @@
 package controller;
 
+import java.io.IOException;
 import java.util.ArrayList;
 
 import model.ReversiModel;
@@ -10,7 +11,7 @@ public class ReversiController {
 	/**
 	 * TODO not yet implemented
 	 */
-	public ReversiController() {
+	public ReversiController() throws IOException, ClassNotFoundException {
 		model = new ReversiModel();
 	}
 	
