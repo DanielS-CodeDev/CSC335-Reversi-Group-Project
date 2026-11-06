@@ -147,6 +147,9 @@ public class ReversiTests {
 		assertEquals(Piece.WHITE, model.pieceAt(4, 4));
 		assertEquals(Piece.EMPTY, model.pieceAt(0, 0));
 		assertEquals(Piece.EMPTY, model.pieceAt(7, 7));
+		// The score should start off 2-2
+		assertEquals(2, model.getPlayerScore());
+		assertEquals(2, model.getComputerScore());
 		// Look at the valid spots from the initial board
 		ArrayList<int[]> expectedValidSpots = new ArrayList<>();
 		expectedValidSpots.add(new int[]{2, 4});
@@ -213,6 +216,9 @@ public class ReversiTests {
 		assertEquals(Piece.WHITE, model.pieceAt(3, 4));
 		assertEquals(Piece.WHITE, model.pieceAt(4, 4));
 		model.nextPlayer();
+		// Check that the updated score matches the first two moves made
+		assertEquals(3, model.getPlayerScore());
+		assertEquals(3, model.getComputerScore());
 		// Test invalid placement for out of bounds to check for crash only
 		model.placePiece(-1, 1);
 		model.nextPlayer();
@@ -355,7 +361,7 @@ public class ReversiTests {
 		}
 		// Simulate a full turn for each player
 		ReversiModel model = new ReversiModel();
-		model.deleteSaveDataIfExists(); // Test if deleting nothing crashes
+		model.deleteSaveIfExists(); // Test if deleting nothing crashes
 		ArrayList<int[]> validMoves = model.getValidSpots();
 		model.placePiece(validMoves.get(0)[0], validMoves.get(0)[1]);
 		model.nextPlayer();
@@ -371,7 +377,7 @@ public class ReversiTests {
 		assertEquals(Piece.WHITE, model.pieceAt(2, 4));
 		
 		// Delete the save data is load a new model to test if it worked
-		model.deleteSaveDataIfExists(); 
+		model.deleteSaveIfExists(); 
 		model = new ReversiModel();
 		assertEquals(Piece.EMPTY, model.pieceAt(2, 4));
 	}
