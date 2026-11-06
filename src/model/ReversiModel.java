@@ -415,6 +415,10 @@ public class ReversiModel extends Observable {
 	// I do not think we need the winner() method since I will be using this one
 	/**
 	 * Returns a boolean do signal if the human player won or not.
+	 * 
+	 * <p>Method does not check if the game is over or not just checks if the
+	 * current player score is greater than the computer's.</p>
+	 * 
 	 * @author Daniel Shapiro
 	 * @return A boolean, true that the human player won the game, false that
 	 * the human player lost the game so the computer won the game.

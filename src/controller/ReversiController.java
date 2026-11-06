@@ -103,11 +103,15 @@ public class ReversiController {
 	}
 	
 	/**
-	 * TODO
-	 * @return
+	 * Retrieves the current human player's score.
+	 * 
+	 * @author Daniel Shapiro
+	 * @return An integer, of the current player's score in the game which is
+	 * the count of the number of the human player's colored pieces are on the
+	 * board.
 	 */
 	public int getHumanScore() {
-		return this.modelObj.getPlayerScore(); // stub
+		return this.modelObj.getPlayerScore();
 	}
 	
 	/**
@@ -116,6 +120,5 @@ public class ReversiController {
 	 */
 	public int getComputerScore() {
 		return 0; // stub
-	}
-	
+	}	
 }
