@@ -381,4 +381,76 @@ public class ReversiTests {
 		model = new ReversiModel();
 		assertEquals(Piece.EMPTY, model.pieceAt(2, 4));
 	}
+	
+	
+	
+	
+	// Can clean this up later
+
+	
+	/**
+	 * Tests the {@link model.ReversiModel#isSpotValid(row, col)} method.
+	 * 
+	 * <p>Tests when spots are valid or not for both the computer and the
+	 * human user. The coordinates are 0 indexed.</p>
+	 * 
+	 * @throws IOException should not be raised under normal cases.
+	 * Expected to be handled by program using the board.
+	 * @throws ClassNotFoundException should not be raised under normal
+	 * conditions. Expected to be handled by program using the board.
+	 */
+	@Test
+	public void tests_ReversiModel_isSpotValid()
+								throws ClassNotFoundException, IOException {
+		
+		ReversiModel model = new ReversiModel();
+		
+		File saveFile = new File("save_game.dat");
+		if (saveFile.exists()) {
+			saveFile.delete();
+		}
+		
+		// -- Test human spot if valid or not --
+		
+		// Test when the spot itself is valid
+		assertEquals(true, model.isSpotValid(3, 5));
+		
+		// Test when the spot is not valid for a human
+		assertEquals(false, model.isSpotValid(3, 4));
+		
+		// Perform player move AND place piece at (2, 4)
+		ArrayList<int[]> validMoves = model.getValidSpots();
+		model.placePiece(validMoves.get(0)[0], validMoves.get(0)[1]);
+		model.nextPlayer();
+		
+		
+		//  -- Check that the computer is valid or not -- 
+		
+		// Test when the computer's spot is a valid next move
+		assertEquals(true, model.isSpotValid(2, 3));
+		
+		// Test when the computer's spot is on top of human's turn
+		assertEquals(false, model.isSpotValid(2, 4));
+		
+		// Test when the computer's spot is empty space and not valid move
+		assertEquals(false, model.isSpotValid(2, 2));
+		
+		// Place piece for the computer at (2, 3)
+		validMoves = model.getValidSpots();		
+		model.placePiece(validMoves.get(0)[0], validMoves.get(0)[1]);
+		model.nextPlayer();
+		
+		// -- Back to human turn -- 
+		
+		// Test when the spot itself is valid
+		assertEquals(true, model.isSpotValid(2, 2));
+		
+		// Test when the spot itself is valid
+		assertEquals(true, model.isSpotValid(4, 2));
+				
+		// Test when the spot is not valid for a human, place at computer spot
+		assertEquals(false, model.isSpotValid(2, 3));
+		
+	}
+	
 }

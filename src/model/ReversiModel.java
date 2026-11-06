@@ -403,4 +403,58 @@ public class ReversiModel extends Observable {
 					+ "Please handle ties with isTie().");
 		}
 	}
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	// Can reorganize this later but I need this method for the controller
+	// The controller is a middle man and should not check if its within a list
+	// Controller just checks if input is of proper format and not if it is a 
+	// proper space
+	
+	/**
+	 * Checks to see if the row and column coordinate pair is within the list of
+	 * valid spots.
+	 * 
+	 * <p>Method retrieves the list of valid spots from {@link #getValidSpots()}
+	 * and loops over the list to determine if the user inputed coordinate is
+	 * within the list of valid spots.</p>
+	 * 
+	 * @param row An integer that represents the row of the board
+	 * @param col An integer that represents the column of the board
+	 * 
+	 * @author Daniel Shapiro
+	 * @return A boolean, true if the user inputed coordinate is within the list
+	 * of valid spots and false if it is not.
+	 */
+	public boolean isSpotValid(int row, int col) {
+		
+		// Retrieve the list of valid spots
+		ArrayList<int[]> validSpotList = this.getValidSpots();
+		
+		// Put spots into coordinate pairs
+		int[] coordPair = new int[2];
+		coordPair[0] = row; coordPair[1] = col;
+		
+		// Loop over the list of valid spots
+		for (int i = 0; i < validSpotList.size(); ++i) {
+			
+			int[] currCoor = validSpotList.get(i);
+			
+			// If the current pair is the same as user's 
+			if ((currCoor[0] == coordPair[0]) && (currCoor[1] == coordPair[1])){
+				return true;
+			}
+		}
+		return false;
+	}
+	
+	
+	
 }
