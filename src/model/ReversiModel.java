@@ -157,6 +157,42 @@ public class ReversiModel extends Observable {
 	}
 	
 	/**
+	 * Returns the number of white pieces captured on the board representing the
+	 * player score.
+	 * 
+	 * @return the number of white pieces captured on the board
+	 */
+	public int getPlayerScore() {
+		int score = 0;
+		for (int i = 0; i < 8; i++) {
+			for (int j = 0; j < 8; j++) {
+				if (pieceAt(i, j) == Piece.WHITE) {
+					score++;
+				}
+			}
+		}
+		return score;
+	}
+	
+	/**
+	 * Returns the number of black pieces captured on the board representing the
+	 * computer score.
+	 * 
+	 * @return the number of black pieces captured on the board
+	 */
+	public int getComputerScore() {
+		int score = 0;
+		for (int i = 0; i < 8; i++) {
+			for (int j = 0; j < 8; j++) {
+				if (pieceAt(i, j) == Piece.BLACK) {
+					score++;
+				}
+			}
+		}
+		return score;
+	}
+	
+	/**
 	 * Returns true if position (i, j) is a next to a piece placed
 	 * on the board and false otherwise. Any position on the board that is
 	 * not empty is not considered a bordering spot and this method will return
