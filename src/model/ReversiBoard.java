@@ -29,7 +29,7 @@ public class ReversiBoard implements Serializable {
 	 * 
 	 * @author Kevin Arguelles
 	 */
-	ReversiBoard() {
+	public ReversiBoard() {
 		grid = new char[8][8];
 		for (int i = 0; i < 8; i++) {
 			grid[i] = new char[8];
@@ -45,7 +45,7 @@ public class ReversiBoard implements Serializable {
 	 * 
 	 * @author Kevin Arguelles
 	 */
-	void nextPlayer() {
+	public void nextPlayer() {
 		isHumanTurn = !isHumanTurn;
 	}
 	
@@ -56,11 +56,19 @@ public class ReversiBoard implements Serializable {
 	 * @author Kevin Arguelles
 	 * @return true if the game is on the human turn
 	 */
-	boolean isHumanTurn() {
+	public boolean isHumanTurn() {
 		return isHumanTurn;
 	}
 	
-	boolean isOutOfBounds(int i, int j) {
+	/**
+	 * Returns true if the position (i, j) on the board is out of bounds and
+	 * false otherwise.
+	 * 
+	 * @param i the row index
+	 * @param j the column index
+	 * @return true if the position (i, j) on the board is out of bounds 
+	 */
+	public boolean isOutOfBounds(int i, int j) {
 		return i > 7 || i < 0 || j > 7 || j < 0;
 	}
 	
@@ -75,7 +83,7 @@ public class ReversiBoard implements Serializable {
 	 * @throws IllegalStateException if attempting to remove a piece from the
 	 * board by overriding it with a ' ' character.
 	 */
-	void setPiece(char piece, int i, int j) {
+	public void setPiece(char piece, int i, int j) {
 		if (piece != ' ' && piece != 'W' && piece != 'B') {
 			throw new IllegalStateException("The piece at any position on the"
 					+ " grid can only be the characters W, B, or a ' ' "
@@ -101,7 +109,7 @@ public class ReversiBoard implements Serializable {
 	 * @throws IndexOutOfBoundsException if the index (i, j) is out of the
 	 * bounds of 8x8 ReversiBoard.
 	 */
-	char pieceAt(int i, int j) {
+	public char pieceAt(int i, int j) {
 		if (isOutOfBounds(i, j))
 			throw new IndexOutOfBoundsException("Invalid board position at: (" +
 					i + ", " + j + ")");
@@ -119,7 +127,7 @@ public class ReversiBoard implements Serializable {
 	 * @throws ClassNotFoundException should not be raised under normal
 	 * circumstances
 	 */
-	boolean load() throws ClassNotFoundException, IOException {
+	public boolean load() throws ClassNotFoundException, IOException {
 		File file = new File("save_game.dat");
 		if (!file.exists())
 			return false;
@@ -139,7 +147,7 @@ public class ReversiBoard implements Serializable {
 	 * @author Kevin Arguelles
 	 * @throws IOException if there is an issue saving the game state
 	 */
-	void save() throws IOException{
+	public void save() throws IOException{
 		FileOutputStream file = new FileOutputStream("save_game.dat");
 		ObjectOutputStream out = new ObjectOutputStream(file);
 		out.writeObject(this);
