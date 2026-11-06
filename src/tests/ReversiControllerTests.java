@@ -79,7 +79,7 @@ class ReversiControllerTests {
 	
 	/**
 	 * Test Case 4: Tests the {@link controller.ReversiController#isTie()}
-	 * method when the game is not at a tie.
+	 * method when the game is not at a tie due to the game not being over.
 	 * 
 	 * @author Daniel Shapiro
 	 * @throws IOException Exception from Model that View needs to handle
@@ -94,10 +94,11 @@ class ReversiControllerTests {
 	
 	// TODO: Test when the game is at a tie
 	
+	
 	/**
 	 * Test Case 5: Tests the
-	 * {@link controller.ReversiController#getHumanScore()} method when the
-	 * current human score is 2 when no pieces have been placed.
+	 * {@link controller.ReversiController#didHumanWin()} method when the
+	 * when the human did not win the game due to the game not being over.
 	 * 
 	 * @author Daniel Shapiro
 	 * @throws IOException Exception from Model that View needs to handle
@@ -107,11 +108,32 @@ class ReversiControllerTests {
 	@Test
 	void test5() throws IOException, ClassNotFoundException {
 		ReversiController controller = new ReversiController();
+		assertEquals(false, controller.didHumanWin());
+	}
+	
+	
+	// TODO: Test when the human did win the game
+	
+	
+	
+	/**
+	 * Test Case 6: Tests the
+	 * {@link controller.ReversiController#getHumanScore()} method when the
+	 * current human score is 2 when no pieces have been placed.
+	 * 
+	 * @author Daniel Shapiro
+	 * @throws IOException Exception from Model that View needs to handle
+	 * @throws ClassNotFoundException Exception from Model that View needs to
+	 * handle
+	 */
+	@Test
+	void test6() throws IOException, ClassNotFoundException {
+		ReversiController controller = new ReversiController();
 		assertEquals(2, controller.getHumanScore());
 	}
 	
 	/**
-	 * Test Case 5.1: Tests the
+	 * Test Case 6.1: Tests the
 	 * {@link controller.ReversiController#getHumanScore()} method when the
 	 * current human score is 4 when one piece has been placed.
 	 * 
@@ -124,11 +146,29 @@ class ReversiControllerTests {
 	 * handle
 	 */
 	@Test
-	void test5_1() throws IOException, ClassNotFoundException {
+	void test6_1() throws IOException, ClassNotFoundException {
 		ReversiController controller = new ReversiController();
 		
 		controller.humanTurn(2, 4); // place piece at (2,4) 0 indexed
 		assertEquals(4, controller.getHumanScore());
 	}
+	
+	/**
+	 * Test Case 6: Tests the
+	 * {@link controller.ReversiController#getComputerScore()} method when the
+	 * current computer score is 2 when no pieces have been placed.
+	 * 
+	 * @author Daniel Shapiro
+	 * @throws IOException Exception from Model that View needs to handle
+	 * @throws ClassNotFoundException Exception from Model that View needs to
+	 * handle
+	 */
+	@Test
+	void test7() throws IOException, ClassNotFoundException {
+		ReversiController controller = new ReversiController();
+		assertEquals(2, controller.getComputerScore());
+	}
+	
+	// TODO: Test when the computer has more pieces on the board
 
 }

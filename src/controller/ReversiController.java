@@ -96,10 +96,23 @@ public class ReversiController {
 	}
 	
 	/**
-	 * TODO not yet implemented
+	 * Returns a boolean to know if the human player won the game or not.
+	 * 
+	 * <p>First the game must be over so {@link #isGameOver()} is checked. If
+	 * the game is over then the {@link model.ReversiModel#didHumanWin()} is
+	 * called.</p>
+	 * 
+	 * @author Daniel Shapiro
+	 * @return A boolean, true that the human player won the game, false that
+	 * thegame is not over yet/ the human player did not win.
 	 */
 	public boolean didHumanWin() {
-		return false;
+		
+		// If the game is over check if the human won or not
+		if (this.isGameOver()) {
+			return this.modelObj.didHumanWin();
+		}
+		return false; // When the game is not over yet
 	}
 	
 	/**
@@ -107,18 +120,22 @@ public class ReversiController {
 	 * 
 	 * @author Daniel Shapiro
 	 * @return An integer, of the current player's score in the game which is
-	 * the count of the number of the human player's colored pieces are on the
-	 * board.
+	 * the count of the number of the human player's colored pieces that are on
+	 * the board.
 	 */
 	public int getHumanScore() {
 		return this.modelObj.getPlayerScore();
 	}
 	
 	/**
-	 * TODO
-	 * @return
+	 * Retrieves the current computer score.
+	 * 
+	 * @author Daniel Shapiro
+	 * @return An integer, of the current computer score in the game which is
+	 * the count of the number of the computer player's colored pieces that are
+	 * on the board.
 	 */
 	public int getComputerScore() {
-		return 0; // stub
+		return this.modelObj.getComputerScore();
 	}	
 }
