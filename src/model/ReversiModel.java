@@ -8,6 +8,7 @@ import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Observable;
+import java.util.Random;
 
 /**
  * Represents the model of the Reversi game using the MVC architecture. Provides
@@ -55,7 +56,7 @@ public class ReversiModel extends Observable {
 	private ReversiBoard board;
 	private static final int[][] GRID_DIRECTIONS = new int[][] {{-1, 1}, 
 		{0, 1}, {1, 1}, {1, 0}, {1, -1}, {0, -1}, {-1, -1}, {-1, 0}};
-		
+	
 	/**
 	 * Initializes the model by setting up the ReversiBoard.
 	 * 
@@ -74,6 +75,18 @@ public class ReversiModel extends Observable {
 			setPiece(Piece.BLACK, 4, 3);
 			setPiece(Piece.WHITE, 4, 4);
 		}
+	}
+	
+	/**
+	 * Notifies the observers of ReversiModel that a piece changed at position
+	 * (i, j) on the board.
+	 * 
+	 * @param i the row index
+	 * @param j the column index
+	 */
+	private void notifyChange(int i, int j) {
+		setChanged();
+		notifyObservers(new int[]{i, j}); 
 	}
 	
 	/**
@@ -112,9 +125,8 @@ public class ReversiModel extends Observable {
 	 */
 	public void setPiece(Piece piece, int i, int j) {
 		board.setPiece(piece.getValue(), i, j);
-		setChanged();
 		// Observers should know the coordinates of the change
-		notifyObservers(new int[]{i, j}); 
+		notifyChange(i, j);
 	}
 	
 	/**
@@ -375,44 +387,95 @@ public class ReversiModel extends Observable {
 	}
 	
 	/**
-	 * Returning the winning player Piece color.
 	 * 
-	 * @author Kevin Arguelles
-	 * @return the winning player
+	 * @param row
+	 * @param col
+	 * @return
 	 */
-	public Piece winner() {
-		// Count captured pieces
-		int player1Pieces = 0;
-		int player2Pieces = 0;
-		for (int i = 0; i < 8; i ++) {
-			for (int j = 0; j < 8; j++) {
-				if (pieceAt(i, j) == Piece.WHITE) {
-					player1Pieces++;
-				} else if (pieceAt(i, j) == Piece.BLACK) {
-					player2Pieces++;
+	private int numPiecesCaptured(int row, int col) {
+		Piece enemyPiece = Piece.WHITE;
+		int totalPiecesCaptured = 0;
+		for (int[] dir : GRID_DIRECTIONS) {
+			int i = row + dir[0];
+			int j = col + dir[1];
+			int piecesCaptured = 0;
+			boolean validCapture = false;
+			
+			while (!board.isOutOfBounds(i, j)) {
+				if (pieceAt(i, j) == Piece.EMPTY) {
+					break;
 				}
+				
+				if (pieceAt(i, j) == enemyPiece) {
+					piecesCaptured++;
+				} else {
+					// Only count a valid spot if enemy pieces are taken
+					if (piecesCaptured > 0)
+						validCapture = true;
+					break;
+				}
+				i += dir[0];
+				j += dir[1];
+			}
+			if (validCapture) {
+				totalPiecesCaptured += piecesCaptured;
 			}
 		}
-		// Determine winner
-		if (player1Pieces > player2Pieces) {
-			return Piece.WHITE;
-		} else if (player2Pieces > player1Pieces) {
-			return Piece.BLACK;
-		} else {
-			throw new IllegalStateException("Expected seperate check for tie. "
-					+ "Please handle ties with isTie().");
-		}
+		return totalPiecesCaptured;
 	}
 	
+	/**
+	 * Gets the best computer move by randomly selecting one of the available
+	 * moves that will capture the most pieces.
+	 * 
+	 * @throws IllegalStateException if this method is called and it is not the
+	 * computer turn
+	 * @return the best computer move randomly selected from moves that will
+	 * make the most captures
+	 */
+	public int[] getBestComputerMove() {
+		return getBestComputerMove(null);
+	}
 	
+	/**
+	 * Gets the best computer move by randomly selecting one of the available
+	 * moves that will capture the most pieces. This version of the method takes
+	 * a Random object which allows for the use of a set seed for testing.
+	 * 
+	 * @param random a Random object which allows for the use of a set seed for
+	 * testing
+	 * @throws IllegalStateException if this method is called and it is not the
+	 * computer turn
+	 * @return the best computer move randomly selected from moves that will
+	 * make the most captures
+	 */
+	public int[] getBestComputerMove(Random random) {
+		if (isHumanTurn()) {
+			throw new IllegalStateException("All computer logic should only be "
+					+ "ran when it is the computer turn.");
+		}
+		ArrayList<int[]> validSpots = getValidSpots();
+		ArrayList<int[]> bestSpots = new ArrayList<>();
+		int highestPiecesCaptured = 0;
+		for (int[] validSpot : validSpots) {
+			int piecesForSpot = numPiecesCaptured(validSpot[0], validSpot[1]);
+			
+			// Clear the bestSpots if there is a high value move found
+			if (piecesForSpot > highestPiecesCaptured) {
+				bestSpots.clear();
+				bestSpots.add(validSpot);
+				highestPiecesCaptured = piecesForSpot;
+			// Update the list of bestSpots if there is a tie
+			} else if (piecesForSpot == highestPiecesCaptured) {
+				bestSpots.add(validSpot);
+			}
+		}
+		if (random == null) {
+			random = new Random();
+		}
+		return bestSpots.get(random.nextInt(bestSpots.size()));
+	}
 	
-	
-	
-	
-	
-	
-	
-	// I do not think we need the winner() method since I will be using this one
 	/**
 	 * Returns a boolean do signal if the human player won or not.
 	 * 
@@ -468,7 +531,4 @@ public class ReversiModel extends Observable {
 		}
 		return false;
 	}
-	
-	
-	
 }
