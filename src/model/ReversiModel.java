@@ -125,7 +125,7 @@ public class ReversiModel extends Observable {
 	 * @param j the column index
 	 * @return the piece at position (i, j) on the board
 	 */
-	private Piece pieceAt(int i, int j) {
+	public Piece pieceAt(int i, int j) {
 		char pieceChar = board.pieceAt(i, j);
 		if (pieceChar == Piece.EMPTY.getValue()) {
 			return Piece.EMPTY;
@@ -154,6 +154,42 @@ public class ReversiModel extends Observable {
 	 */
 	public boolean isHumanTurn() {
 		return board.isHumanTurn();
+	}
+	
+	/**
+	 * Returns the number of white pieces captured on the board representing the
+	 * player score.
+	 * 
+	 * @return the number of white pieces captured on the board
+	 */
+	public int getPlayerScore() {
+		int score = 0;
+		for (int i = 0; i < 8; i++) {
+			for (int j = 0; j < 8; j++) {
+				if (pieceAt(i, j) == Piece.WHITE) {
+					score++;
+				}
+			}
+		}
+		return score;
+	}
+	
+	/**
+	 * Returns the number of black pieces captured on the board representing the
+	 * computer score.
+	 * 
+	 * @return the number of black pieces captured on the board
+	 */
+	public int getComputerScore() {
+		int score = 0;
+		for (int i = 0; i < 8; i++) {
+			for (int j = 0; j < 8; j++) {
+				if (pieceAt(i, j) == Piece.BLACK) {
+					score++;
+				}
+			}
+		}
+		return score;
 	}
 	
 	/**
