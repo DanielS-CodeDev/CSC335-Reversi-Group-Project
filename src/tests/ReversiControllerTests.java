@@ -23,7 +23,7 @@ class ReversiControllerTests {
 		assertEquals(true, controller.isHumanTurn());
 	}
 	
-	// Still need to test when its false
+	// TODO: Still need to test when its false
 	
 	/**
 	 * Test Case 2: Tests when the 
@@ -74,6 +74,24 @@ class ReversiControllerTests {
 		assertEquals(false, controller.isGameOver());
 	}
 	
-	// Add a test case when the game is over
+	// TODO: Add a test case when the game is over
+	
+	
+	/**
+	 * Test Case 4: Tests the {@link controller.ReversiController#isTie()}
+	 * method when the game is not at a tie.
+	 * 
+	 * @author Daniel Shapiro
+	 * @throws IOException Exception from Model that View needs to handle
+	 * @throws ClassNotFoundException Exception from Model that View needs to
+	 * handle
+	 */
+	@Test
+	void test4() throws IOException, ClassNotFoundException {
+		ReversiController controller = new ReversiController();
+		assertEquals(false, controller.isTie());							// Fixing the logic of model
+	}
+	
+	// TODO: Test when the game is at a tie
 
 }

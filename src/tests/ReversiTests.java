@@ -394,6 +394,7 @@ public class ReversiTests {
 	 * <p>Tests when spots are valid or not for both the computer and the
 	 * human user. The coordinates are 0 indexed.</p>
 	 * 
+	 * @author Daniel Shapiro
 	 * @throws IOException should not be raised under normal cases.
 	 * Expected to be handled by program using the board.
 	 * @throws ClassNotFoundException should not be raised under normal
@@ -418,7 +419,7 @@ public class ReversiTests {
 		// Test when the spot is not valid for a human
 		assertEquals(false, model.isSpotValid(3, 4));
 		
-		// Perform player move AND place piece at (2, 4)
+		// Perform human player move AND place piece at (2, 4)
 		ArrayList<int[]> validMoves = model.getValidSpots();
 		model.placePiece(validMoves.get(0)[0], validMoves.get(0)[1]);
 		model.nextPlayer();
@@ -450,7 +451,51 @@ public class ReversiTests {
 				
 		// Test when the spot is not valid for a human, place at computer spot
 		assertEquals(false, model.isSpotValid(2, 3));
-		
 	}
 	
+	/**
+	 * Tests the {@link model.ReversiModel#didHumanWin()} method.
+	 * 
+	 * <p>Tests when the human and computer have the same number of pieces,
+	 * human has one more than computer and the computer has one more than the
+	 * human.</p>
+	 * 
+	 * @author Daniel Shapiro
+	 * @throws IOException should not be raised under normal cases.
+	 * Expected to be handled by program using the board.
+	 * @throws ClassNotFoundException should not be raised under normal
+	 * conditions. Expected to be handled by program using the board.
+	 */
+	@Test
+	public void test_ReverseModel_didHumanWin()
+								throws ClassNotFoundException, IOException {
+		
+		ReversiModel model = new ReversiModel();
+		
+		File saveFile = new File("save_game.dat");
+		if (saveFile.exists()) {
+			saveFile.delete();
+		}
+		
+		// Check the players pieces counts are the same
+		assertEquals(false, model.didHumanWin());
+		
+		// Perform human player move AND place piece at (2, 4)
+		ArrayList<int[]> validMoves = model.getValidSpots();
+		model.placePiece(validMoves.get(0)[0], validMoves.get(0)[1]);
+		model.nextPlayer();
+		
+		// Check the when human player how one more piece than the computer
+		assertEquals(true, model.didHumanWin());
+		
+		// Have the computer place two more pieces so it has one more than human
+		validMoves = model.getValidSpots();		
+		model.placePiece(validMoves.get(0)[0], validMoves.get(0)[1]);
+		
+		validMoves = model.getValidSpots();		
+		model.placePiece(validMoves.get(0)[0], validMoves.get(0)[1]);
+		
+		// Check when the computer has one more piece than the human
+		assertEquals(false, model.didHumanWin());
+	}
 }

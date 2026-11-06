@@ -76,10 +76,23 @@ public class ReversiController {
 	}
 	
 	/**
-	 * TODO not yet implemented
+	 * Returns a boolean to know if the game is a tie.
+	 * 
+	 * <p>First the game must be over so {@link #isGameOver()} is checked. If
+	 * the game is over then the {@link model.ReversiModel#isTie()} is
+	 * called.</p>
+	 * 
+	 * @author Daniel Shapiro
+	 * @return A boolean, true that the game resulted in a tie, false that the
+	 * game is not over yet/ the game was not a tie.
 	 */
 	public boolean isTie() {
-		return false;
+		
+		// If the game is over check for the tie
+		if (this.isGameOver()) {
+			return this.modelObj.isTie();
+		}
+		return false; // When the game is not over yet
 	}
 	
 	/**
@@ -94,7 +107,7 @@ public class ReversiController {
 	 * @return
 	 */
 	public int getHumanScore() {
-		return 0; // stub
+		return this.modelObj.getPlayerScore(); // stub
 	}
 	
 	/**

@@ -412,6 +412,16 @@ public class ReversiModel extends Observable {
 	
 	
 	
+	// I do not think we need the winner() method since I will be using this one
+	/**
+	 * Returns a boolean do signal if the human player won or not.
+	 * @author Daniel Shapiro
+	 * @return A boolean, true that the human player won the game, false that
+	 * the human player lost the game so the computer won the game.
+	 */
+	public boolean didHumanWin() {
+		return this.getPlayerScore() > getComputerScore();
+	}
 	
 	// Can reorganize this later but I need this method for the controller
 	// The controller is a middle man and should not check if its within a list
