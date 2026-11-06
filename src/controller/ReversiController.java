@@ -8,7 +8,7 @@ import model.ReversiModel;
 public class ReversiController {
 	
 	/**
-	 * Holds an instance of the ReversiModel
+	 * Holds an instance of the ReversiModel.
 	 */
 	private ReversiModel modelObj;
 	
@@ -20,7 +20,8 @@ public class ReversiController {
 	}
 	
 	/**
-	 * Retrieves a boolean weather it is the humans turn or not.
+	 * Returns a boolean to know if the current player is human or the computer.
+	 * @author Daniel Shapiro
 	 * @return A boolean, true when it is the humans turn, false when it is not.
 	 */
 	public boolean isHumanTurn() {
@@ -28,29 +29,31 @@ public class ReversiController {
 	}
 	
 	/**
-	 * TODO not yet implemented
+	 * Places the piece for the human when the row and column are valid places
+	 * to set the piece.
+	 * 
+	 * <p>Method first checks that the row and column are valid using the
+	 * {@link model.ReversiModel#isSpotValid(row, col)} method. If the spot is
+	 * valid then a piece is placed at the coordinate using the
+	 * {@link model.ReversiModel#placePiece(row, col)} method.</p>
+	 * 
+	 * @author Daniel Shapiro
+	 * @param row An integer that represents the row
+	 * @param col An integer that represents the column
+	 * @return A boolean, true that the piece was placed at the coordinate.
+	 * False that the piece was not placed at the coordinate due to it not being
+	 * a valid coordinate.
 	 */
 	public boolean humanTurn(int row, int col) {
 		
-		ArrayList<int[]> validSpotList = this.modelObj.getValidSpots();
-		
-		System.out.println(validSpotList.toString());
-		
-		int[] coordPair = new int[2];
-		coordPair[0] = row;
-		coordPair[1] = col;
-		
-		if (!validSpotList.contains(coordPair)) {
-			System.out.println("NO IT DOES NOT");
+		// If the coordinate is not valid do not place on the board
+		if (!this.modelObj.isSpotValid(row, col)) {
 			return false;
 		}
-		System.out.println("YES IT DOES");
 		
-		// First need to check if the row, col is valid spot
-			// If not return false
-		
-		// If valid place piece
+		// If valid coordinate place piece and return true
 		this.modelObj.placePiece(row, col);
+		this.modelObj.nextPlayer(); // Switch to next player
 		return true;
 	}
 	
@@ -62,10 +65,14 @@ public class ReversiController {
 	}
 	
 	/**
-	 * TODO not yet implemented
+	 * Returns a boolean to know if the game is over or not using the
+	 * {@link model.ReversiModel#isGameOver()} method.
+	 * 
+	 * @author Daniel Shapiro
+	 * @return A boolean, true the game is over, false the game is not over.
 	 */
 	public boolean isGameOver() {
-		return false;
+		return this.modelObj.isGameOver();
 	}
 	
 	/**
@@ -98,17 +105,4 @@ public class ReversiController {
 		return 0; // stub
 	}
 	
-	/**
-	 * TODO not yet implemented
-	 */
-	private ArrayList<Integer[]> getValidSpots() {
-		return null;
-	}
-	
-	/**
-	 * TODO not yet implemented
-	 */
-	private ArrayList<Integer[]> getBorderingSpots() {
-		return null;
-	}
 }
