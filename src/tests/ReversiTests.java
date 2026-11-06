@@ -7,10 +7,12 @@ package tests;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.fail;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotEquals;
 
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Random;
 
 import org.junit.Test;
 
@@ -260,7 +262,6 @@ public class ReversiTests {
 		model.placePiece(0, 0);
 		assertEquals(true, model.isGameOver());
 		assertEquals(false, model.isTie());
-		assertEquals(Piece.WHITE, model.winner());
 		
 		model = new ReversiModel();
 		assertEquals(false, model.isGameOver());
@@ -280,7 +281,6 @@ public class ReversiTests {
 		model.placePiece(0, 0);
 		assertEquals(true, model.isGameOver());
 		assertEquals(false, model.isTie());
-		assertEquals(Piece.BLACK, model.winner());
 		// Create a scenario where the pieces are equal (tie game)
 		model = new ReversiModel();
 		for (int i = 0; i < 3; i++) {
@@ -303,46 +303,62 @@ public class ReversiTests {
 		}
 		assertEquals(true, model.isTie());
 	}
+	
 	/**
-	 * Tests for a checked exception when attempting to check for a winner when
-	 * a tie is present using the ReversiModel.
+	 * Tests the logic for finding the best computer move on given (computer)
+	 * turns.
 	 * 
-	 * @author Kevin Arguelles
 	 * @throws IOException should not be raised under normal cases.
 	 * Expected to be handled by program using the board.
 	 * @throws ClassNotFoundException should not be raised under normal
 	 * conditions. Expected to be handled by program using the board.
 	 */
 	@Test
-	public void tests_ReversiModel_errorCase() throws
-			ClassNotFoundException, IOException {
+	public void tests_ReversiModel_getBestComputerMove()
+			throws ClassNotFoundException, IOException {
 		File saveFile = new File("save_game.dat");
 		if (saveFile.exists()) {
 			saveFile.delete();
 		}
 		ReversiModel model = new ReversiModel();
-		for (int i = 0; i < 3; i++) {
-			for (int j = 0; j < 8; j++) {
-				model.setPiece(Piece.WHITE, i, j);
-			}
-		}
-		for (int j = 0; j < 2; j++) {
-			model.setPiece(Piece.WHITE, 3, j);
-			model.setPiece(Piece.WHITE, 4, j);
-		}
-		for (int i = 5; i < 8; i++) {
-			for (int j = 0; j < 8; j++) {
-				model.setPiece(Piece.BLACK, i, j);
-			}
-		}
-		for (int j = 5; j < 7; j++) {
-			model.setPiece(Piece.BLACK, 3, j);
-			model.setPiece(Piece.BLACK, 4, j);
-		}
+		// Ensure you can't call getBestComputerMove() at the wrong time
 		assertThrows(IllegalStateException.class, () -> {
-			model.winner();
+			model.getBestComputerMove();
 		});
+		// Have the player make a move
+		model.placePiece(2, 4);
+		model.nextPlayer();
+		Random random = new Random();
+		random.setSeed(3);
+		// Test for coverage (no seed)
+		int[] computerMove = model.getBestComputerMove();
+		assertNotEquals(null, computerMove);
+		// Test with seed (first computer move)
+		computerMove = model.getBestComputerMove(random);
+		assertEquals(4, computerMove[0]);
+		assertEquals(5, computerMove[1]);
+		model.placePiece(computerMove[0], computerMove[1]);
+		model.nextPlayer();
+		// Have the player make a move
+		model.placePiece(5, 4);
+		model.nextPlayer();
+		// Second computer move
+		computerMove = model.getBestComputerMove(random);
+		assertEquals(2, computerMove[0]);
+		assertEquals(3, computerMove[1]);
+		model.placePiece(computerMove[0], computerMove[1]);
+		model.nextPlayer();
+		// Have the player make a move
+		model.placePiece(4, 6);
+		model.nextPlayer();
+		// Third computer move
+		computerMove = model.getBestComputerMove(random);
+		model.placePiece(computerMove[0], computerMove[1]);
+		assertEquals(4, computerMove[0]);
+		assertEquals(7, computerMove[1]);
+		model.nextPlayer();
 	}
+	
 	/**
 	 * Tests save/load functionality of the ReversiModel
 	 * 
@@ -381,13 +397,7 @@ public class ReversiTests {
 		model = new ReversiModel();
 		assertEquals(Piece.EMPTY, model.pieceAt(2, 4));
 	}
-	
-	
-	
-	
-	// Can clean this up later
 
-	
 	/**
 	 * Tests the {@link model.ReversiModel#isSpotValid(row, col)} method.
 	 * 
@@ -404,12 +414,12 @@ public class ReversiTests {
 	public void tests_ReversiModel_isSpotValid()
 								throws ClassNotFoundException, IOException {
 		
-		ReversiModel model = new ReversiModel();
-		
 		File saveFile = new File("save_game.dat");
 		if (saveFile.exists()) {
 			saveFile.delete();
 		}
+		
+		ReversiModel model = new ReversiModel();
 		
 		// -- Test human spot if valid or not --
 		
@@ -470,12 +480,12 @@ public class ReversiTests {
 	public void test_ReverseModel_didHumanWin()
 								throws ClassNotFoundException, IOException {
 		
-		ReversiModel model = new ReversiModel();
-		
 		File saveFile = new File("save_game.dat");
 		if (saveFile.exists()) {
 			saveFile.delete();
 		}
+		
+		ReversiModel model = new ReversiModel();
 		
 		// Check the players pieces counts are the same
 		assertEquals(false, model.didHumanWin());
