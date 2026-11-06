@@ -125,7 +125,7 @@ public class ReversiModel extends Observable {
 	 * @param j the column index
 	 * @return the piece at position (i, j) on the board
 	 */
-	private Piece pieceAt(int i, int j) {
+	public Piece pieceAt(int i, int j) {
 		char pieceChar = board.pieceAt(i, j);
 		if (pieceChar == Piece.EMPTY.getValue()) {
 			return Piece.EMPTY;
