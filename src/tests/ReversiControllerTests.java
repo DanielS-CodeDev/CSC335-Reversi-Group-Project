@@ -12,6 +12,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.io.IOException;
 import org.junit.jupiter.api.Test;
 import controller.ReversiController;
+import model.ReversiModel;
 
 class ReversiControllerTests {
 	
@@ -26,8 +27,8 @@ class ReversiControllerTests {
 	 */
 	@Test
 	void test1() throws IOException, ClassNotFoundException {
-		
-		ReversiController controller = new ReversiController();
+		ReversiModel model = new ReversiModel();
+		ReversiController controller = new ReversiController(model);
 		assertEquals(true, controller.isHumanTurn());
 	}
 	
@@ -48,7 +49,8 @@ class ReversiControllerTests {
 	 */
 	@Test
 	void test1_1() throws IOException, ClassNotFoundException {
-		ReversiController controller = new ReversiController();
+		ReversiModel model = new ReversiModel();
+		ReversiController controller = new ReversiController(model);
 		
 		// Ensures that it is the human turn
 		assertEquals(true, controller.isHumanTurn());
@@ -73,7 +75,8 @@ class ReversiControllerTests {
 	@Test
 	void test2() throws IOException, ClassNotFoundException {
 		
-		ReversiController controller = new ReversiController();
+		ReversiModel model = new ReversiModel();
+		ReversiController controller = new ReversiController(model);
 		assertEquals(true, controller.humanTurn(2, 4));
 	}
 	
@@ -90,7 +93,8 @@ class ReversiControllerTests {
 	@Test
 	void test2_1() throws IOException, ClassNotFoundException {
 		
-		ReversiController controller = new ReversiController();
+		ReversiModel model = new ReversiModel();
+		ReversiController controller = new ReversiController(model);
 		assertEquals(false, controller.humanTurn(3, 2));
 	}
 	
@@ -105,7 +109,8 @@ class ReversiControllerTests {
 	 */
 	@Test
 	void test3() throws IOException, ClassNotFoundException {
-		ReversiController controller = new ReversiController();
+		ReversiModel model = new ReversiModel();
+		ReversiController controller = new ReversiController(model);
 		assertEquals(false, controller.isGameOver());
 	}
 	
@@ -121,7 +126,8 @@ class ReversiControllerTests {
 	 */
 	@Test
 	void test3_1() throws IOException, ClassNotFoundException {
-		ReversiController controller = new ReversiController();
+		ReversiModel model = new ReversiModel();
+		ReversiController controller = new ReversiController(model);
 		
 		// Perform the human turn twice in a row to flip all black pieces
 		controller.humanTurn(2, 4);
@@ -146,7 +152,8 @@ class ReversiControllerTests {
 	 */
 	@Test
 	void test4() throws IOException, ClassNotFoundException {
-		ReversiController controller = new ReversiController();
+		ReversiModel model = new ReversiModel();
+		ReversiController controller = new ReversiController(model);
 		assertEquals(true, controller.isTie());
 	}
 	
@@ -164,7 +171,8 @@ class ReversiControllerTests {
 	 */
 	@Test
 	void test4_1() throws IOException, ClassNotFoundException {
-		ReversiController controller = new ReversiController();
+		ReversiModel model = new ReversiModel();
+		ReversiController controller = new ReversiController(model);
 		
 		// Place a human piece
 		controller.humanTurn(2, 4);
@@ -183,7 +191,8 @@ class ReversiControllerTests {
 	 */
 	@Test
 	void test5() throws IOException, ClassNotFoundException {
-		ReversiController controller = new ReversiController();
+		ReversiModel model = new ReversiModel();
+		ReversiController controller = new ReversiController(model);
 		assertEquals(false, controller.didHumanWin());
 	}
 	
@@ -200,7 +209,8 @@ class ReversiControllerTests {
 	 */
 	@Test
 	void test5_1() throws IOException, ClassNotFoundException {
-		ReversiController controller = new ReversiController();
+		ReversiModel model = new ReversiModel();
+		ReversiController controller = new ReversiController(model);
 		
 		// Perform the human turn twice in a row to flip all black pieces
 		controller.humanTurn(2, 4);
@@ -223,7 +233,8 @@ class ReversiControllerTests {
 	 */
 	@Test
 	void test6() throws IOException, ClassNotFoundException {
-		ReversiController controller = new ReversiController();
+		ReversiModel model = new ReversiModel();
+		ReversiController controller = new ReversiController(model);
 		assertEquals(2, controller.getHumanScore());
 	}
 	
@@ -242,7 +253,8 @@ class ReversiControllerTests {
 	 */
 	@Test
 	void test6_1() throws IOException, ClassNotFoundException {
-		ReversiController controller = new ReversiController();
+		ReversiModel model = new ReversiModel();
+		ReversiController controller = new ReversiController(model);;
 		
 		controller.humanTurn(2, 4); // place piece at (2,4) 0 indexed
 		assertEquals(4, controller.getHumanScore());
@@ -260,7 +272,8 @@ class ReversiControllerTests {
 	 */
 	@Test
 	void test7() throws IOException, ClassNotFoundException {
-		ReversiController controller = new ReversiController();
+		ReversiModel model = new ReversiModel();
+		ReversiController controller = new ReversiController(model);
 		assertEquals(2, controller.getComputerScore());
 	}
 	
@@ -280,7 +293,8 @@ class ReversiControllerTests {
 	 */
 	@Test
 	void test7_1() throws IOException, ClassNotFoundException {
-		ReversiController controller = new ReversiController();
+		ReversiModel model = new ReversiModel();
+		ReversiController controller = new ReversiController(model);
 		
 		// Perform the human turn
 		controller.humanTurn(2, 4); // place piece at (2,4) 0 indexed
@@ -302,7 +316,8 @@ class ReversiControllerTests {
 	 */
 	@Test
 	void test8() throws IOException, ClassNotFoundException {
-		ReversiController controller = new ReversiController();
+		ReversiModel model = new ReversiModel();
+		ReversiController controller = new ReversiController(model);
 		
 		// Perform the human turn twice in a row to flip all black pieces
 		controller.humanTurn(2, 4);
@@ -325,7 +340,8 @@ class ReversiControllerTests {
 	 */
 	@Test
 	void test8_1() throws IOException, ClassNotFoundException {
-		ReversiController controller = new ReversiController();
+		ReversiModel model = new ReversiModel();
+		ReversiController controller = new ReversiController(model);
 		
 		// Perform the human turn twice in a row to flip all black pieces
 		controller.humanTurn(2, 4);

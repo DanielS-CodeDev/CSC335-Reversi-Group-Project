@@ -12,6 +12,7 @@ package view;
 import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.stage.Stage;
+import model.ReversiModel;
 import javafx.scene.Scene;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.paint.Color;
@@ -28,9 +29,12 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
 
+import java.io.IOException;
 import java.util.HashMap;
 import java.util.Observable;
 import java.util.Observer;
+
+import controller.ReversiController;
 
 @SuppressWarnings("deprecation") // Suppresses Observer/ Observable warning
 public class ReversiView extends Application implements Observer {
@@ -48,10 +52,7 @@ public class ReversiView extends Application implements Observer {
 	/**
 	 * ReversiController, holds an instance of the controller class.
 	 */
-	
-	/**
-	 * ReversiModel, holds an instance of the model class.
-	 */
+	private ReversiController controllerObj;
 	
 	/**
 	 * Creates, setsup and shows the programStage (Reversi GUI).
@@ -68,6 +69,11 @@ public class ReversiView extends Application implements Observer {
 	 */
 	@Override
 	public void start(Stage programStage) {
+		
+		// If an error occured do not open the game
+		if (!this.setUpController()) {
+			return;
+		}
 		
 		programStage.setTitle("Reversi"); // Set the window title
 		programStage.setResizable(false); // Can't resize window
@@ -104,6 +110,40 @@ public class ReversiView extends Application implements Observer {
 	// TODO
 	public void update(Observable o, Object arg) {
 		
+	}
+	
+	/**
+	 * Instantiates the {@link ReversiModel} class and the
+	 * {@link ReversiController} class and sets it as the {@link #controllerObj}
+	 * field.
+	 * 
+	 * <p>If an exception occurs while creating the {@link ReversiModel} class
+	 * then the exception is handled and a pop up is created using the
+	 * {@link createPopUp(AlertType, String, String)} method.</p>
+	 * 
+	 * @return A boolean, true is no errors occured while setting up the
+	 * {@link ReversiController} class. False that an error occured.
+	 */
+	private boolean setUpController() {
+		
+		try {
+			ReversiModel modelObj = new ReversiModel();
+			modelObj.addObserver(this); // Add the GUI view as an observer
+			this.controllerObj = new ReversiController(modelObj);
+		}
+		
+		catch (IOException e1) {
+			createPopUp(AlertType.ERROR, "ERROR HAS OCCURED", 
+				"I/O Error with the contrsuction of the model.");
+			return false;
+		}
+		
+		catch (ClassNotFoundException e1) {
+			createPopUp(AlertType.ERROR, "ERROR HAS OCCURED", 
+			"Class Not Found Error with the contrsuction of the model.");
+			return false;
+		}
+		return true;
 	}
 	
 	/**
@@ -224,6 +264,8 @@ public class ReversiView extends Application implements Observer {
 		// Testing turning on the color
 		String coord = row + " " + col;
 		
+		
+		// Commented it out since this is the blue from testing
 		Circle currPiece = this.coordCircle.get(coord);
 		currPiece.setFill(Color.BLUE);
 		

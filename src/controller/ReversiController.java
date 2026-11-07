@@ -24,13 +24,12 @@ public class ReversiController {
 	 * Constructor of the class and constructs a {@link model.ReversiModel}
 	 * instance.
 	 * 
-	 * @throws IOException raised if a file doesn't exist after the model
-	 * constructor determines it exists or some other unknown IO issue.
-	 * @throws ClassNotFoundException should not be raised under normal
-	 * circumstances within in the model
+	 * @author Daniel Shapiro
+	 * @params modelObj A ReversiModel object that is passed into the controller
+	 * to be used.
 	 */
-	public ReversiController() throws IOException, ClassNotFoundException {
-		this.modelObj = new ReversiModel();
+	public ReversiController(ReversiModel modelObj)  {
+		this.modelObj = modelObj;
 	}
 	
 	/**
