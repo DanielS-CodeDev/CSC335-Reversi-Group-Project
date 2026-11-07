@@ -137,6 +137,7 @@ public class ReversiBoard implements Serializable {
 		ReversiBoard board = (ReversiBoard) in.readObject();
 		in.close();
 		grid = board.grid;
+		isHumanTurn = board.isHumanTurn;
 		return true;
 	}
 	
