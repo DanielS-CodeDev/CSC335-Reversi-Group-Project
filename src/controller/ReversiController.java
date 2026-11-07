@@ -58,10 +58,13 @@ public class ReversiController {
 	}
 	
 	/**
-	 * TODO not yet implemented
+	 * Performs the computer's turn by calling the
+	 * {@link model.ReversiModel#runComputerTurn()} method.
+	 * @author Daniel Shapiro
 	 */
 	public void computerTurn() {
-		
+		this.modelObj.runComputerTurn();
+		this.modelObj.nextPlayer(); // Switch to next player
 	}
 	
 	/**

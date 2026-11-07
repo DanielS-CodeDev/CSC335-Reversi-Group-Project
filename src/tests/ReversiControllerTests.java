@@ -154,7 +154,7 @@ class ReversiControllerTests {
 	}
 	
 	/**
-	 * Test Case 6: Tests the
+	 * Test Case 7: Tests the
 	 * {@link controller.ReversiController#getComputerScore()} method when the
 	 * current computer score is 2 when no pieces have been placed.
 	 * 
@@ -170,5 +170,9 @@ class ReversiControllerTests {
 	}
 	
 	// TODO: Test when the computer has more pieces on the board
+	
+	
+	
+	
 
 }

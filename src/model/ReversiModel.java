@@ -432,8 +432,12 @@ public class ReversiModel extends Observable {
 	 * the {@link #getBestComputerMove()} then the method calls the
 	 * {@link placePiece(row, col)} to place the piece on the board at that
 	 * given coordinate.</p>
+	 * @author Daniel Shapiro
 	 */
 	public void runComputerTurn() {
+		
+		// return a bool and check if valid spot at the start
+		
 		int[] coord = getBestComputerMove(); // Get the coordinate
 		this.placePiece(coord[0], coord[1]); // Place the coordinate
 	}

@@ -508,4 +508,8 @@ public class ReversiTests {
 		// Check when the computer has one more piece than the human
 		assertEquals(false, model.didHumanWin());
 	}
+	
+	
+	// Add runComputerTurn() 
+	
 }
