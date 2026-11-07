@@ -57,10 +57,6 @@ public class ReversiView extends Application implements Observer {
 	 */
 	private ReversiController controllerObj;
 	
-	/**
-	 * 
-	 */
-	private PauseTransition delay;
 	
 	/**
 	 * Creates, setsup and shows the programStage (Reversi GUI).
@@ -95,7 +91,7 @@ public class ReversiView extends Application implements Observer {
 		borderLayout.setTop(menuBar);
 		
 		// Create the label for the score and set the field value
-		this.scoreLabel = new Label("White: 0 - Black: 0");
+		this.scoreLabel = new Label("White: 2 - Black: 2");
 		borderLayout.setBottom(this.scoreLabel);
 		
 		programStage.setScene(scene); // Set scene to stage
@@ -111,8 +107,6 @@ public class ReversiView extends Application implements Observer {
 		if (!this.setUpController()) {
 			return;
 		}
-		
-		createDeplayEvent();
 		
 		programStage.show(); // Show stage
 	}
@@ -135,14 +129,6 @@ public class ReversiView extends Application implements Observer {
 		int[] argArr = (int[]) arg;
 		
 		updateBoard(argArr);
-		
-		// If it is the initial board set up do not need to do rest of load
-		
-	
-		
-		// Always switch to the next player
-		
-		//this.controllerObj.computerTurn();
 	}
 	
 	
@@ -212,7 +198,7 @@ public class ReversiView extends Application implements Observer {
 	
 	/**
 	 * Instantiates the {@link ReversiModel} class and the
-	 * {@link ReversiController} class and sets it as the {@link #controllerObj} // edit here
+	 * {@link ReversiController} class and sets it as the {@link #controllerObj}
 	 * field.
 	 * 
 	 * <p>If an exception occurs while creating the {@link ReversiModel} class
@@ -230,7 +216,6 @@ public class ReversiView extends Application implements Observer {
 			modelObj.addObserver(this); // Add the GUI view as an observer
 			
 			this.controllerObj = new ReversiController(modelObj);
-			
 			modelObj.setUpBoard(); // Set up the board/ load it
 		}
 		
@@ -255,12 +240,13 @@ public class ReversiView extends Application implements Observer {
 	 * <p>Method is called in the {@link start(Stage)} method. Method calls the
 	 * {@link createCell()} method to create a single cell. Calls the
 	 * {@link createPiece()} method to create the circle that is added to the
-	 * cell. The background color of the GridPane is set to green. </p>
-	 * 
-	 * @return A GridPane object that holds a 8 x 8 grid that holds
-	 * 44 x 44 pixel cells with transparent Circle objects.
+	 * cell. The background color of the GridPane is set to green. Also 
+	 * the event a mouse is clicked on the board is defined by calling the
+	 * {@link #clickeEvent(double x, double y)}.</p>
 	 * 
 	 * @author Daniel Shapiro
+	 * @return A GridPane object that holds a 8 x 8 grid that holds
+	 * 44 x 44 pixel cells with transparent Circle objects.
 	 */
 	private GridPane createBoard() {
 		
@@ -286,13 +272,10 @@ public class ReversiView extends Application implements Observer {
 			}
 		}
 		
-		// TODO - Set the gameGrid 
+		// Defines when the human user clicks the mouse
 		gameGrid.setOnMouseClicked((MouseEvent event) -> {
-			
-			System.out.println(event.getX() + " " + event.getY());
-			clickEvent(event.getX() , event.getY());
-			
-			});
+			clickEvent(event.getX(), event.getY());
+		});
 		
 		return gameGrid;
 	}
@@ -302,9 +285,8 @@ public class ReversiView extends Application implements Observer {
 	 * 
 	 * <p>The cell has a black 1 pixel boarder and is 44 by 44 pixels.</p>
 	 * 
-	 * @return A StackPane object of the created cell.
-	 * 
 	 * @author Daniel Shapiro
+	 * @return A StackPane object of the created cell.
 	 */
 	private StackPane createCell() {
 		
@@ -326,12 +308,11 @@ public class ReversiView extends Application implements Observer {
 	 * 
 	 * <p>Method is called within the {@link #createBoard()} method.</p>
 	 * 
+	 * @author Daniel Shapiro
 	 * @param row An integer that represents the row the circle will be
 	 * @param col An integer that represents the column the circle will be
 	 * @return A Circle object that has a 20 pixel radius with a transparent
 	 * color.
-	 * 
-	 * @author Daniel Shapiro
 	 */
 	private Circle createPiece(int row, int col) {
 		
@@ -359,58 +340,70 @@ public class ReversiView extends Application implements Observer {
 		int row = (int) (y - 8) / 44;
 		int col = (int) (x - 8) / 44;
 		
+		gameLoop(row, col); // Call the game loop
+		endOfTurn(); // At end of game loop, update score, check if won
+	}
+	
+	private void gameLoop(int row, int col) {
+		
 		// Make sure that it is the human's turn
 		if (controllerObj.isHumanTurn()) {	
-			
 			boolean wasPiecePlaced = controllerObj.humanTurn(row, col);
 			
-			// Ensure that the piece was placed
+			// Ensure piece was placed if not placed then it was an invalid move
 			if (wasPiecePlaced) {
 				this.controllerObj.nextPlayer(); // Move to computer turn
-				performComputerMove(); // Player the computer move
+				gameLoop(-1, -1); // Perform computer move
 			}
-
-		}	
-	}
-	
-	private void performComputerMove() {
-		delay.play();
-	}
-	
-	private void createDeplayEvent() {
+		}
 		
-		// Create a 1 second delay
-		PauseTransition delay = new PauseTransition(Duration.seconds(1));
-		
-		// Define what the delay must do when it finishes
-		delay.setOnFinished( (event) -> {
+		// Computer's turn 
+		else {
 			
-			// If the list is empty go to the human
+			// If the number of valid spots is empty go to the human
 			if (this.controllerObj.isValidSpotsListEmpty()) {
 				this.controllerObj.nextPlayer(); // Move to human turn
-				System.out.println("HUMAN TURN");
+				return;
 			}
 			
-			else {
-				computerMoveLogic();
+			this.controllerObj.computerTurn(); // Perform computer turn
+			this.controllerObj.nextPlayer(); // Move to human turn
+			
+			//If the number of valid spits is empty for the human: computer goes
+			if (this.controllerObj.isValidSpotsListEmpty()) {
+				this.controllerObj.nextPlayer(); // Move back to computer
+				gameLoop(-1, -1); // Perform computer move
+				endOfTurn();
 			}
-		});
-
-		this.delay = delay; 
-		
-	}
-	
-	private void computerMoveLogic() {
-		
-		this.controllerObj.computerTurn();
-		this.controllerObj.nextPlayer(); // Move to human turn
-		
-		// If the list is empty for the human: computer go again
-		if (this.controllerObj.isValidSpotsListEmpty()) {
-			this.controllerObj.nextPlayer(); // Move back to computer
-			computerMoveLogic(); // Perform the computer move logic again without delay
 		}
 	}
+	
+	private void endOfTurn() {
+
+		updateScoreLabel(); // Update the score
+		
+		// Check to see if the game is over
+		if (this.controllerObj.isGameOver()) {
+			
+			// Check to see if human and computer tied
+			if (this.controllerObj.isTie()) {
+				createPopUp(AlertType.INFORMATION, "Message", "You tied!");
+				return;
+			}
+			
+			// If the human won the game
+			if (this.controllerObj.didHumanWin()) {
+				createPopUp(AlertType.INFORMATION, "Message", "You won!");
+				return;
+			}
+			
+			// When the computer wins the game
+			createPopUp(AlertType.INFORMATION, "Message", "You lost!");
+			return;	
+		}
+	}
+	
+	// TODO add lock circles
 	
 	
 	
@@ -464,10 +457,10 @@ public class ReversiView extends Application implements Observer {
 		
 		// TODO
 		// Get the Human (White) score
-		int humanScore = 0; // use controller
+		int humanScore = this.controllerObj.getHumanScore();
 		
 		// Get the Computer (Blank) score
-		int computerScore = 0; // use controller
+		int computerScore = this.controllerObj.getComputerScore();
 		
 		// Update the score label
 		this.scoreLabel.setText(
