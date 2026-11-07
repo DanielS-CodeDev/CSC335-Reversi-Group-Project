@@ -61,13 +61,25 @@ public class ReversiModel extends Observable {
 	 * Initializes the model by setting up the ReversiBoard.
 	 * 
 	 * @author Kevin Arguelles
+	 
+	 */
+	public ReversiModel() {
+		board = new ReversiBoard();
+		
+	}
+	
+	/**
+	 * Sets up the internal board for the model. This method will attempt to
+	 * load a previous state from save_game.dat and if there isn't save data
+	 * the a board for a new game is created.
+	 *
+	 * @author Kevin Arguelles
 	 * @throws IOException raised if a file doesn't exist after the constructor
 	 * determines it exists or some other unknown IO issue.
 	 * @throws ClassNotFoundException should not be raised under normal
 	 * circumstances
 	 */
-	public ReversiModel() throws IOException, ClassNotFoundException {
-		board = new ReversiBoard();
+	public void setUpBoard() throws IOException, ClassNotFoundException {
 		boolean noPreviousSave = !board.load();
 		if (noPreviousSave) {
 			setPiece(Piece.WHITE, 3, 3);
@@ -84,19 +96,6 @@ public class ReversiModel extends Observable {
 				}
 			}
 		}
-	}
-	
-	
-	// In order for the notification to work I need to have a setUpBoard
-	// method to load the board. Basically move the ReversiModel contructor
-	// here
-	
-	public void setUpBoard() {
-		
-		setPiece(Piece.WHITE, 3, 3);
-		setPiece(Piece.BLACK, 3, 4);
-		setPiece(Piece.BLACK, 4, 3);
-		setPiece(Piece.WHITE, 4, 4);
 	}
 	
 	
@@ -417,10 +416,14 @@ public class ReversiModel extends Observable {
 	}
 	
 	/**
+	 * Gets the number of pieces captured for the computer if a move is made
+	 * at position (i, j).
 	 * 
-	 * @param row
-	 * @param col
-	 * @return
+	 * @author Kevin Arguelles
+	 * @param row the row index
+	 * @param col the col index
+	 * @return the number of pieces captured for the computer making a move at
+	 * position (i, j)
 	 */
 	private int numPiecesCaptured(int row, int col) {
 		Piece enemyPiece = Piece.WHITE;
