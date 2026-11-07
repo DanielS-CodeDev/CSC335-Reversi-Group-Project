@@ -81,24 +81,7 @@ public class ReversiView extends Application implements Observer {
 		
 		programStage.setTitle("Reversi"); // Set the window title
 		programStage.setResizable(false); // Can't resize window
-		BorderPane borderLayout = new BorderPane(); // layout with borderpane
-		
-		Scene scene = new Scene(borderLayout);
-		
-		// Call createBoard to create board
-		this.gameGrid = this.createBoard();
-		
-		// Add the board to the center of boarder pane
-		borderLayout.setCenter(gameGrid);
-		
-		// Create the menu bar and add to boardlayout
-		MenuBar menuBar = this.createMenu();
-		borderLayout.setTop(menuBar);
-		
-		// Create the label for the score and set the field value
-		this.scoreLabel = new Label("White: 2 - Black: 2");
-		borderLayout.setBottom(this.scoreLabel);
-		
+		Scene scene = this.createScene(); // Create the scene
 		programStage.setScene(scene); // Set scene to stage
 		
 		// Set what happends when the window is closed
@@ -108,12 +91,36 @@ public class ReversiView extends Application implements Observer {
 			programStage.close(); // Finally close the window
 		});
 		
-		// If an error occured do not open the game
-		if (!this.setUpController()) {
-			return;
+		programStage.show(); // Show stage
+	}
+	
+	private Scene createScene() {
+		
+		this.createController(); // Create the controller
+		BorderPane borderLayout = new BorderPane(); // layout with borderpane
+		Scene scene = new Scene(borderLayout); // Create the scene
+		
+		// Call createBoard to create board
+		this.gameGrid = this.createBoard();
+		
+		// Add the board to the center of boarder pane
+		borderLayout.setCenter(gameGrid);
+		
+		// Set up the game board, either fresh or from a save
+		if (!this.setGameBoard()) {
+			System.exit(1); // If an error occured do not open the game
 		}
 		
-		programStage.show(); // Show stage
+		// Create the menu bar and add to boardlayout
+		MenuBar menuBar = this.createMenu();
+		borderLayout.setTop(menuBar);
+		
+		// Create the label for the score and set the field value
+		this.scoreLabel = new Label("");
+		this.updateScoreLabel();
+		borderLayout.setBottom(this.scoreLabel);
+		
+		return scene;
 	}
 	
 	// TODO
@@ -216,21 +223,34 @@ public class ReversiView extends Application implements Observer {
 	 * {@link ReversiController} class and sets it as the {@link #controllerObj}
 	 * field.
 	 * 
-	 * <p>If an exception occurs while creating the {@link ReversiModel} class
-	 * then the exception is handled and a pop up is created using the
-	 * {@link createPopUp(AlertType, String, String)} method.</p>
+	 * <p>Creates the classes and added the current instance of ReversiView
+	 * to the observers list for the {@link ReversiModel}.</p>
 	 * 
 	 * @author Daniel Shapiro
 	 * @return A boolean, true is no errors occured while setting up the
 	 * {@link ReversiController} class. False that an error occured.
 	 */
-	private boolean setUpController() {
+	private void createController() {
+		ReversiModel modelObj = new ReversiModel();
+		modelObj.addObserver(this); // Add the GUI view as an observer
+		this.controllerObj = new ReversiController(modelObj);
+	}
+	
+	/**
+	 * Set's up the game board by adding the pieces by calling the
+	 * {@link controller.ReversiController#setUpBoard()} method.
+	 * 
+	 * <p>If an exception occurs while creating the board then the exception is
+	 * handled and a pop up is created using the
+	 * {@link createPopUp(AlertType, String, String)} method.</p>
+	 * 
+	 * @author Daniel Shapiro
+	 * @return A boolean, true is no errors occurred while setting up the the
+	 * board. False that an error occurred.
+	 */
+	private boolean setGameBoard() {
 		
 		try {
-			ReversiModel modelObj = new ReversiModel();
-			modelObj.addObserver(this); // Add the GUI view as an observer
-			
-			this.controllerObj = new ReversiController(modelObj);
 			this.controllerObj.setUpBoard(); // Set up the board/ load it
 		}
 		
