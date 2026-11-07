@@ -6,8 +6,9 @@
 package controller;
 import java.io.IOException;
 import java.util.ArrayList;
-
 import model.ReversiModel;
+
+// Job of view to do the player switching
 
 public class ReversiController {
 	
@@ -45,10 +46,8 @@ public class ReversiController {
 	 * <p>Method first checks that the row and column are valid using the
 	 * {@link model.ReversiModel#isSpotValid(row, col)} method. If the spot is
 	 * valid then a piece is placed at the coordinate using the
-	 * {@link model.ReversiModel#placePiece(row, col)} method. Switching to the
-	 * next player always occurs no matter what by using the
-	 * {@link model.ReversiModel#nextPlayer()}. Method assumes that the list
-	 * of valid spots is not empty.</p>
+	 * {@link model.ReversiModel#placePiece(row, col)} method. Method assumes
+	 * that the list of valid spots is not empty.</p>
 	 * 
 	 * @author Daniel Shapiro
 	 * @param row An integer that represents the row
@@ -67,7 +66,6 @@ public class ReversiController {
 			this.modelObj.placePiece(row, col);
 		}
 		
-		this.modelObj.nextPlayer(); // Always Switch to next player
 		return isCoordValid; // If the piece could be placed or not.
 	}
 	
@@ -75,10 +73,7 @@ public class ReversiController {
 	 * Performs the computer's turn.
 	 * 
 	 * <p>Calls the {@link model.ReversiModel#runComputerTurn()} method to find
-	 * and place a piece on the board then calls the
-	 * {@link model.ReversiModel#nextPlayer()} to switch to the next player.
-	 * Switching to the next player happens no matter if the computer could
-	 * place a piece or not.</p>
+	 * and place a piece on the board.</p>
 	 * 
 	 * @author Daniel Shapiro
 	 * @return A boolean, which is captured from the return of the
@@ -94,8 +89,6 @@ public class ReversiController {
 		if (!isListEmpty) {
 			this.modelObj.runComputerTurn();
 		}
-		
-		this.modelObj.nextPlayer(); // Switch to next player
 		return isListEmpty;
 	}
 	

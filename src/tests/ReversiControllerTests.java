@@ -25,6 +25,12 @@ class ReversiControllerTests {
 	
 	// TODO: Still need to test when its false
 	
+	@Test
+	void test1_1() throws IOException, ClassNotFoundException {
+		ReversiController controller = new ReversiController();
+		assertEquals(true, controller.isHumanTurn());
+	}
+	
 	/**
 	 * Test Case 2: Tests when the 
 	 * {@link controller.ReversiController#humanTurn(row, col)} method using
