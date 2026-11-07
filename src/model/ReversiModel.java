@@ -74,19 +74,33 @@ public class ReversiModel extends Observable {
 			setPiece(Piece.BLACK, 3, 4);
 			setPiece(Piece.BLACK, 4, 3);
 			setPiece(Piece.WHITE, 4, 4);
+		} else {
+			// Notify the view of the loaded board state
+			for (int i = 0; i < 8; i++) {
+				for (int j = 0; j < 8; j++) {
+					Piece curPiece = pieceAt(i, j);
+					if (curPiece != Piece.EMPTY)
+						notifyChange(curPiece, i, j);
+				}
+			}
 		}
 	}
 	
 	/**
 	 * Notifies the observers of ReversiModel that a piece changed at position
-	 * (i, j) on the board.
+	 * (i, j) on the board to the piece color. The pieceType element passed to
+	 * the observers is either 0 for white or 1 for black. It is assumed the
+	 * updating piece is not Piece.EMPTY since that is not a legal operation on
+	 * the board.
 	 * 
+	 * @param piece the type of piece (Piece.BLACK or Piece.WHITE)
 	 * @param i the row index
 	 * @param j the column index
 	 */
-	private void notifyChange(int i, int j) {
+	private void notifyChange(Piece piece, int i, int j) {
+		int pieceType = piece == Piece.WHITE ? 0 : 1;
 		setChanged();
-		notifyObservers(new int[]{i, j}); 
+		notifyObservers(new int[]{pieceType, i, j}); 
 	}
 	
 	/**
@@ -126,7 +140,7 @@ public class ReversiModel extends Observable {
 	public void setPiece(Piece piece, int i, int j) {
 		board.setPiece(piece.getValue(), i, j);
 		// Observers should know the coordinates of the change
-		notifyChange(i, j);
+		notifyChange(piece, i, j);
 	}
 	
 	/**
@@ -423,7 +437,6 @@ public class ReversiModel extends Observable {
 		}
 		return totalPiecesCaptured;
 	}
-	
 	
 	/**
 	 * Performs the computer's move.
