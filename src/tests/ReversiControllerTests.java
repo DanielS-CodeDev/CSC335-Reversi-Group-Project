@@ -1,5 +1,13 @@
-package tests;
+/**
+ * Class is the test suite for testing the {@link ReversiController} class.
+ * It tests for both cases when methods have true and false values. Test
+ * suite has 100% code coverage for the {@link ReversiController} class.
+ * 
+ *  @author Daniel Shapiro
+ *  @version 1.0
+ */
 
+package tests;
 import static org.junit.jupiter.api.Assertions.*;
 import java.io.IOException;
 import org.junit.jupiter.api.Test;
@@ -106,8 +114,10 @@ class ReversiControllerTests {
 	 * {@link controller.ReversiController#isGameOver()} method when the game is
 	 * over yet.
 	 * 
-	 * @throws IOException
-	 * @throws ClassNotFoundException
+	 * @author Daniel Shapiro
+	 * @throws IOException Exception from Model that View needs to handle
+	 * @throws ClassNotFoundException Exception from Model that View needs to
+	 * handle
 	 */
 	@Test
 	void test3_1() throws IOException, ClassNotFoundException {
@@ -121,13 +131,13 @@ class ReversiControllerTests {
 		
 		assertEquals(true, controller.isGameOver());
 	}
-	
-	// TODO: Add a test case when the game is over
-	
-	
+
 	/**
 	 * Test Case 4: Tests the {@link controller.ReversiController#isTie()}
-	 * method when the game is not at a tie due to the game not being over.
+	 * method when the game is a tie.
+	 * 
+	 * <p>Is a tie since the beginning of the game both players have the same
+	 * number of pieces.</p>
 	 * 
 	 * @author Daniel Shapiro
 	 * @throws IOException Exception from Model that View needs to handle
@@ -137,12 +147,30 @@ class ReversiControllerTests {
 	@Test
 	void test4() throws IOException, ClassNotFoundException {
 		ReversiController controller = new ReversiController();
-		assertEquals(false, controller.isTie());
+		assertEquals(true, controller.isTie());
 	}
 	
-	// TODO: Test when the game is at a tie
-	
-	
+	/**
+	 * Test Case 4.1: Tests the {@link controller.ReversiController#isTie()}
+	 * method when the game is not a tie.
+	 * 
+	 * <p>Is not a tie since the human places a piece making the initial tie
+	 * count of pieces not the same.</p>
+	 * 
+	 * @author Daniel Shapiro
+	 * @throws IOException Exception from Model that View needs to handle
+	 * @throws ClassNotFoundException Exception from Model that View needs to
+	 * handle
+	 */
+	@Test
+	void test4_1() throws IOException, ClassNotFoundException {
+		ReversiController controller = new ReversiController();
+		
+		// Place a human piece
+		controller.humanTurn(2, 4);
+		assertEquals(false, controller.isTie());
+	}
+
 	/**
 	 * Test Case 5: Tests the
 	 * {@link controller.ReversiController#didHumanWin()} method when the
@@ -165,8 +193,10 @@ class ReversiControllerTests {
 	 * when the human does win the game by removing all of the computer's
 	 * pieces.
 	 * 
-	 * @throws IOException
-	 * @throws ClassNotFoundException
+	 * @author Daniel Shapiro
+	 * @throws IOException Exception from Model that View needs to handle
+	 * @throws ClassNotFoundException Exception from Model that View needs to
+	 * handle
 	 */
 	@Test
 	void test5_1() throws IOException, ClassNotFoundException {
@@ -265,8 +295,10 @@ class ReversiControllerTests {
 	 * {@link controller.ReversiController#computerTurn()} method when the
 	 * computer does not have any options to place a piece.
 	 * 
-	 * @throws IOException
-	 * @throws ClassNotFoundException
+	 * @author Daniel Shapiro
+	 * @throws IOException Exception from Model that View needs to handle
+	 * @throws ClassNotFoundException Exception from Model that View needs to
+	 * handle
 	 */
 	@Test
 	void test8() throws IOException, ClassNotFoundException {
@@ -286,8 +318,10 @@ class ReversiControllerTests {
 	 * {@link controller.ReversiController#computerTurn()} method when the
 	 * computer does have an options to place a piece.
 	 * 
-	 * @throws IOException
-	 * @throws ClassNotFoundException
+	 * @author Daniel Shapiro
+	 * @throws IOException Exception from Model that View needs to handle
+	 * @throws ClassNotFoundException Exception from Model that View needs to
+	 * handle
 	 */
 	@Test
 	void test8_1() throws IOException, ClassNotFoundException {
@@ -299,7 +333,4 @@ class ReversiControllerTests {
 		
 		assertEquals(true, controller.computerTurn());
 	}
-	
-	
-
 }

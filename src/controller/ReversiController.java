@@ -1,14 +1,17 @@
 /**
+ * Class is the Controller for the Reversi game. This class allows a View class
+ * to talk to the model through methods that it provides. This class has methods
+ * for human piece placement, computer piece placement, is the game over or is
+ * it a time, moving to the next player and many more.
  * 
  *  @author Daniel Shapiro
  *  @version 1.0
  */
+
 package controller;
 import java.io.IOException;
 import java.util.ArrayList;
 import model.ReversiModel;
-
-// Job of view to do the player switching
 
 public class ReversiController {
 	
@@ -63,7 +66,6 @@ public class ReversiController {
 			this.modelObj.placePiece(row, col);
 			return true;
 		}
-		
 		return false; // If the piece could be placed or not.
 	}
 	

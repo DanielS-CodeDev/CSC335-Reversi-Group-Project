@@ -509,7 +509,40 @@ public class ReversiTests {
 		assertEquals(false, model.didHumanWin());
 	}
 	
+	/**
+	 * Tests the {@link model.ReversiModel#getComputerTurn()} method by checking
+	 * to make sure the score is 3 after a human and computer turn.
+	 * 
+	 * <p>The score is 3 since there is one piece left after the beginning of
+	 * the game for the computer and one human flipped piece and the new piece
+	 * added.</p>
+	 * 
+	 * @author Daniel Shapiro
+	 * @throws IOException should not be raised under normal cases.
+	 * Expected to be handled by program using the board.
+	 * @throws ClassNotFoundException should not be raised under normal
+	 * conditions. Expected to be handled by program using the board.
+	 */
 	
-	// Add runComputerTurn() 
-	
+	@Test
+	public void test_ReverseModel_runComputerTurn() 
+							throws ClassNotFoundException, IOException {
+		
+		File saveFile = new File("save_game.dat");
+		if (saveFile.exists()) {
+			saveFile.delete();
+		}
+		
+		ReversiModel model = new ReversiModel();
+		
+		// Perform human player move AND place piece at (2, 4)
+		ArrayList<int[]> validMoves = model.getValidSpots();
+		model.placePiece(validMoves.get(0)[0], validMoves.get(0)[1]);
+		model.nextPlayer();
+		
+		model.runComputerTurn(); // Run computer turn
+		
+		assertEquals(3, model.getComputerScore());
+		
+	}
 }
