@@ -57,6 +57,11 @@ public class ReversiView extends Application implements Observer {
 	 */
 	private ReversiController controllerObj;
 	
+	/**
+	 * Holds the board that the Reversi Game is played on
+	 */
+	GridPane gameGrid;
+	
 	
 	/**
 	 * Creates, setsup and shows the programStage (Reversi GUI).
@@ -81,7 +86,7 @@ public class ReversiView extends Application implements Observer {
 		Scene scene = new Scene(borderLayout);
 		
 		// Call createBoard to create board
-		GridPane gameGrid = this.createBoard();
+		this.gameGrid = this.createBoard();
 		
 		// Add the board to the center of boarder pane
 		borderLayout.setCenter(gameGrid);
@@ -124,13 +129,10 @@ public class ReversiView extends Application implements Observer {
 			return;
 		}
 		
-		// TODO add in the controller changing color of piece stuff
-		
+		// Cast arg to int[], allowed to due to the check above
 		int[] argArr = (int[]) arg;
-		
-		updateBoard(argArr);
+		updateBoard(argArr); // Updated the board
 	}
-	
 	
 	/**
 	 * Checks to make sure that the input into arg for
@@ -440,12 +442,32 @@ public class ReversiView extends Application implements Observer {
 		}
 	}
 	
+	/**
+	 * Update's the score of the game and checks to see if it is over or not and
+	 * if so then a proper message is displayed.
+	 * 
+	 * <p>First updates the score of the game by calling the
+	 * {@link #updateScoreLabel()} method. Next the game is checked to see if it
+	 * is over through {@link controller.ReversiController#isGameOver()} method.
+	 * If the game is over then the {@link #gameGrid} is turned off through the
+	 * field. Next the game is checked to see if you tied through the
+	 * {@link controller.ReversiController#isTie()} method, if you won the game
+	 * or lost through the {@link controller.ReversiController#didHumanWin()} 
+	 * method. Depending on the result of the game a pop up is sent with a
+	 * message by calling the
+	 * {@link #createPopUp(AlertType alertType, String title, String msg)}
+	 * method.
+	 * 
+	 * @author Daniel Shapiro
+	 */
 	private void endOfTurn() {
 
 		updateScoreLabel(); // Update the score
 		
 		// Check to see if the game is over
 		if (this.controllerObj.isGameOver()) {
+			
+			this.gameGrid.setDisable(true); // Disable the board
 			
 			// Check to see if human and computer tied
 			if (this.controllerObj.isTie()) {
@@ -464,11 +486,6 @@ public class ReversiView extends Application implements Observer {
 			return;	
 		}
 	}
-	
-	// TODO add lock circles
-	
-	
-	
 	
 	/**
 	 * Creates the menu bar that holds a drop down menu for creating a new
