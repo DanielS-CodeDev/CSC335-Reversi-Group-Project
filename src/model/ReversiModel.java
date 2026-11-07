@@ -86,6 +86,22 @@ public class ReversiModel extends Observable {
 		}
 	}
 	
+	
+	// In order for the notification to work I need to have a setUpBoard
+	// method to load the board. Basically move the ReversiModel contructor
+	// here
+	
+	public void setUpBoard() {
+		
+		setPiece(Piece.WHITE, 3, 3);
+		setPiece(Piece.BLACK, 3, 4);
+		setPiece(Piece.BLACK, 4, 3);
+		setPiece(Piece.WHITE, 4, 4);
+	}
+	
+	
+	
+	
 	/**
 	 * Notifies the observers of ReversiModel that a piece changed at position
 	 * (i, j) on the board to the piece color. The pieceType element passed to

@@ -71,11 +71,6 @@ public class ReversiView extends Application implements Observer {
 	@Override
 	public void start(Stage programStage) {
 		
-		// If an error occured do not open the game
-		if (!this.setUpController()) {
-			return;
-		}
-		
 		programStage.setTitle("Reversi"); // Set the window title
 		programStage.setResizable(false); // Can't resize window
 		BorderPane borderLayout = new BorderPane(); // layout with borderpane
@@ -105,11 +100,18 @@ public class ReversiView extends Application implements Observer {
 			programStage.close(); // Finally close the window
 		});
 		
+		// If an error occured do not open the game
+		if (!this.setUpController()) {
+			return;
+		}
+		
 		programStage.show(); // Show stage
 	}
 	
 	// TODO
 	public void update(Observable o, Object arg) {
+		
+		System.out.println("NOTIFY");
 		
 		// Check to see if arg is a List of Characters
 		if ((arg == null) || (!checkUpdateType(arg))) {
@@ -123,6 +125,25 @@ public class ReversiView extends Application implements Observer {
 		
 		// TODO add in the controller changing color of piece stuff
 		
+		int[] argArr = (int[]) arg;
+		
+		System.out.println(argArr[0] + " " + argArr[1] + " " + argArr[2]);
+		
+		String coordStr = argArr[1] + " " + argArr[2];
+		
+		// If the color is white
+		if (argArr[0] == 0) {
+			Circle currPiece = this.coordCircle.get(coordStr);
+			currPiece.setFill(Color.WHITE);
+		}
+		
+		// If the color is black
+		if (argArr[0] == 1) {
+			Circle currPiece = this.coordCircle.get(coordStr);
+			currPiece.setFill(Color.BLACK);
+		}
+		
+		
 	}
 	
 	
@@ -133,9 +154,8 @@ public class ReversiView extends Application implements Observer {
 	 * <p>Method is used in {@link #update(Observable, Object)} to ensure
 	 * it is receiving proper data. First it makes sure that it received an
 	 * integer array. Next it makes sure that it is length 3 with the 0th index
-	 * either being a 1 or a 0. Next it checks to see if it is a human turn that
-	 * the 0 index is 0. Lastly it checks that index's 1 and 2 are within the
-	 * range for the 8 x 8 grid that is 0 indexed.</p>
+	 * either being a 1 or a 0. Lastly it checks that index's 1 and 2 are within
+	 * the range for the 8 x 8 grid that is 0 indexed.</p>
 	 * 
 	 * @author Daniel Shapiro
 	 * @param arg Object that is being checked if it is an integer array.
@@ -159,11 +179,6 @@ public class ReversiView extends Application implements Observer {
 		
 		// If the first index is not a 0 or a 1
 		if ( (argArr[0] != 0) && (argArr[0] != 1) ) {
-			return false;
-		}
-		
-		// Ensure that if it is the human turn, index 0 is 0
-		if (controllerObj.isHumanTurn() && argArr[0] != 0) {
 			return false;
 		}
 		
@@ -194,7 +209,10 @@ public class ReversiView extends Application implements Observer {
 		try {
 			ReversiModel modelObj = new ReversiModel();
 			modelObj.addObserver(this); // Add the GUI view as an observer
+			
 			this.controllerObj = new ReversiController(modelObj);
+			
+			modelObj.setUpBoard();
 		}
 		
 		catch (IOException e1) {
@@ -331,6 +349,9 @@ public class ReversiView extends Application implements Observer {
 		
 		// Make sure that it is the human's turn
 		if (controllerObj.isHumanTurn()) {
+			
+			System.out.println("SENT IT");
+			
 			controllerObj.humanTurn(row, col);
 		}
 		
