@@ -58,15 +58,13 @@ public class ReversiController {
 	 */
 	public boolean humanTurn(int row, int col) {
 		
-		// Check to see if the coordinate is valid to place
-		boolean isCoordValid = this.modelObj.isSpotValid(row, col);
-		
 		// If the spot is valid place the piece
-		if (isCoordValid) {
+		if (this.modelObj.isSpotValid(row, col)) {
 			this.modelObj.placePiece(row, col);
+			return true;
 		}
 		
-		return isCoordValid; // If the piece could be placed or not.
+		return false; // If the piece could be placed or not.
 	}
 	
 	/**
@@ -82,14 +80,12 @@ public class ReversiController {
 	 */
 	public boolean computerTurn() {
 		
-		// Determines if the list of valid spots for computer is empty or not
-		boolean isListEmpty = this.isValidSpotsListEmpty();
-		
 		// If the list is not empty
-		if (!isListEmpty) {
+		if (!this.isValidSpotsListEmpty()) {
 			this.modelObj.runComputerTurn();
+			return true; // piece was placed
 		}
-		return isListEmpty;
+		return false; // piece was not placed
 	}
 	
 	/**
@@ -132,43 +128,31 @@ public class ReversiController {
 	}
 	
 	/**
-	 * Returns a boolean to know if the game is a tie.
+	 * Returns a boolean to know if the game is a tie using the
+	 * {@link model.ReversiModel#isTie()} method.
 	 * 
-	 * <p>First the game must be over so {@link #isGameOver()} is checked. If
-	 * the game is over then the {@link model.ReversiModel#isTie()} is
-	 * called.</p>
+	 * <p>Assumes that the game is over.</p>
 	 * 
 	 * @author Daniel Shapiro
 	 * @return A boolean, true that the game resulted in a tie, false that the
-	 * game is not over yet/ the game was not a tie.
+	 * game was not a tie.
 	 */
 	public boolean isTie() {
-		
-		// If the game is over check for the tie
-		if (this.isGameOver()) {
-			return this.modelObj.isTie();
-		}
-		return false; // When the game is not over yet
+		return this.modelObj.isTie();
 	}
 	
 	/**
-	 * Returns a boolean to know if the human player won the game or not.
+	 * Returns a boolean to know if the human player won the game or not using
+	 * the {@link model.ReversiModel#didHumanWin()} method.
 	 * 
-	 * <p>First the game must be over so {@link #isGameOver()} is checked. If
-	 * the game is over then the {@link model.ReversiModel#didHumanWin()} is
-	 * called.</p>
+	 * <p>Assumes that the game is over.</p>
 	 * 
 	 * @author Daniel Shapiro
 	 * @return A boolean, true that the human player won the game, false that
-	 * thegame is not over yet/ the human player did not win.
+	 * the human player did not win.
 	 */
 	public boolean didHumanWin() {
-		
-		// If the game is over check if the human won or not
-		if (this.isGameOver()) {
-			return this.modelObj.didHumanWin();
-		}
-		return false; // When the game is not over yet
+		return this.modelObj.didHumanWin();
 	}
 	
 	/**

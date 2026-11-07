@@ -23,12 +23,33 @@ class ReversiControllerTests {
 		assertEquals(true, controller.isHumanTurn());
 	}
 	
-	// TODO: Still need to test when its false
-	
+	/**
+	 * Test Case 1.1: Tests the
+	 * {@link controller.ReversiController#isHumanTurn()} method when it is not
+	 * the human's turn.
+	 * 
+	 * <p>This method also uses the
+	 * {@link controller.ReversiController#nextPlayer()} method so this test
+	 * case also covers the testing of that method when switching from human to
+	 * computer.</p>
+	 * 
+	 * @author Daniel Shapiro
+	 * @throws IOException Exception from Model that View needs to handle
+	 * @throws ClassNotFoundException Exception from Model that View needs to
+	 * handle
+	 */
 	@Test
 	void test1_1() throws IOException, ClassNotFoundException {
 		ReversiController controller = new ReversiController();
+		
+		// Ensures that it is the human turn
 		assertEquals(true, controller.isHumanTurn());
+		
+		// Switch to next player (computer)
+		controller.nextPlayer();
+		
+		// Check to make sure that it is not the human's turn
+		assertEquals(false, controller.isHumanTurn());
 	}
 	
 	/**
@@ -80,6 +101,27 @@ class ReversiControllerTests {
 		assertEquals(false, controller.isGameOver());
 	}
 	
+	/**
+	 * Test Case 3.1: Tests the
+	 * {@link controller.ReversiController#isGameOver()} method when the game is
+	 * over yet.
+	 * 
+	 * @throws IOException
+	 * @throws ClassNotFoundException
+	 */
+	@Test
+	void test3_1() throws IOException, ClassNotFoundException {
+		ReversiController controller = new ReversiController();
+		
+		// Perform the human turn twice in a row to flip all black pieces
+		controller.humanTurn(2, 4);
+		controller.humanTurn(4, 2);
+
+		controller.nextPlayer(); // switch to computer turn
+		
+		assertEquals(true, controller.isGameOver());
+	}
+	
 	// TODO: Add a test case when the game is over
 	
 	
@@ -95,7 +137,7 @@ class ReversiControllerTests {
 	@Test
 	void test4() throws IOException, ClassNotFoundException {
 		ReversiController controller = new ReversiController();
-		assertEquals(false, controller.isTie());							// Fixing the logic of model
+		assertEquals(false, controller.isTie());
 	}
 	
 	// TODO: Test when the game is at a tie
@@ -104,7 +146,7 @@ class ReversiControllerTests {
 	/**
 	 * Test Case 5: Tests the
 	 * {@link controller.ReversiController#didHumanWin()} method when the
-	 * when the human did not win the game due to the game not being over.
+	 * human did not win the game due to the game not being over.
 	 * 
 	 * @author Daniel Shapiro
 	 * @throws IOException Exception from Model that View needs to handle
@@ -117,10 +159,27 @@ class ReversiControllerTests {
 		assertEquals(false, controller.didHumanWin());
 	}
 	
-	
-	// TODO: Test when the human did win the game
-	
-	
+	/**
+	 * Test Case 5: Tests the
+	 * {@link controller.ReversiController#didHumanWin()} method when the
+	 * when the human does win the game by removing all of the computer's
+	 * pieces.
+	 * 
+	 * @throws IOException
+	 * @throws ClassNotFoundException
+	 */
+	@Test
+	void test5_1() throws IOException, ClassNotFoundException {
+		ReversiController controller = new ReversiController();
+		
+		// Perform the human turn twice in a row to flip all black pieces
+		controller.humanTurn(2, 4);
+		controller.humanTurn(4, 2);
+
+		controller.nextPlayer(); // switch to computer turn
+		
+		assertEquals(true, controller.didHumanWin());
+	}
 	
 	/**
 	 * Test Case 6: Tests the
@@ -175,9 +234,71 @@ class ReversiControllerTests {
 		assertEquals(2, controller.getComputerScore());
 	}
 	
-	// TODO: Test when the computer has more pieces on the board
+	/**
+	 * Test Case 7.1: Tests the
+	 * {@link controller.ReversiController#getComputerScore()} method when the
+	 * current computer score is 3 when one piece has been placed.
+	 * 
+	 * <p>The score is 3 since there is one piece left after the beginning of
+	 * the game for the computer and one human flipped piece and the new piece
+	 * added.</p>
+	 * 
+	 * @author Daniel Shapiro
+	 * @throws IOException Exception from Model that View needs to handle
+	 * @throws ClassNotFoundException Exception from Model that View needs to
+	 * handle
+	 */
+	@Test
+	void test7_1() throws IOException, ClassNotFoundException {
+		ReversiController controller = new ReversiController();
+		
+		// Perform the human turn
+		controller.humanTurn(2, 4); // place piece at (2,4) 0 indexed
+		controller.nextPlayer();
+		
+		controller.computerTurn(); // perform the computer's turn
+		assertEquals(3, controller.getComputerScore());
+	}
 	
+	/**
+	 * Test Case 8: Tests the
+	 * {@link controller.ReversiController#computerTurn()} method when the
+	 * computer does not have any options to place a piece.
+	 * 
+	 * @throws IOException
+	 * @throws ClassNotFoundException
+	 */
+	@Test
+	void test8() throws IOException, ClassNotFoundException {
+		ReversiController controller = new ReversiController();
+		
+		// Perform the human turn twice in a row to flip all black pieces
+		controller.humanTurn(2, 4);
+		controller.humanTurn(4, 2);
+
+		controller.nextPlayer(); // switch to computer turn
+		
+		assertEquals(false, controller.computerTurn());
+	}
 	
+	/**
+	 * Test Case 8.1: Tests the
+	 * {@link controller.ReversiController#computerTurn()} method when the
+	 * computer does have an options to place a piece.
+	 * 
+	 * @throws IOException
+	 * @throws ClassNotFoundException
+	 */
+	@Test
+	void test8_1() throws IOException, ClassNotFoundException {
+		ReversiController controller = new ReversiController();
+		
+		// Perform the human turn twice in a row to flip all black pieces
+		controller.humanTurn(2, 4);
+		controller.nextPlayer(); // switch to computer turn
+		
+		assertEquals(true, controller.computerTurn());
+	}
 	
 	
 
