@@ -5,7 +5,6 @@
  * game.
  * 
  *  @author Daniel Shapiro
- *  @author Kevin Arguelles
  *  @version 1.0
  */
 

@@ -441,15 +441,14 @@ public class ReversiModel extends Observable {
 	/**
 	 * Performs the computer's move.
 	 * 
-	 * <p>First get's the coordinate that the computer will place a piece using
-	 * the {@link #getBestComputerMove()} then the method calls the
-	 * {@link placePiece(row, col)} to place the piece on the board at that
-	 * given coordinate.</p>
+	 * <p>Gets a coordinate from {@link #getBestComputerMove()} to place the
+	 * piece. Then the method calls the {@link placePiece(row, col)} to place
+	 * the piece on the board at that given coordinate. Method assumes that the
+	 * list of valid spots is not empty.</p>
+	 * 
 	 * @author Daniel Shapiro
 	 */
 	public void runComputerTurn() {
-		
-		// return a bool and check if valid spot at the start
 		
 		int[] coord = getBestComputerMove(); // Get the coordinate
 		this.placePiece(coord[0], coord[1]); // Place the coordinate
@@ -527,7 +526,8 @@ public class ReversiModel extends Observable {
 	 * 
 	 * <p>Method retrieves the list of valid spots from {@link #getValidSpots()}
 	 * and loops over the list to determine if the user inputed coordinate is
-	 * within the list of valid spots.</p>
+	 * within the list of valid spots. Method also works to notify when the
+	 * user has not available spots to place a piece.</p>
 	 * 
 	 * @param row An integer that represents the row of the board
 	 * @param col An integer that represents the column of the board

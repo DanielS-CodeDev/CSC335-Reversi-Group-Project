@@ -1,5 +1,9 @@
+/**
+ * 
+ *  @author Daniel Shapiro
+ *  @version 1.0
+ */
 package controller;
-
 import java.io.IOException;
 import java.util.ArrayList;
 
@@ -13,7 +17,13 @@ public class ReversiController {
 	private ReversiModel modelObj;
 	
 	/**
-	 * TODO not yet implemented
+	 * Constructor of the class and constructs a {@link model.ReversiModel}
+	 * instance.
+	 * 
+	 * @throws IOException raised if a file doesn't exist after the model
+	 * constructor determines it exists or some other unknown IO issue.
+	 * @throws ClassNotFoundException should not be raised under normal
+	 * circumstances within in the model
 	 */
 	public ReversiController() throws IOException, ClassNotFoundException {
 		this.modelObj = new ReversiModel();
@@ -29,41 +39,91 @@ public class ReversiController {
 	}
 	
 	/**
-	 * Places the piece for the human when the row and column are valid places
-	 * to set the piece.
+	 * Places the piece for the human player when the row and column are valid
+	 * places to set the piece.
 	 * 
 	 * <p>Method first checks that the row and column are valid using the
 	 * {@link model.ReversiModel#isSpotValid(row, col)} method. If the spot is
 	 * valid then a piece is placed at the coordinate using the
-	 * {@link model.ReversiModel#placePiece(row, col)} method.</p>
+	 * {@link model.ReversiModel#placePiece(row, col)} method. Switching to the
+	 * next player always occurs no matter what by using the
+	 * {@link model.ReversiModel#nextPlayer()}. Method assumes that the list
+	 * of valid spots is not empty.</p>
 	 * 
 	 * @author Daniel Shapiro
 	 * @param row An integer that represents the row
 	 * @param col An integer that represents the column
 	 * @return A boolean, true that the piece was placed at the coordinate.
 	 * False that the piece was not placed at the coordinate due to it not being
-	 * a valid coordinate.
+	 * a valid coordinate. 
 	 */
 	public boolean humanTurn(int row, int col) {
 		
-		// If the coordinate is not valid do not place on the board
-		if (!this.modelObj.isSpotValid(row, col)) {
-			return false;
+		// Check to see if the coordinate is valid to place
+		boolean isCoordValid = this.modelObj.isSpotValid(row, col);
+		
+		// If the spot is valid place the piece
+		if (isCoordValid) {
+			this.modelObj.placePiece(row, col);
 		}
 		
-		// If valid coordinate place piece and return true
-		this.modelObj.placePiece(row, col);
-		this.modelObj.nextPlayer(); // Switch to next player
-		return true;
+		this.modelObj.nextPlayer(); // Always Switch to next player
+		return isCoordValid; // If the piece could be placed or not.
 	}
 	
 	/**
-	 * Performs the computer's turn by calling the
-	 * {@link model.ReversiModel#runComputerTurn()} method.
+	 * Performs the computer's turn.
+	 * 
+	 * <p>Calls the {@link model.ReversiModel#runComputerTurn()} method to find
+	 * and place a piece on the board then calls the
+	 * {@link model.ReversiModel#nextPlayer()} to switch to the next player.
+	 * Switching to the next player happens no matter if the computer could
+	 * place a piece or not.</p>
+	 * 
+	 * @author Daniel Shapiro
+	 * @return A boolean, which is captured from the return of the
+	 * {@link model.ReversiModel#runComputerTurn()} method. True if a piece was
+	 * place and false if a piece was not placed.
+	 */
+	public boolean computerTurn() {
+		
+		// Determines if the list of valid spots for computer is empty or not
+		boolean isListEmpty = this.isValidSpotsListEmpty();
+		
+		// If the list is not empty
+		if (!isListEmpty) {
+			this.modelObj.runComputerTurn();
+		}
+		
+		this.modelObj.nextPlayer(); // Switch to next player
+		return isListEmpty;
+	}
+	
+	/**
+	 * Returns a boolean to see if weather the list of valid spots for the
+	 * current player is empty or not.
+	 * 
+	 * <p>Calls the {@link model.ReversiModel#getValidSpots()} method to get the
+	 * list of valid spots.</p>
+	 * 
+	 * @author Daniel Shapiro
+	 * @return A boolean, true if the list of valid spots for the current player
+	 * is empty. False if the list is not empty.
+	 */
+	public boolean isValidSpotsListEmpty() {
+		// Retrieve the list of valid spots
+		ArrayList<int[]> validSpotList = this.modelObj.getValidSpots();
+		
+		// If the valid spot list is empty means player has no options
+		return (validSpotList.size() == 0);
+	}
+	
+	/**
+	 * Switched to the next player using the
+	 * {@link model.ReversiModel#nextPlayer()} method.
 	 * @author Daniel Shapiro
 	 */
-	public void computerTurn() {
-		this.modelObj.runComputerTurn();
+	public void nextPlayer() {
 		this.modelObj.nextPlayer(); // Switch to next player
 	}
 	
