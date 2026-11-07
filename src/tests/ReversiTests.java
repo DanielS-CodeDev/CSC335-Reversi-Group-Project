@@ -142,6 +142,7 @@ public class ReversiTests {
 			saveFile.delete();
 		}
 		ReversiModel model = new ReversiModel();
+		model.setUpBoard();
 		// Check initial state of the model
 		assertEquals(Piece.WHITE, model.pieceAt(3, 3));
 		assertEquals(Piece.BLACK, model.pieceAt(3, 4));
@@ -246,6 +247,7 @@ public class ReversiTests {
 			saveFile.delete();
 		}
 		ReversiModel model = new ReversiModel();
+		model.setUpBoard();
 		assertEquals(false, model.isGameOver());
 		// Create a scenario where black (computer) has no more moves
 		for (int i = 1; i < 8; i++) {
@@ -264,6 +266,7 @@ public class ReversiTests {
 		assertEquals(false, model.isTie());
 		
 		model = new ReversiModel();
+		model.setUpBoard();
 		assertEquals(false, model.isGameOver());
 		// Create a scenario where white (player) has no more moves
 		for (int i = 1; i < 8; i++) {
@@ -283,6 +286,7 @@ public class ReversiTests {
 		assertEquals(false, model.isTie());
 		// Create a scenario where the pieces are equal (tie game)
 		model = new ReversiModel();
+		model.setUpBoard();
 		for (int i = 0; i < 3; i++) {
 			for (int j = 0; j < 8; j++) {
 				model.setPiece(Piece.WHITE, i, j);
@@ -321,6 +325,7 @@ public class ReversiTests {
 			saveFile.delete();
 		}
 		ReversiModel model = new ReversiModel();
+		model.setUpBoard();
 		// Ensure you can't call getBestComputerMove() at the wrong time
 		assertThrows(IllegalStateException.class, () -> {
 			model.getBestComputerMove();
@@ -377,15 +382,17 @@ public class ReversiTests {
 		}
 		// Simulate a full turn for each player
 		ReversiModel model = new ReversiModel();
+		model.setUpBoard();
 		model.deleteSaveIfExists(); // Test if deleting nothing crashes
 		ArrayList<int[]> validMoves = model.getValidSpots();
 		model.placePiece(validMoves.get(0)[0], validMoves.get(0)[1]);
 		model.nextPlayer();
 		validMoves = model.getValidSpots();
 		model.placePiece(validMoves.get(0)[0], validMoves.get(0)[1]);
-		// Attempt a save and an automatic load
+		// Attempt a save and a load
 		model.save();
 		model = new ReversiModel();
+		model.setUpBoard();
 		/*
 		 *  Check that the board at least restored one piece the board
 		 *  restoration was already tested more extensively
@@ -420,6 +427,7 @@ public class ReversiTests {
 		}
 		
 		ReversiModel model = new ReversiModel();
+		model.setUpBoard();
 		
 		// -- Test human spot if valid or not --
 		
@@ -433,7 +441,6 @@ public class ReversiTests {
 		ArrayList<int[]> validMoves = model.getValidSpots();
 		model.placePiece(validMoves.get(0)[0], validMoves.get(0)[1]);
 		model.nextPlayer();
-		
 		
 		//  -- Check that the computer is valid or not -- 
 		
@@ -486,6 +493,7 @@ public class ReversiTests {
 		}
 		
 		ReversiModel model = new ReversiModel();
+		model.setUpBoard();
 		
 		// Check the players pieces counts are the same
 		assertEquals(false, model.didHumanWin());
@@ -534,6 +542,7 @@ public class ReversiTests {
 		}
 		
 		ReversiModel model = new ReversiModel();
+		model.setUpBoard();
 		
 		// Perform human player move AND place piece at (2, 4)
 		ArrayList<int[]> validMoves = model.getValidSpots();
