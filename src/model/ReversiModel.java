@@ -424,6 +424,20 @@ public class ReversiModel extends Observable {
 		return totalPiecesCaptured;
 	}
 	
+	
+	/**
+	 * Performs the computer's move.
+	 * 
+	 * <p>First get's the coordinate that the computer will place a piece using
+	 * the {@link #getBestComputerMove()} then the method calls the
+	 * {@link placePiece(row, col)} to place the piece on the board at that
+	 * given coordinate.</p>
+	 */
+	public void runComputerTurn() {
+		int[] coord = getBestComputerMove(); // Get the coordinate
+		this.placePiece(coord[0], coord[1]); // Place the coordinate
+	}
+	
 	/**
 	 * Gets the best computer move by randomly selecting one of the available
 	 * moves that will capture the most pieces.
@@ -489,11 +503,6 @@ public class ReversiModel extends Observable {
 	public boolean didHumanWin() {
 		return this.getPlayerScore() > getComputerScore();
 	}
-	
-	// Can reorganize this later but I need this method for the controller
-	// The controller is a middle man and should not check if its within a list
-	// Controller just checks if input is of proper format and not if it is a 
-	// proper space
 	
 	/**
 	 * Checks to see if the row and column coordinate pair is within the list of
