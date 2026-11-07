@@ -231,7 +231,7 @@ public class ReversiView extends Application implements Observer {
 			modelObj.addObserver(this); // Add the GUI view as an observer
 			
 			this.controllerObj = new ReversiController(modelObj);
-			modelObj.setUpBoard(); // Set up the board/ load it
+			this.controllerObj.setUpBoard(); // Set up the board/ load it
 		}
 		
 		catch (IOException e1) {

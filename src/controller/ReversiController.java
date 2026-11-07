@@ -179,4 +179,39 @@ public class ReversiController {
 	public int getComputerScore() {
 		return this.modelObj.getComputerScore();
 	}	
+	
+	/**
+	 * Save's the game board by calling the {@link model.ReversiModel#save()}
+	 * method.
+	 * 
+	 * @author Daniel Shapiro
+	 * @throws IOException if there is an issue saving the game state
+	 */
+	public void saveBoard() throws IOException {
+		this.modelObj.save();
+	}
+	
+	/**
+	 * Delete's the existing saved board if a saved one exists by calling the
+	 * {@link model.ReversiModel#deleteSaveIfExists()} method.
+	 * 
+	 * @author Daniel Shapiro
+	 */
+	public void deleteSavedBoard() {
+		this.modelObj.deleteSaveIfExists();
+	}
+	
+	/**
+	 * Puts the pieces on the board either from a load or a new game by calling
+	 * the {@link model.ReversiModel#setUpBoard()} method.
+	 * 
+	 * @author Daniel Shapiro
+	 * @throws IOException raised if a file doesn't exist after the constructor
+	 * determines it exists or some other unknown IO issue.
+	 * @throws ClassNotFoundException should not be raised under normal
+	 * circumstances
+	 */
+	public void setUpBoard() throws IOException, ClassNotFoundException {
+		this.modelObj.setUpBoard();
+	}
 }

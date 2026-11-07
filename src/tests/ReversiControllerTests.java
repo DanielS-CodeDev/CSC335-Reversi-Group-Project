@@ -3,8 +3,14 @@
  * It tests for both cases when methods have true and false values. Test
  * suite has 100% code coverage for the {@link ReversiController} class.
  * 
+ * <p>Each test case starts with
+ * {@link controller.ReversiController#deleteSavedBoard()} to ensure the board
+ * is fresh with no saved data. Then the
+ * {@link controller.ReversiController#setUpBoard()} is called to set up the
+ * board.</p>
+ * 
  *  @author Daniel Shapiro
- *  @version 1.0
+ *  @version 2.0
  */
 
 package tests;
@@ -29,6 +35,8 @@ class ReversiControllerTests {
 	void test1() throws IOException, ClassNotFoundException {
 		ReversiModel model = new ReversiModel();
 		ReversiController controller = new ReversiController(model);
+		controller.deleteSavedBoard(); // delete last save if there is one
+		controller.setUpBoard(); // Add the pieces to the board
 		assertEquals(true, controller.isHumanTurn());
 	}
 	
@@ -51,6 +59,8 @@ class ReversiControllerTests {
 	void test1_1() throws IOException, ClassNotFoundException {
 		ReversiModel model = new ReversiModel();
 		ReversiController controller = new ReversiController(model);
+		controller.deleteSavedBoard(); // delete last save if there is one
+		controller.setUpBoard(); // Add the pieces to the board
 		
 		// Ensures that it is the human turn
 		assertEquals(true, controller.isHumanTurn());
@@ -77,6 +87,8 @@ class ReversiControllerTests {
 		
 		ReversiModel model = new ReversiModel();
 		ReversiController controller = new ReversiController(model);
+		controller.deleteSavedBoard(); // delete last save if there is one
+		controller.setUpBoard(); // Add the pieces to the board
 		assertEquals(true, controller.humanTurn(2, 4));
 	}
 	
@@ -95,6 +107,8 @@ class ReversiControllerTests {
 		
 		ReversiModel model = new ReversiModel();
 		ReversiController controller = new ReversiController(model);
+		controller.deleteSavedBoard(); // delete last save if there is one
+		controller.setUpBoard(); // Add the pieces to the board
 		assertEquals(false, controller.humanTurn(3, 2));
 	}
 	
@@ -111,6 +125,8 @@ class ReversiControllerTests {
 	void test3() throws IOException, ClassNotFoundException {
 		ReversiModel model = new ReversiModel();
 		ReversiController controller = new ReversiController(model);
+		controller.deleteSavedBoard(); // delete last save if there is one
+		controller.setUpBoard(); // Add the pieces to the board
 		assertEquals(false, controller.isGameOver());
 	}
 	
@@ -128,6 +144,8 @@ class ReversiControllerTests {
 	void test3_1() throws IOException, ClassNotFoundException {
 		ReversiModel model = new ReversiModel();
 		ReversiController controller = new ReversiController(model);
+		controller.deleteSavedBoard(); // delete last save if there is one
+		controller.setUpBoard(); // Add the pieces to the board
 		
 		// Perform the human turn twice in a row to flip all black pieces
 		controller.humanTurn(2, 4);
@@ -154,6 +172,8 @@ class ReversiControllerTests {
 	void test4() throws IOException, ClassNotFoundException {
 		ReversiModel model = new ReversiModel();
 		ReversiController controller = new ReversiController(model);
+		controller.deleteSavedBoard(); // delete last save if there is one
+		controller.setUpBoard(); // Add the pieces to the board
 		assertEquals(true, controller.isTie());
 	}
 	
@@ -173,6 +193,8 @@ class ReversiControllerTests {
 	void test4_1() throws IOException, ClassNotFoundException {
 		ReversiModel model = new ReversiModel();
 		ReversiController controller = new ReversiController(model);
+		controller.deleteSavedBoard(); // delete last save if there is one
+		controller.setUpBoard(); // Add the pieces to the board
 		
 		// Place a human piece
 		controller.humanTurn(2, 4);
@@ -193,6 +215,8 @@ class ReversiControllerTests {
 	void test5() throws IOException, ClassNotFoundException {
 		ReversiModel model = new ReversiModel();
 		ReversiController controller = new ReversiController(model);
+		controller.deleteSavedBoard(); // delete last save if there is one
+		controller.setUpBoard(); // Add the pieces to the board
 		assertEquals(false, controller.didHumanWin());
 	}
 	
@@ -211,6 +235,8 @@ class ReversiControllerTests {
 	void test5_1() throws IOException, ClassNotFoundException {
 		ReversiModel model = new ReversiModel();
 		ReversiController controller = new ReversiController(model);
+		controller.deleteSavedBoard(); // delete last save if there is one
+		controller.setUpBoard(); // Add the pieces to the board
 		
 		// Perform the human turn twice in a row to flip all black pieces
 		controller.humanTurn(2, 4);
@@ -235,6 +261,8 @@ class ReversiControllerTests {
 	void test6() throws IOException, ClassNotFoundException {
 		ReversiModel model = new ReversiModel();
 		ReversiController controller = new ReversiController(model);
+		controller.deleteSavedBoard(); // delete last save if there is one
+		controller.setUpBoard(); // Add the pieces to the board
 		assertEquals(2, controller.getHumanScore());
 	}
 	
@@ -254,7 +282,9 @@ class ReversiControllerTests {
 	@Test
 	void test6_1() throws IOException, ClassNotFoundException {
 		ReversiModel model = new ReversiModel();
-		ReversiController controller = new ReversiController(model);;
+		ReversiController controller = new ReversiController(model);
+		controller.deleteSavedBoard(); // delete last save if there is one
+		controller.setUpBoard(); // Add the pieces to the board
 		
 		controller.humanTurn(2, 4); // place piece at (2,4) 0 indexed
 		assertEquals(4, controller.getHumanScore());
@@ -274,6 +304,8 @@ class ReversiControllerTests {
 	void test7() throws IOException, ClassNotFoundException {
 		ReversiModel model = new ReversiModel();
 		ReversiController controller = new ReversiController(model);
+		controller.deleteSavedBoard(); // delete last save if there is one
+		controller.setUpBoard(); // Add the pieces to the board
 		assertEquals(2, controller.getComputerScore());
 	}
 	
@@ -295,6 +327,8 @@ class ReversiControllerTests {
 	void test7_1() throws IOException, ClassNotFoundException {
 		ReversiModel model = new ReversiModel();
 		ReversiController controller = new ReversiController(model);
+		controller.deleteSavedBoard(); // delete last save if there is one
+		controller.setUpBoard(); // Add the pieces to the board
 		
 		// Perform the human turn
 		controller.humanTurn(2, 4); // place piece at (2,4) 0 indexed
@@ -318,6 +352,8 @@ class ReversiControllerTests {
 	void test8() throws IOException, ClassNotFoundException {
 		ReversiModel model = new ReversiModel();
 		ReversiController controller = new ReversiController(model);
+		controller.deleteSavedBoard(); // delete last save if there is one
+		controller.setUpBoard(); // Add the pieces to the board
 		
 		// Perform the human turn twice in a row to flip all black pieces
 		controller.humanTurn(2, 4);
@@ -342,11 +378,43 @@ class ReversiControllerTests {
 	void test8_1() throws IOException, ClassNotFoundException {
 		ReversiModel model = new ReversiModel();
 		ReversiController controller = new ReversiController(model);
+		controller.deleteSavedBoard(); // delete last save if there is one
+		controller.setUpBoard(); // Add the pieces to the board
 		
-		// Perform the human turn twice in a row to flip all black pieces
 		controller.humanTurn(2, 4);
 		controller.nextPlayer(); // switch to computer turn
 		
 		assertEquals(true, controller.computerTurn());
+	}
+	
+	/**
+	 * Test Case 9: Tests the {@link controller.ReversiController#saveBoard()}
+	 * method.
+	 * 
+	 * @author Daniel Shapiro
+	 * @throws IOException Exception from Model that View needs to handle
+	 * @throws ClassNotFoundException Exception from Model that View needs to
+	 * handle
+	 */
+	@Test
+	void test9() throws IOException, ClassNotFoundException {
+		ReversiModel model1 = new ReversiModel();
+		ReversiController controller1 = new ReversiController(model1);
+		controller1.deleteSavedBoard(); // delete last save if there is one
+		controller1.setUpBoard(); // Add the pieces to the board
+		
+		// Perform a turn
+		controller1.humanTurn(2, 4);
+		controller1.nextPlayer(); // switch to computer turn
+		
+		controller1.saveBoard(); // Save the board
+		
+		// Create a new instance
+		ReversiModel model2 = new ReversiModel();
+		ReversiController controller2 = new ReversiController(model2);
+		controller2.setUpBoard(); // Add the pieces to the board
+		
+		assertEquals(4, controller2.getHumanScore());
+		controller2.deleteSavedBoard(); // delete last save if there is one
 	}
 }
