@@ -176,6 +176,21 @@ public class ReversiView extends Application implements Observer {
 		return true;
 	}
 	
+	/**
+	 * Changes the colors of the circles on the game board.
+	 * 
+	 * <p>First checks to see if the paramter's 0 index is either a 0 or a 1.
+	 * Next it getsthe circle object at the coordinate provided with index's 1
+	 * and 2 from the parameter using the {@link #coordCircle} HashMap field.
+	 * Then the color is properly updated. Method assumes that the coordinate
+	 * provided is within the range of the board and that the array is length 3
+	 * and the first index is either a 0 or a 1.</p>
+	 * 
+	 * @author Daniel Shapiro
+	 * @param argArr An integer array, that the 0 index holds either a 0 or a 1.
+	 * 0 means its a white piece and a 1 means its a black piece. Index 1 and
+	 * 2 are the row and column coordinates.
+	 */
 	private void updateBoard(int[] argArr) {
 		
 		// Put the coordinate into a String for the HashMap key
@@ -192,9 +207,7 @@ public class ReversiView extends Application implements Observer {
 			Circle currPiece = this.coordCircle.get(coordStr);
 			currPiece.setFill(Color.BLACK);
 		}
-		
 	}
-	
 	
 	/**
 	 * Instantiates the {@link ReversiModel} class and the
@@ -328,7 +341,18 @@ public class ReversiView extends Application implements Observer {
 		return piece;
 	}
 	
-	// TODO 
+	/**
+	 * Defines what happens when a human user clicks the game board.
+	 * 
+	 * <p>First checks that the user's click was within the game board region.
+	 * If not then the click is ignored. If the user clicked within the valid
+	 * region then the click is converted into integers of row and column that
+	 * is passed into the {@link gameLoop(int row, int col)} method. At the end
+	 * {@link endOfTurn()} method is called.</p>
+	 * 
+	 * @param x A double which is the x coordinate of a mouse click.
+	 * @param y A double which is the y coordinate of a mouse click.
+	 */
 	private void clickEvent(double x, double y) {
 		
 		// [0, 8) px and (359, 368], out of bounds checking
@@ -344,6 +368,44 @@ public class ReversiView extends Application implements Observer {
 		endOfTurn(); // At end of game loop, update score, check if won
 	}
 	
+	/**
+	 * Game Loop of the Reversi Game.
+	 * 
+	 * <p>This is a recursive method that can call itself. First the method
+	 * checks to see if the current turn is the human. If so then it tries to
+	 * place the piece using the
+	 * {@link controller.ReversiController#humandTurn(int row, int col)}
+	 * method. If true was returned from that method then the piece was placed.
+	 * If false was returned then the user clicked in a invalid spot. If the
+	 * piece was placed from the human then the turn is advanced to the
+	 * computer by calling the {controller.ReversiController#nextPlayer()}
+	 * method. After that the gameLoop is called again but with dummy values
+	 * for the computer to run. Dummy values are passed in because when the
+	 * computer runs the computer decides where to place a piece.</p>
+	 * 
+	 * <p>If it is the computer's turn then it first checks to make sure it
+	 * has valid spots to place a piece by calling the
+	 * {controller.ReversiController#isValidSpotsListEmpty()} method. If the
+	 * computer has no valid spots to place a piece then a switch is made to
+	 * the human by calling the {controller.ReversiController#nextPlayer()}
+	 * method. If the computer does have valid spots then the computer runs
+	 * its turn by calling the {controller.ReversiController#computerTurn()}
+	 * method then switching to the human again. After switching to the human
+	 * the loop checks to see if the human would have any valid spots to place
+	 * a piece by using the 
+	 * {controller.ReversiController#isValidSpotsListEmpty()} method. If not
+	 * then the player is switched back to the computer and the game loop is
+	 * called again for the computer.</p>
+	 * 
+	 * <p>At the end of every call for gameLoop. {@link endOfTurn()} is called
+	 * within this method to update the score and check if the game is over.
+	 * Any calling methods should do the same. Method assumes that the
+	 * coordinates that are passed in are valid.</p>
+	 * 
+	 * @author Daniel Shapiro
+	 * @param row An integer that is the current row.
+	 * @param col An integer that is the current column.
+	 */
 	private void gameLoop(int row, int col) {
 		
 		// Make sure that it is the human's turn
@@ -417,10 +479,9 @@ public class ReversiView extends Application implements Observer {
 	 * is titled 'New Game' that hasa {@code .setOnAction()} handler to create
 	 * a new game.</p>
 	 * 
+	 * @author Daniel Shapiro
 	 * @return A MenuBar object that holds a Menu object with 'File' as the
 	 * title and the Menu holds a MenuItem with the 'New Game' title.
-	 * 
-	 * @author Daniel Shapiro
 	 */
 	private MenuBar createMenu() {
 		
@@ -451,11 +512,15 @@ public class ReversiView extends Application implements Observer {
 	/**
 	 * Updates the text label {@link #scoreLabel} field.
 	 * 
-	 * <p> TODO controller methods. </p>
+	 * <p> Calls {@link controller.ReversiController#getHumanScore()} to get the
+	 * current human score. Calls 
+	 * {@link controller.ReversiController#getComputerScore()} to update the
+	 * current computer score. Lastly, the {@link #scoreLabel} text field is
+	 * updated.</p>
+	 * @author Daniel Shapiro
 	 */
 	private void updateScoreLabel() {
 		
-		// TODO
 		// Get the Human (White) score
 		int humanScore = this.controllerObj.getHumanScore();
 		
@@ -470,6 +535,7 @@ public class ReversiView extends Application implements Observer {
 	/**
 	 * Creates and displays an Alert object setting the type, title and message.
 	 * 
+	 * @author Daniel Shapiro
 	 * @param alertType A AlertType enum for the type of Alert object.
 	 * @param title A String, title of the Alert object.
 	 * @param msg A String, the content message of the Alert object.
