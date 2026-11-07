@@ -121,6 +121,8 @@ public class ReversiView extends Application implements Observer {
 			return;
 		}
 		
+		// TODO add in the controller changing color of piece stuff
+		
 	}
 	
 	
