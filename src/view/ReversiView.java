@@ -9,9 +9,11 @@
  */
 
 package view;
+import javafx.animation.PauseTransition;
 import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.stage.Stage;
+import javafx.util.Duration;
 import model.ReversiModel;
 import javafx.scene.Scene;
 import javafx.scene.input.MouseEvent;
@@ -54,6 +56,11 @@ public class ReversiView extends Application implements Observer {
 	 * ReversiController, holds an instance of the controller class.
 	 */
 	private ReversiController controllerObj;
+	
+	/**
+	 * 
+	 */
+	private PauseTransition delay;
 	
 	/**
 	 * Creates, setsup and shows the programStage (Reversi GUI).
@@ -105,13 +112,13 @@ public class ReversiView extends Application implements Observer {
 			return;
 		}
 		
+		createDeplayEvent();
+		
 		programStage.show(); // Show stage
 	}
 	
 	// TODO
 	public void update(Observable o, Object arg) {
-		
-		System.out.println("NOTIFY");
 		
 		// Check to see if arg is a List of Characters
 		if ((arg == null) || (!checkUpdateType(arg))) {
@@ -127,23 +134,15 @@ public class ReversiView extends Application implements Observer {
 		
 		int[] argArr = (int[]) arg;
 		
-		System.out.println(argArr[0] + " " + argArr[1] + " " + argArr[2]);
+		updateBoard(argArr);
 		
-		String coordStr = argArr[1] + " " + argArr[2];
+		// If it is the initial board set up do not need to do rest of load
 		
-		// If the color is white
-		if (argArr[0] == 0) {
-			Circle currPiece = this.coordCircle.get(coordStr);
-			currPiece.setFill(Color.WHITE);
-		}
+	
 		
-		// If the color is black
-		if (argArr[0] == 1) {
-			Circle currPiece = this.coordCircle.get(coordStr);
-			currPiece.setFill(Color.BLACK);
-		}
+		// Always switch to the next player
 		
-		
+		//this.controllerObj.computerTurn();
 	}
 	
 	
@@ -191,16 +190,36 @@ public class ReversiView extends Application implements Observer {
 		return true;
 	}
 	
+	private void updateBoard(int[] argArr) {
+		
+		// Put the coordinate into a String for the HashMap key
+		String coordStr = argArr[1] + " " + argArr[2];
+		
+		// If the color is white
+		if (argArr[0] == 0) {
+			Circle currPiece = this.coordCircle.get(coordStr);
+			currPiece.setFill(Color.WHITE);
+		}
+		
+		// If the color is black
+		if (argArr[0] == 1) {
+			Circle currPiece = this.coordCircle.get(coordStr);
+			currPiece.setFill(Color.BLACK);
+		}
+		
+	}
+	
 	
 	/**
 	 * Instantiates the {@link ReversiModel} class and the
-	 * {@link ReversiController} class and sets it as the {@link #controllerObj}
+	 * {@link ReversiController} class and sets it as the {@link #controllerObj} // edit here
 	 * field.
 	 * 
 	 * <p>If an exception occurs while creating the {@link ReversiModel} class
 	 * then the exception is handled and a pop up is created using the
 	 * {@link createPopUp(AlertType, String, String)} method.</p>
 	 * 
+	 * @author Daniel Shapiro
 	 * @return A boolean, true is no errors occured while setting up the
 	 * {@link ReversiController} class. False that an error occured.
 	 */
@@ -212,7 +231,7 @@ public class ReversiView extends Application implements Observer {
 			
 			this.controllerObj = new ReversiController(modelObj);
 			
-			modelObj.setUpBoard();
+			modelObj.setUpBoard(); // Set up the board/ load it
 		}
 		
 		catch (IOException e1) {
@@ -221,7 +240,7 @@ public class ReversiView extends Application implements Observer {
 			return false;
 		}
 		
-		catch (ClassNotFoundException e1) {
+		catch (ClassNotFoundException e2) {
 			createPopUp(AlertType.ERROR, "ERROR HAS OCCURED", 
 			"Class Not Found Error with the contrsuction of the model.");
 			return false;
@@ -333,7 +352,6 @@ public class ReversiView extends Application implements Observer {
 		
 		// [0, 8) px and (359, 368], out of bounds checking
 		if ( (x < 8) || (y < 8) || (x > 359) || (y > 359) ) {
-			System.out.println("OUT OF BOUNDS");
 			return;
 		}
 		
@@ -341,25 +359,61 @@ public class ReversiView extends Application implements Observer {
 		int row = (int) (y - 8) / 44;
 		int col = (int) (x - 8) / 44;
 		
-		
-		System.out.println("Calc Coord: " + row + " " + col);
-		
-		// Testing turning on the color
-		String coord = row + " " + col;
-		
 		// Make sure that it is the human's turn
-		if (controllerObj.isHumanTurn()) {
+		if (controllerObj.isHumanTurn()) {	
 			
-			System.out.println("SENT IT");
+			boolean wasPiecePlaced = controllerObj.humanTurn(row, col);
 			
-			controllerObj.humanTurn(row, col);
-		}
+			// Ensure that the piece was placed
+			if (wasPiecePlaced) {
+				this.controllerObj.nextPlayer(); // Move to computer turn
+				performComputerMove(); // Player the computer move
+			}
+
+		}	
+	}
+	
+	private void performComputerMove() {
+		delay.play();
+	}
+	
+	private void createDeplayEvent() {
 		
-		// Commented it out since this is the blue from testing
-		//Circle currPiece = this.coordCircle.get(coord);
-		//currPiece.setFill(Color.BLUE);
+		// Create a 1 second delay
+		PauseTransition delay = new PauseTransition(Duration.seconds(1));
+		
+		// Define what the delay must do when it finishes
+		delay.setOnFinished( (event) -> {
+			
+			// If the list is empty go to the human
+			if (this.controllerObj.isValidSpotsListEmpty()) {
+				this.controllerObj.nextPlayer(); // Move to human turn
+				System.out.println("HUMAN TURN");
+			}
+			
+			else {
+				computerMoveLogic();
+			}
+		});
+
+		this.delay = delay; 
 		
 	}
+	
+	private void computerMoveLogic() {
+		
+		this.controllerObj.computerTurn();
+		this.controllerObj.nextPlayer(); // Move to human turn
+		
+		// If the list is empty for the human: computer go again
+		if (this.controllerObj.isValidSpotsListEmpty()) {
+			this.controllerObj.nextPlayer(); // Move back to computer
+			computerMoveLogic(); // Perform the computer move logic again without delay
+		}
+	}
+	
+	
+	
 	
 	/**
 	 * Creates the menu bar that holds a drop down menu for creating a new
