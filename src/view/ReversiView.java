@@ -31,6 +31,7 @@ import javafx.scene.layout.StackPane;
 
 import java.io.IOException;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Observable;
 import java.util.Observer;
 
@@ -110,7 +111,69 @@ public class ReversiView extends Application implements Observer {
 	// TODO
 	public void update(Observable o, Object arg) {
 		
+		// Check to see if arg is a List of Characters
+		if ((arg == null) || (!checkUpdateType(arg))) {
+			// Create the pop up message
+			createPopUp(AlertType.ERROR,
+					"RECEIVED INCORRECT INPUT FROM OBSERVABLE", 
+					"Received improper data for replacement. " +
+					"GUI can not update. Restart Game.");
+			return;
+		}
+		
 	}
+	
+	
+	/**
+	 * Checks to make sure that the input into arg for
+	 * {@link #update(Observable, Object)} is proper format.
+	 * 
+	 * <p>Method is used in {@link #update(Observable, Object)} to ensure
+	 * it is receiving proper data. First it makes sure that it received an
+	 * integer array. Next it makes sure that it is length 3 with the 0th index
+	 * either being a 1 or a 0. Next it checks to see if it is a human turn that
+	 * the 0 index is 0. Lastly it checks that index's 1 and 2 are within the
+	 * range for the 8 x 8 grid that is 0 indexed.</p>
+	 * 
+	 * @author Daniel Shapiro
+	 * @param arg Object that is being checked if it is an integer array.
+	 * @return A boolean, true that arg is an integer array with proper data.
+	 * False  otherwise.
+	 */
+	private boolean checkUpdateType(Object arg) {
+		
+		// Make sure that arg is an instanceof integer array
+		if (!(arg instanceof int[])) {
+			return false;
+		}	
+		
+		// Cast it to an integer array
+		int[] argArr = (int[]) arg;
+		
+		// Ensure that there are 3 numbers in the integer array
+		if (argArr.length != 3) {
+			return false;
+		}
+		
+		// If the first index is not a 0 or a 1
+		if ( (argArr[0] != 0) && (argArr[0] != 1) ) {
+			return false;
+		}
+		
+		// Ensure that if it is the human turn, index 0 is 0
+		if (controllerObj.isHumanTurn() && argArr[0] != 0) {
+			return false;
+		}
+		
+		// Loop to ensure both row and col are within range
+		for (int i = 1; i < 3; ++i) {
+			if ( (argArr[i] < 0) || (argArr[i] > 7) ) {
+				return false;
+			}
+		}	
+		return true;
+	}
+	
 	
 	/**
 	 * Instantiates the {@link ReversiModel} class and the
@@ -264,10 +327,14 @@ public class ReversiView extends Application implements Observer {
 		// Testing turning on the color
 		String coord = row + " " + col;
 		
+		// Make sure that it is the human's turn
+		if (controllerObj.isHumanTurn()) {
+			controllerObj.humanTurn(row, col);
+		}
 		
 		// Commented it out since this is the blue from testing
-		Circle currPiece = this.coordCircle.get(coord);
-		currPiece.setFill(Color.BLUE);
+		//Circle currPiece = this.coordCircle.get(coord);
+		//currPiece.setFill(Color.BLUE);
 		
 	}
 	
