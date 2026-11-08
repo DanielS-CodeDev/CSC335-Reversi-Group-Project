@@ -1,6 +1,6 @@
 /*
  * File: ReversiBoard.java
- * Author Kevin Arguelles
+ * Author: Kevin Arguelles
  */
 package model;
 
@@ -64,6 +64,7 @@ public class ReversiBoard implements Serializable {
 	 * Returns true if the position (i, j) on the board is out of bounds and
 	 * false otherwise.
 	 * 
+	 * @author Kevin Arguelles
 	 * @param i the row index
 	 * @param j the column index
 	 * @return true if the position (i, j) on the board is out of bounds 

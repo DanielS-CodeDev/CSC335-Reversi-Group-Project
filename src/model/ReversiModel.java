@@ -61,12 +61,11 @@ public class ReversiModel extends Observable {
 	 * Initializes the model by setting up the ReversiBoard.
 	 * 
 	 * @author Kevin Arguelles
-	 
 	 */
 	public ReversiModel() {
 		board = new ReversiBoard();
 		
-	}
+	}	
 	
 	/**
 	 * Sets up the internal board for the model. This method will attempt to
@@ -108,6 +107,7 @@ public class ReversiModel extends Observable {
 	 * updating piece is not Piece.EMPTY since that is not a legal operation on
 	 * the board.
 	 * 
+	 * @author Kevin Arguelles
 	 * @param piece the type of piece (Piece.BLACK or Piece.WHITE)
 	 * @param i the row index
 	 * @param j the column index
@@ -201,6 +201,7 @@ public class ReversiModel extends Observable {
 	 * Returns the number of white pieces captured on the board representing the
 	 * player score.
 	 * 
+	 * @author Kevin Arguelles
 	 * @return the number of white pieces captured on the board
 	 */
 	public int getPlayerScore() {
@@ -219,6 +220,7 @@ public class ReversiModel extends Observable {
 	 * Returns the number of black pieces captured on the board representing the
 	 * computer score.
 	 * 
+	 * @author Kevin Arguelles
 	 * @return the number of black pieces captured on the board
 	 */
 	public int getComputerScore() {
@@ -477,6 +479,7 @@ public class ReversiModel extends Observable {
 	 * Gets the best computer move by randomly selecting one of the available
 	 * moves that will capture the most pieces.
 	 * 
+	 * @author Kevin Arguelles
 	 * @throws IllegalStateException if this method is called and it is not the
 	 * computer turn
 	 * @return the best computer move randomly selected from moves that will
@@ -491,6 +494,7 @@ public class ReversiModel extends Observable {
 	 * moves that will capture the most pieces. This version of the method takes
 	 * a Random object which allows for the use of a set seed for testing.
 	 * 
+	 * @author Kevin Arguelles
 	 * @param random a Random object which allows for the use of a set seed for
 	 * testing
 	 * @throws IllegalStateException if this method is called and it is not the
@@ -548,10 +552,9 @@ public class ReversiModel extends Observable {
 	 * within the list of valid spots. Method also works to notify when the
 	 * user has not available spots to place a piece.</p>
 	 * 
+	 * @author Daniel Shapiro
 	 * @param row An integer that represents the row of the board
 	 * @param col An integer that represents the column of the board
-	 * 
-	 * @author Daniel Shapiro
 	 * @return A boolean, true if the user inputed coordinate is within the list
 	 * of valid spots and false if it is not.
 	 */
