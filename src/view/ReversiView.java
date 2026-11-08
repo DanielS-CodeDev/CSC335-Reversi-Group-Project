@@ -62,6 +62,11 @@ public class ReversiView extends Application implements Observer {
 	 */
 	GridPane gameGrid;
 	
+	/**
+	 * Is the program's Stage. Used when we want a new game
+	 */
+	private Stage programStage;
+	
 	
 	/**
 	 * Creates, setsup and shows the programStage (Reversi GUI).
@@ -79,6 +84,7 @@ public class ReversiView extends Application implements Observer {
 	@Override
 	public void start(Stage programStage) {
 		
+		this.programStage = programStage;
 		programStage.setTitle("Reversi"); // Set the window title
 		programStage.setResizable(false); // Can't resize window
 		Scene scene = this.createScene(); // Create the scene
@@ -470,13 +476,15 @@ public class ReversiView extends Application implements Observer {
 	 * {@link #updateScoreLabel()} method. Next the game is checked to see if it
 	 * is over through {@link controller.ReversiController#isGameOver()} method.
 	 * If the game is over then the {@link #gameGrid} is turned off through the
-	 * field. Next the game is checked to see if you tied through the
+	 * field and a saved file is deleted if there was one by calling the
+	 * {@link controller.ReversiController#deleteSavedBoard()} method. Next the
+	 * game is checked to see if you tied through the
 	 * {@link controller.ReversiController#isTie()} method, if you won the game
 	 * or lost through the {@link controller.ReversiController#didHumanWin()} 
 	 * method. Depending on the result of the game a pop up is sent with a
 	 * message by calling the
 	 * {@link #createPopUp(AlertType alertType, String title, String msg)}
-	 * method.
+	 * method. 
 	 * 
 	 * @author Daniel Shapiro
 	 */
@@ -488,6 +496,9 @@ public class ReversiView extends Application implements Observer {
 		if (this.controllerObj.isGameOver()) {
 			
 			this.gameGrid.setDisable(true); // Disable the board
+			
+			// delete a save if there is one
+			this.controllerObj.deleteSavedBoard();
 			
 			// Check to see if human and computer tied
 			if (this.controllerObj.isTie()) {
@@ -513,8 +524,10 @@ public class ReversiView extends Application implements Observer {
 	 * 
 	 * <p>Method is called in the {@link start(Stage)} method. The MenuBar
 	 * holds a Menu object titled 'File' and it holds a MenuItem object that
-	 * is titled 'New Game' that hasa {@code .setOnAction()} handler to create
-	 * a new game.</p>
+	 * is titled 'New Game' that has a {@code .setOnAction()} handler to create
+	 * a new game. Within the handler it creates a new Scene object by calling
+	 * the {@link #createScene} method and set's the new scene to the
+	 * {@link programStage} field.</p>
 	 * 
 	 * @author Daniel Shapiro
 	 * @return A MenuBar object that holds a Menu object with 'File' as the
@@ -533,8 +546,8 @@ public class ReversiView extends Application implements Observer {
 		
 		// Create the handler for newGameOption
 		newGameOption.setOnAction( (event) -> {
-			// TODO
-			System.out.println("TODO: NEW GAME");
+			// Create a new scene and set it
+			this.programStage.setScene(this.createScene());
 		});
 		
 		// Add the menu option to the fileMenu
