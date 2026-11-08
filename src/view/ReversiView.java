@@ -495,6 +495,7 @@ public class ReversiView extends Application implements Observer {
 	 * is passed into the {@link gameLoop(int row, int col)} method. At the end
 	 * {@link endOfTurn()} method is called.</p>
 	 * 
+	 * @author Daniel Shapiro
 	 * @param x A double which is the x coordinate of a mouse click.
 	 * @param y A double which is the y coordinate of a mouse click.
 	 */
