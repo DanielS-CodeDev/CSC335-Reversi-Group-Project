@@ -1,17 +1,8 @@
-/**
- * This program is the GUI of the Reversi game. Contains a 8x8 game grid, a drop
- * down menu to have the option to save the game and also a score display. There
- * are pop up menus for when errors occur or if the user won, lost or tied the
- * game.
- * 
- *  @author Daniel Shapiro
- *  @version 2.0
- */
-
 package view;
 import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.stage.Stage;
+import model.ReversiBoard;
 import model.ReversiModel;
 import javafx.scene.Scene;
 import javafx.scene.input.MouseEvent;
@@ -36,6 +27,15 @@ import java.util.Observer;
 
 import controller.ReversiController;
 
+/**
+ * This program is the GUI of the Reversi game. Contains a 8x8 game grid, a drop
+ * down menu to have the option to save the game and also a score display. There
+ * are pop up menus for when errors occur or if the user won, lost or tied the
+ * game.
+ * 
+ *  @author Daniel Shapiro
+ *  @version 2.0
+ */
 @SuppressWarnings("deprecation") // Suppresses Observer/ Observable warning
 public class ReversiView extends Application implements Observer {
 	
@@ -211,20 +211,19 @@ public class ReversiView extends Application implements Observer {
 	 * Update's the pieces on the board.
 	 * 
 	 * <p>Is called from a class that extends Observable which is the
-	 * {@link ReversiModel} class. First the method checks to make sure that
-	 * the data that is passed into arg is proper format by calling the
-	 * {@link checkUpdateType(Object arg)} metho. If arg is not an int[]
-	 * that holds the proper data then a
+	 * {@link ReversiModel} class. If arg is not a ReversiBoard then a
 	 * {@link #createPopUp(AlertType, String, String)} is created. If the data
-	 * that is passe dis correct then arg is casted to an int array and then 
-	 * {@link #updateBoard(int[]) is called.
+	 * that is passed is correct then arg is casted to an ReversiBoard and then 
+	 * {@link #updateBoard(ReversiBoard)} is called. Assumes that the arg
+	 * ReversiBoard has a valid state of the Reversi game.
 	 * 
 	 * @author Daniel Shapiro
+	 * @auhtor Kevin Arguelles
 	 */
 	public void update(Observable o, Object arg) {
 		
 		// Check to see if arg is a List of Characters
-		if ((arg == null) || (!checkUpdateType(arg))) {
+		if (arg == null || !(arg instanceof ReversiBoard)) {
 			// Create the pop up message
 			this.createPopUp(AlertType.ERROR,
 					"RECEIVED INCORRECT INPUT FROM OBSERVABLE", 
@@ -233,85 +232,39 @@ public class ReversiView extends Application implements Observer {
 			return;
 		}
 		
-		// Cast arg to int[], allowed to due to the check above
-		int[] argArr = (int[]) arg;
-		updateBoard(argArr); // Updated the board
-	}
-	
-	/**
-	 * Checks to make sure that the input into arg for
-	 * {@link #update(Observable, Object)} is proper format.
-	 * 
-	 * <p>Method is used in {@link #update(Observable, Object)} to ensure
-	 * it is receiving proper data. First it makes sure that it received an
-	 * integer array. Next it makes sure that it is length 3 with the 0th index
-	 * either being a 1 or a 0. Lastly it checks that index's 1 and 2 are within
-	 * the range for the 8 x 8 grid that is 0 indexed.</p>
-	 * 
-	 * @author Daniel Shapiro
-	 * @param arg Object that is being checked if it is an integer array.
-	 * @return A boolean, true that arg is an integer array with proper data.
-	 * False  otherwise.
-	 */
-	private boolean checkUpdateType(Object arg) {
-		
-		// Make sure that arg is an instanceof integer array
-		if (!(arg instanceof int[])) {
-			return false;
-		}	
-		
-		// Cast it to an integer array
-		int[] argArr = (int[]) arg;
-		
-		// Ensure that there are 3 numbers in the integer array
-		if (argArr.length != 3) {
-			return false;
-		}
-		
-		// If the first index is not a 0 or a 1
-		if ( (argArr[0] != 0) && (argArr[0] != 1) ) {
-			return false;
-		}
-		
-		// Loop to ensure both row and col are within range
-		for (int i = 1; i < 3; ++i) {
-			if ( (argArr[i] < 0) || (argArr[i] > 7) ) {
-				return false;
-			}
-		}	
-		return true;
+		// Cast arg to Reversiboard, allowed to due to the check above
+		ReversiBoard board = (ReversiBoard) arg;
+		updateBoard(board);
 	}
 	
 	/**
 	 * Changes the colors of the circles on the game board.
 	 * 
-	 * <p>First checks to see if the paramter's 0 index is either a 0 or a 1.
-	 * Next it getsthe circle object at the coordinate provided with index's 1
-	 * and 2 from the parameter using the {@link #coordCircle} HashMap field.
-	 * Then the color is properly updated. Method assumes that the coordinate
-	 * provided is within the range of the board and that the array is length 3
-	 * and the first index is either a 0 or a 1.</p>
+	 * <p>Uses the board representing the state of the Reversi game to update 
+	 * the pieces on the board to the correct color.</p>
 	 * 
 	 * @author Daniel Shapiro
-	 * @param argArr An integer array, that the 0 index holds either a 0 or a 1.
-	 * 0 means its a white piece and a 1 means its a black piece. Index 1 and
-	 * 2 are the row and column coordinates.
+	 * @author Kevin Arguelles
+	 * @param board represents the board for the Reversi game.
 	 */
-	private void updateBoard(int[] argArr) {
+	private void updateBoard(ReversiBoard board) {
 		
 		// Put the coordinate into a String for the HashMap key
-		String coordStr = argArr[1] + " " + argArr[2];
-		
-		// If the color is white
-		if (argArr[0] == 0) {
-			Circle currPiece = this.coordCircle.get(coordStr);
-			currPiece.setFill(Color.WHITE);
-		}
-		
-		// If the color is black
-		if (argArr[0] == 1) {
-			Circle currPiece = this.coordCircle.get(coordStr);
-			currPiece.setFill(Color.BLACK);
+		for (int i = 0; i < 8; i++) {
+			for (int j = 0; j < 8; j++) {
+				String coordStr = i + " " + j;
+				
+				Circle currPiece = this.coordCircle.get(coordStr);
+				char pieceChar = board.pieceAt(i, j);
+				
+				// Only draw in cells that aren't empty
+				if (pieceChar == 'W') {
+					currPiece.setFill(Color.WHITE);
+				} else if (pieceChar == 'B') {
+					currPiece.setFill(Color.BLACK);
+				}
+
+			}
 		}
 	}
 
@@ -322,12 +275,12 @@ public class ReversiView extends Application implements Observer {
 	 * Creates an 8 x 8 GridPane and each cell is 44 x 44 pixels that contains
 	 * a StackPane in each cell that holds a transparent Circle object.
 	 * 
-	 * <p>Method is called in the {@link start(Stage)} method. Method calls the
-	 * {@link createCell()} method to create a single cell. Calls the
-	 * {@link createPiece()} method to create the circle that is added to the
-	 * cell. The background color of the GridPane is set to green. Also 
-	 * the event a mouse is clicked on the board is defined by calling the
-	 * {@link #clickeEvent(double x, double y)}.</p>
+	 * <p>Method is called in the {@link #start(Stage)} method. Method calls the
+	 * {@link #createCell()} method to create a single cell. Calls the
+	 * {@link #createPiece(int row, int col)} method to create the circle that
+	 * is added to the cell. The background color of the GridPane is set to
+	 * green. Also the event a mouse is clicked on the board is defined by
+	 * calling the {@link #clickEvent(double x, double y)}.</p>
 	 * 
 	 * @author Daniel Shapiro
 	 * @return A GridPane object that holds a 8 x 8 grid that holds
@@ -520,7 +473,7 @@ public class ReversiView extends Application implements Observer {
 	 * <p>This is a recursive method that can call itself. First the method
 	 * checks to see if the current turn is the human. If so then it tries to
 	 * place the piece using the
-	 * {@link controller.ReversiController#humandTurn(int row, int col)}
+	 * {@link controller.ReversiController#humanTurn(int row, int col)}
 	 * method. If true was returned from that method then the piece was placed.
 	 * If false was returned then the user clicked in a invalid spot. If the
 	 * piece was placed from the human then the turn is advanced to the

@@ -1,7 +1,3 @@
-/*
- * File: ReversiModel.java
- * Author: Kevin Arguelles
- */
 package model;
 
 import java.io.File;
@@ -91,28 +87,22 @@ public class ReversiModel extends Observable {
 				for (int j = 0; j < 8; j++) {
 					Piece curPiece = pieceAt(i, j);
 					if (curPiece != Piece.EMPTY)
-						notifyChange(curPiece, i, j);
+						notifyChange();
 				}
 			}
 		}
 	}
 	
 	/**
-	 * Notifies the observers of ReversiModel that a piece changed at position
-	 * (i, j) on the board to the piece color. The pieceType element passed to
-	 * the observers is either 0 for white or 1 for black. It is assumed the
-	 * updating piece is not Piece.EMPTY since that is not a legal operation on
-	 * the board.
+	 * Notifies the observers of ReversiModel that the board has changed.
+	 * It is assumed the updating piece is not will become empty since that is
+	 * not a legal operation on the board.
 	 * 
 	 * @author Kevin Arguelles
-	 * @param piece the type of piece (Piece.BLACK or Piece.WHITE)
-	 * @param i the row index
-	 * @param j the column index
 	 */
-	private void notifyChange(Piece piece, int i, int j) {
-		int pieceType = piece == Piece.WHITE ? 0 : 1;
+	private void notifyChange() {
 		setChanged();
-		notifyObservers(new int[]{pieceType, i, j}); 
+		notifyObservers(board); 
 	}
 	
 	/**
@@ -140,9 +130,8 @@ public class ReversiModel extends Observable {
 	
 	/**
 	 * Sets the piece at i, j to the character piece on the board. Also notifies
-	 * any added Observers that the board had a piece placed / flipped at the
-	 * coordinates (i, j). The color of the piece can be deciphered with
-	 * isHumanTurn().
+	 * any added Observers that the board changed. The color of the piece can be
+	 * deciphered with isHumanTurn().
 	 * 
 	 * @author Kevin Arguelles
 	 * @param piece the piece to set position (i, j) to
@@ -152,7 +141,7 @@ public class ReversiModel extends Observable {
 	public void setPiece(Piece piece, int i, int j) {
 		board.setPiece(piece.getValue(), i, j);
 		// Observers should know the coordinates of the change
-		notifyChange(piece, i, j);
+		notifyChange();
 	}
 	
 	/**
@@ -261,8 +250,8 @@ public class ReversiModel extends Observable {
 	 * Returns a list of positions bordering pieces on the board.
 	 * 
 	 * @author Kevin Arguelles
-	 * @return an ArrayList<int[]> of positions bordering pieces placed on the
-	 * board
+	 * @return an {@code ArrayList<int[]>} of positions bordering pieces placed
+	 * on the board
 	 */
 	private ArrayList<int[]> getBorderingSpots() {
 		ArrayList<int[]> borderingSpots = new ArrayList<>();
@@ -280,8 +269,8 @@ public class ReversiModel extends Observable {
 	 * place a piece.
 	 * 
 	 * @author Kevin Arguelles
-	 * @return an ArrayList<int[]> of valid spots on the board for the current
-	 * player to place a piece
+	 * @return an {@code ArrayList<int[]>} of valid spots on the board for the
+	 * current player to place a piece
 	 */
 	public ArrayList<int[]> getValidSpots() {
 		Piece enemyPiece = isHumanTurn() ? Piece.BLACK : Piece.WHITE;

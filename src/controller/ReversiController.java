@@ -1,3 +1,8 @@
+package controller;
+import java.io.IOException;
+import java.util.ArrayList;
+import model.ReversiModel;
+
 /**
  * Class is the Controller for the Reversi game. This class allows a View class
  * to talk to the model through methods that it provides. This class has methods
@@ -7,12 +12,6 @@
  *  @author Daniel Shapiro
  *  @version 1.0
  */
-
-package controller;
-import java.io.IOException;
-import java.util.ArrayList;
-import model.ReversiModel;
-
 public class ReversiController {
 	
 	/**

@@ -1,7 +1,3 @@
-/*
- * File: ReversiBoard.java
- * Author: Kevin Arguelles
- */
 package model;
 
 import java.io.File;

@@ -1,3 +1,11 @@
+package tests;
+import static org.junit.jupiter.api.Assertions.*;
+
+import java.io.IOException;
+import org.junit.jupiter.api.Test;
+import controller.ReversiController;
+import model.ReversiModel;
+
 /**
  * Class is the test suite for testing the {@link ReversiController} class.
  * It tests for both cases when methods have true and false values. Test
@@ -12,15 +20,7 @@
  *  @author Daniel Shapiro
  *  @version 2.0
  */
-
-package tests;
-import static org.junit.jupiter.api.Assertions.*;
-import java.io.IOException;
-import org.junit.jupiter.api.Test;
-import controller.ReversiController;
-import model.ReversiModel;
-
-class ReversiControllerTests {
+public class ReversiControllerTests {
 	
 	/**
 	 * Test Case 1: Tests the {@link controller.ReversiController#isHumanTurn()}
@@ -32,7 +32,7 @@ class ReversiControllerTests {
 	 * handle
 	 */
 	@Test
-	void test1() throws IOException, ClassNotFoundException {
+	public void test1() throws IOException, ClassNotFoundException {
 		ReversiModel model = new ReversiModel();
 		ReversiController controller = new ReversiController(model);
 		controller.deleteSavedBoard(); // delete last save if there is one
@@ -56,7 +56,7 @@ class ReversiControllerTests {
 	 * handle
 	 */
 	@Test
-	void test1_1() throws IOException, ClassNotFoundException {
+	public void test1_1() throws IOException, ClassNotFoundException {
 		ReversiModel model = new ReversiModel();
 		ReversiController controller = new ReversiController(model);
 		controller.deleteSavedBoard(); // delete last save if there is one
@@ -83,7 +83,7 @@ class ReversiControllerTests {
 	 * handle
 	 */
 	@Test
-	void test2() throws IOException, ClassNotFoundException {
+	public void test2() throws IOException, ClassNotFoundException {
 		
 		ReversiModel model = new ReversiModel();
 		ReversiController controller = new ReversiController(model);
@@ -103,7 +103,7 @@ class ReversiControllerTests {
 	 * handle
 	 */
 	@Test
-	void test2_1() throws IOException, ClassNotFoundException {
+	public void test2_1() throws IOException, ClassNotFoundException {
 		
 		ReversiModel model = new ReversiModel();
 		ReversiController controller = new ReversiController(model);
@@ -122,7 +122,7 @@ class ReversiControllerTests {
 	 * handle
 	 */
 	@Test
-	void test3() throws IOException, ClassNotFoundException {
+	public void test3() throws IOException, ClassNotFoundException {
 		ReversiModel model = new ReversiModel();
 		ReversiController controller = new ReversiController(model);
 		controller.deleteSavedBoard(); // delete last save if there is one
@@ -141,7 +141,7 @@ class ReversiControllerTests {
 	 * handle
 	 */
 	@Test
-	void test3_1() throws IOException, ClassNotFoundException {
+	public void test3_1() throws IOException, ClassNotFoundException {
 		ReversiModel model = new ReversiModel();
 		ReversiController controller = new ReversiController(model);
 		controller.deleteSavedBoard(); // delete last save if there is one
@@ -169,7 +169,7 @@ class ReversiControllerTests {
 	 * handle
 	 */
 	@Test
-	void test4() throws IOException, ClassNotFoundException {
+	public void test4() throws IOException, ClassNotFoundException {
 		ReversiModel model = new ReversiModel();
 		ReversiController controller = new ReversiController(model);
 		controller.deleteSavedBoard(); // delete last save if there is one
@@ -190,7 +190,7 @@ class ReversiControllerTests {
 	 * handle
 	 */
 	@Test
-	void test4_1() throws IOException, ClassNotFoundException {
+	public void test4_1() throws IOException, ClassNotFoundException {
 		ReversiModel model = new ReversiModel();
 		ReversiController controller = new ReversiController(model);
 		controller.deleteSavedBoard(); // delete last save if there is one
@@ -212,7 +212,7 @@ class ReversiControllerTests {
 	 * handle
 	 */
 	@Test
-	void test5() throws IOException, ClassNotFoundException {
+	public void test5() throws IOException, ClassNotFoundException {
 		ReversiModel model = new ReversiModel();
 		ReversiController controller = new ReversiController(model);
 		controller.deleteSavedBoard(); // delete last save if there is one
@@ -232,7 +232,7 @@ class ReversiControllerTests {
 	 * handle
 	 */
 	@Test
-	void test5_1() throws IOException, ClassNotFoundException {
+	public void test5_1() throws IOException, ClassNotFoundException {
 		ReversiModel model = new ReversiModel();
 		ReversiController controller = new ReversiController(model);
 		controller.deleteSavedBoard(); // delete last save if there is one
@@ -258,7 +258,7 @@ class ReversiControllerTests {
 	 * handle
 	 */
 	@Test
-	void test6() throws IOException, ClassNotFoundException {
+	public void test6() throws IOException, ClassNotFoundException {
 		ReversiModel model = new ReversiModel();
 		ReversiController controller = new ReversiController(model);
 		controller.deleteSavedBoard(); // delete last save if there is one
@@ -280,7 +280,7 @@ class ReversiControllerTests {
 	 * handle
 	 */
 	@Test
-	void test6_1() throws IOException, ClassNotFoundException {
+	public void test6_1() throws IOException, ClassNotFoundException {
 		ReversiModel model = new ReversiModel();
 		ReversiController controller = new ReversiController(model);
 		controller.deleteSavedBoard(); // delete last save if there is one
@@ -301,7 +301,7 @@ class ReversiControllerTests {
 	 * handle
 	 */
 	@Test
-	void test7() throws IOException, ClassNotFoundException {
+	public void test7() throws IOException, ClassNotFoundException {
 		ReversiModel model = new ReversiModel();
 		ReversiController controller = new ReversiController(model);
 		controller.deleteSavedBoard(); // delete last save if there is one
@@ -324,7 +324,7 @@ class ReversiControllerTests {
 	 * handle
 	 */
 	@Test
-	void test7_1() throws IOException, ClassNotFoundException {
+	public void test7_1() throws IOException, ClassNotFoundException {
 		ReversiModel model = new ReversiModel();
 		ReversiController controller = new ReversiController(model);
 		controller.deleteSavedBoard(); // delete last save if there is one
@@ -349,7 +349,7 @@ class ReversiControllerTests {
 	 * handle
 	 */
 	@Test
-	void test8() throws IOException, ClassNotFoundException {
+	public void test8() throws IOException, ClassNotFoundException {
 		ReversiModel model = new ReversiModel();
 		ReversiController controller = new ReversiController(model);
 		controller.deleteSavedBoard(); // delete last save if there is one
@@ -375,7 +375,7 @@ class ReversiControllerTests {
 	 * handle
 	 */
 	@Test
-	void test8_1() throws IOException, ClassNotFoundException {
+	public void test8_1() throws IOException, ClassNotFoundException {
 		ReversiModel model = new ReversiModel();
 		ReversiController controller = new ReversiController(model);
 		controller.deleteSavedBoard(); // delete last save if there is one
@@ -397,7 +397,7 @@ class ReversiControllerTests {
 	 * handle
 	 */
 	@Test
-	void test9() throws IOException, ClassNotFoundException {
+	public void test9() throws IOException, ClassNotFoundException {
 		ReversiModel model1 = new ReversiModel();
 		ReversiController controller1 = new ReversiController(model1);
 		controller1.deleteSavedBoard(); // delete last save if there is one

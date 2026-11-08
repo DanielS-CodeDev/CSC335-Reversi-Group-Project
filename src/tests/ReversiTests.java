@@ -1,7 +1,3 @@
-/*
- * File: ReversiTests.java
- * Author: Kevin Arguelles, Daniel Shapiro
- */
 package tests;
 
 import static org.junit.Assert.assertThrows;
@@ -518,7 +514,7 @@ public class ReversiTests {
 	}
 	
 	/**
-	 * Tests the {@link model.ReversiModel#getComputerTurn()} method by checking
+	 * Tests the {@link model.ReversiModel#runComputerTurn()} method by checking
 	 * to make sure the score is 3 after a human and computer turn.
 	 * 
 	 * <p>The score is 3 since there is one piece left after the beginning of

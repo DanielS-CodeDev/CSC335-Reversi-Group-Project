@@ -1,3 +1,6 @@
+import javafx.application.Application;
+import view.ReversiView;
+
 /**
  * This is the main class that launches the GUI for the Reversi Game. The
  * Reversi game is a 2 player game. The goal of the game is to have your pieces
@@ -11,10 +14,6 @@
  *  @author Kevin Arguelles
  *  @version 1.0
  */
-
-import javafx.application.Application;
-import view.ReversiView;
-
 public class Reversi {
 	
 	/**
