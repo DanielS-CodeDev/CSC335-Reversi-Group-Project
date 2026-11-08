@@ -5,7 +5,7 @@
  * game.
  * 
  *  @author Daniel Shapiro
- *  @version 1.0
+ *  @version 2.0
  */
 
 package view;
@@ -153,6 +153,60 @@ public class ReversiView extends Application implements Observer {
 	}
 	
 	/**
+	 * Instantiates the {@link ReversiModel} class and the
+	 * {@link ReversiController} class and sets it as the {@link #controllerObj}
+	 * field.
+	 * 
+	 * <p>Creates the classes and added the current instance of ReversiView
+	 * to the observers list for the {@link ReversiModel}.</p>
+	 * 
+	 * @author Daniel Shapiro
+	 * @return A boolean, true is no errors occured while setting up the
+	 * {@link ReversiController} class. False that an error occured.
+	 */
+	private void createController() {
+		ReversiModel modelObj = new ReversiModel();
+		modelObj.addObserver(this); // Add the GUI view as an observer
+		this.controllerObj = new ReversiController(modelObj);
+	}
+	
+	/**
+	 * Set's up the game board by adding the pieces by calling the
+	 * {@link controller.ReversiController#setUpBoard()} method.
+	 * 
+	 * <p>If an exception occurs while creating the board then the exception is
+	 * handled and a pop up is created using the
+	 * {@link createPopUp(AlertType, String, String)} method.</p>
+	 * 
+	 * @author Daniel Shapiro
+	 * @return A boolean, true is no errors occurred while setting up the the
+	 * board. False that an error occurred.
+	 */
+	private boolean setGameBoard() {
+		
+		try {
+			this.controllerObj.setUpBoard(); // Set up the board/ load it
+		}
+		
+		catch (IOException e1) {
+			createPopUp(AlertType.ERROR, "ERROR HAS OCCURED", 
+				"I/O Error with the contrsuction of the model.");
+			return false;
+		}
+		
+		catch (ClassNotFoundException e2) {
+			createPopUp(AlertType.ERROR, "ERROR HAS OCCURED", 
+			"Class Not Found Error with the contrsuction of the model.");
+			return false;
+		}
+		return true;
+	}
+	
+	
+	
+	// -- Update Board --
+	
+	/**
 	 * Update's the pieces on the board.
 	 * 
 	 * <p>Is called from a class that extends Observable which is the
@@ -259,56 +313,9 @@ public class ReversiView extends Application implements Observer {
 			currPiece.setFill(Color.BLACK);
 		}
 	}
+
 	
-	/**
-	 * Instantiates the {@link ReversiModel} class and the
-	 * {@link ReversiController} class and sets it as the {@link #controllerObj}
-	 * field.
-	 * 
-	 * <p>Creates the classes and added the current instance of ReversiView
-	 * to the observers list for the {@link ReversiModel}.</p>
-	 * 
-	 * @author Daniel Shapiro
-	 * @return A boolean, true is no errors occured while setting up the
-	 * {@link ReversiController} class. False that an error occured.
-	 */
-	private void createController() {
-		ReversiModel modelObj = new ReversiModel();
-		modelObj.addObserver(this); // Add the GUI view as an observer
-		this.controllerObj = new ReversiController(modelObj);
-	}
-	
-	/**
-	 * Set's up the game board by adding the pieces by calling the
-	 * {@link controller.ReversiController#setUpBoard()} method.
-	 * 
-	 * <p>If an exception occurs while creating the board then the exception is
-	 * handled and a pop up is created using the
-	 * {@link createPopUp(AlertType, String, String)} method.</p>
-	 * 
-	 * @author Daniel Shapiro
-	 * @return A boolean, true is no errors occurred while setting up the the
-	 * board. False that an error occurred.
-	 */
-	private boolean setGameBoard() {
-		
-		try {
-			this.controllerObj.setUpBoard(); // Set up the board/ load it
-		}
-		
-		catch (IOException e1) {
-			createPopUp(AlertType.ERROR, "ERROR HAS OCCURED", 
-				"I/O Error with the contrsuction of the model.");
-			return false;
-		}
-		
-		catch (ClassNotFoundException e2) {
-			createPopUp(AlertType.ERROR, "ERROR HAS OCCURED", 
-			"Class Not Found Error with the contrsuction of the model.");
-			return false;
-		}
-		return true;
-	}
+	// -- Create Game Board -- 
 	
 	/**
 	 * Creates an 8 x 8 GridPane and each cell is 44 x 44 pixels that contains
@@ -404,6 +411,79 @@ public class ReversiView extends Application implements Observer {
 		
 		return piece;
 	}
+	
+	/**
+	 * Creates the menu bar that holds a drop down menu for creating a new
+	 * game.
+	 * 
+	 * <p>Method is called in the {@link start(Stage)} method. The MenuBar
+	 * holds a Menu object titled 'File' and it holds a MenuItem object that
+	 * is titled 'New Game' that has a {@code .setOnAction()} handler to create
+	 * a new game. Within the handler it first deletes any saves with the
+	 * {@link controller.ReversiController#deleteSavedBoard()} method. Next it 
+	 * creates a new Scene object by calling the {@link #createScene} method and
+	 * set's the new scene to the {@link programStage} field.</p>
+	 * 
+	 * @author Daniel Shapiro
+	 * @return A MenuBar object that holds a Menu object with 'File' as the
+	 * title and the Menu holds a MenuItem with the 'New Game' title.
+	 */
+	private MenuBar createMenu() {
+		
+		// Create the menu bar
+		MenuBar menuBar = new MenuBar();
+		
+		// Create the 'file' menu
+		Menu fileMenu = new Menu("File");
+		
+		// Create the file menu options
+		MenuItem newGameOption = new MenuItem("New Game");
+		
+		// Create the handler for newGameOption
+		newGameOption.setOnAction( (event) -> {
+			
+			// Delete the last save
+			this.controllerObj.deleteSavedBoard();
+			
+			// Create a new scene and set it
+			this.programStage.setScene(this.createScene());
+		});
+		
+		// Add the menu option to the fileMenu
+		fileMenu.getItems().add(newGameOption);
+		
+		// Add the file menu to the menu bar
+		menuBar.getMenus().add(fileMenu);
+		
+		return menuBar;
+	}
+	
+	/**
+	 * Updates the text label {@link #scoreLabel} field.
+	 * 
+	 * <p> Calls {@link controller.ReversiController#getHumanScore()} to get the
+	 * current human score. Calls 
+	 * {@link controller.ReversiController#getComputerScore()} to update the
+	 * current computer score. Lastly, the {@link #scoreLabel} text field is
+	 * updated.</p>
+	 * @author Daniel Shapiro
+	 */
+	private void updateScoreLabel() {
+		
+		// Get the Human (White) score
+		int humanScore = this.controllerObj.getHumanScore();
+		
+		// Get the Computer (Blank) score
+		int computerScore = this.controllerObj.getComputerScore();
+		
+		// Update the score label
+		this.scoreLabel.setText(
+				"White: " + humanScore + " - Black: " + computerScore);
+	}
+	
+	
+	
+	// -- Game -- 
 	
 	/**
 	 * Defines what happens when a human user clicks the game board.
@@ -557,75 +637,6 @@ public class ReversiView extends Application implements Observer {
 			createPopUp(AlertType.INFORMATION, "Message", "You lost!");
 			return;	
 		}
-	}
-	
-	/**
-	 * Creates the menu bar that holds a drop down menu for creating a new
-	 * game.
-	 * 
-	 * <p>Method is called in the {@link start(Stage)} method. The MenuBar
-	 * holds a Menu object titled 'File' and it holds a MenuItem object that
-	 * is titled 'New Game' that has a {@code .setOnAction()} handler to create
-	 * a new game. Within the handler it first deletes any saves with the
-	 * {@link controller.ReversiController#deleteSavedBoard()} method. Next it 
-	 * creates a new Scene object by calling the {@link #createScene} method and
-	 * set's the new scene to the {@link programStage} field.</p>
-	 * 
-	 * @author Daniel Shapiro
-	 * @return A MenuBar object that holds a Menu object with 'File' as the
-	 * title and the Menu holds a MenuItem with the 'New Game' title.
-	 */
-	private MenuBar createMenu() {
-		
-		// Create the menu bar
-		MenuBar menuBar = new MenuBar();
-		
-		// Create the 'file' menu
-		Menu fileMenu = new Menu("File");
-		
-		// Create the file menu options
-		MenuItem newGameOption = new MenuItem("New Game");
-		
-		// Create the handler for newGameOption
-		newGameOption.setOnAction( (event) -> {
-			
-			// Delete the last save
-			this.controllerObj.deleteSavedBoard();
-			
-			// Create a new scene and set it
-			this.programStage.setScene(this.createScene());
-		});
-		
-		// Add the menu option to the fileMenu
-		fileMenu.getItems().add(newGameOption);
-		
-		// Add the file menu to the menu bar
-		menuBar.getMenus().add(fileMenu);
-		
-		return menuBar;
-	}
-	
-	/**
-	 * Updates the text label {@link #scoreLabel} field.
-	 * 
-	 * <p> Calls {@link controller.ReversiController#getHumanScore()} to get the
-	 * current human score. Calls 
-	 * {@link controller.ReversiController#getComputerScore()} to update the
-	 * current computer score. Lastly, the {@link #scoreLabel} text field is
-	 * updated.</p>
-	 * @author Daniel Shapiro
-	 */
-	private void updateScoreLabel() {
-		
-		// Get the Human (White) score
-		int humanScore = this.controllerObj.getHumanScore();
-		
-		// Get the Computer (Blank) score
-		int computerScore = this.controllerObj.getComputerScore();
-		
-		// Update the score label
-		this.scoreLabel.setText(
-				"White: " + humanScore + " - Black: " + computerScore);
 	}
 	
 	/**
