@@ -9,11 +9,9 @@
  */
 
 package view;
-import javafx.animation.PauseTransition;
 import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.stage.Stage;
-import javafx.util.Duration;
 import model.ReversiModel;
 import javafx.scene.Scene;
 import javafx.scene.input.MouseEvent;
@@ -33,7 +31,6 @@ import javafx.scene.layout.StackPane;
 
 import java.io.IOException;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Observable;
 import java.util.Observer;
 
@@ -100,11 +97,37 @@ public class ReversiView extends Application implements Observer {
 		programStage.show(); // Show stage
 	}
 	
+	/**
+	 * Create's the Scene object that has the game board, new game dropdown and
+	 * the score display.
+	 * 
+	 * <p>Calls {@link #createController()} to create the controller class.
+	 * Creates a {@link BorderPane} to be the main Pane. Next a {@link Scene}
+	 * is created. The game 8x8 grid is created by calling the
+	 * {@link #createBoard()} method which is set to the center of the
+	 * {@link BorderPane}. Next the {@link #setGameBoard()} method is called.
+	 * If true is returned then an error occurred loading the board so the 
+	 * program exits. If false is returned nothing happens. Next the save menu
+	 * is created by calling the {@link #createMenu()} method which is set to
+	 * the top of the {@link BorderPane}. Lastly, a Label is created to display
+	 * the current scores. The Label is set to the bottom of the
+	 * {@link BorderPane}. The {@link #updateScoreLabel} is called to load in
+	 * the score. 
+	 * 
+	 * @author Daniel Shapiro
+	 * @return A Scene object that holds the game board, score display and the
+	 * new game drop down.
+	 */
 	private Scene createScene() {
 		
-		this.createController(); // Create the controller
-		BorderPane borderLayout = new BorderPane(); // layout with borderpane
-		Scene scene = new Scene(borderLayout); // Create the scene
+		// Create the controller
+		this.createController();
+		
+		// layout with borderpane
+		BorderPane borderLayout = new BorderPane();
+		
+		// Create the scene
+		Scene scene = new Scene(borderLayout);
 		
 		// Call createBoard to create board
 		this.gameGrid = this.createBoard();
@@ -129,13 +152,26 @@ public class ReversiView extends Application implements Observer {
 		return scene;
 	}
 	
-	// TODO
+	/**
+	 * Update's the pieces on the board.
+	 * 
+	 * <p>Is called from a class that extends Observable which is the
+	 * {@link ReversiModel} class. First the method checks to make sure that
+	 * the data that is passed into arg is proper format by calling the
+	 * {@link checkUpdateType(Object arg)} metho. If arg is not an int[]
+	 * that holds the proper data then a
+	 * {@link #createPopUp(AlertType, String, String)} is created. If the data
+	 * that is passe dis correct then arg is casted to an int array and then 
+	 * {@link #updateBoard(int[]) is called.
+	 * 
+	 * @author Daniel Shapiro
+	 */
 	public void update(Observable o, Object arg) {
 		
 		// Check to see if arg is a List of Characters
 		if ((arg == null) || (!checkUpdateType(arg))) {
 			// Create the pop up message
-			createPopUp(AlertType.ERROR,
+			this.createPopUp(AlertType.ERROR,
 					"RECEIVED INCORRECT INPUT FROM OBSERVABLE", 
 					"Received improper data for replacement. " +
 					"GUI can not update. Restart Game.");
@@ -495,6 +531,11 @@ public class ReversiView extends Application implements Observer {
 		// Check to see if the game is over
 		if (this.controllerObj.isGameOver()) {
 			
+			// If the board is already disabled do not send message again
+			if (this.gameGrid.isDisabled()) {
+				return;
+			}
+			
 			this.gameGrid.setDisable(true); // Disable the board
 			
 			// delete a save if there is one
@@ -525,9 +566,10 @@ public class ReversiView extends Application implements Observer {
 	 * <p>Method is called in the {@link start(Stage)} method. The MenuBar
 	 * holds a Menu object titled 'File' and it holds a MenuItem object that
 	 * is titled 'New Game' that has a {@code .setOnAction()} handler to create
-	 * a new game. Within the handler it creates a new Scene object by calling
-	 * the {@link #createScene} method and set's the new scene to the
-	 * {@link programStage} field.</p>
+	 * a new game. Within the handler it first deletes any saves with the
+	 * {@link controller.ReversiController#deleteSavedBoard()} method. Next it 
+	 * creates a new Scene object by calling the {@link #createScene} method and
+	 * set's the new scene to the {@link programStage} field.</p>
 	 * 
 	 * @author Daniel Shapiro
 	 * @return A MenuBar object that holds a Menu object with 'File' as the
@@ -546,6 +588,10 @@ public class ReversiView extends Application implements Observer {
 		
 		// Create the handler for newGameOption
 		newGameOption.setOnAction( (event) -> {
+			
+			// Delete the last save
+			this.controllerObj.deleteSavedBoard();
+			
 			// Create a new scene and set it
 			this.programStage.setScene(this.createScene());
 		});
@@ -599,10 +645,32 @@ public class ReversiView extends Application implements Observer {
 		popUp.showAndWait(); // Show the pop up
 	}
 	
-	// TODO
+	/**
+	 * Saves the board if the game is not over when window is closed.
+	 * 
+	 * <p>Checks to see if the game is over by calling the
+	 * {@link controller.ReversiController#isGameOver()} method. If the game is
+	 * over then the board is saved by calling the 
+	 * {@link controller.ReversiController#saveBoard()} method. If an exception
+	 * occurs it is caught and a pop up is created by calling the
+	 * {@link #createPopUp} method to display the error message.</p>
+	 * 
+	 * @author Daniel Shapiro
+	 */
 	private void onWindowClose() {
 		
-		System.out.println("TODO: LOAD");
-		
+		// If the game is not over save the game
+		if (!this.controllerObj.isGameOver()) {
+			
+			try {
+				// Try and save the board
+				this.controllerObj.saveBoard();
+			}
+			
+			catch (IOException e) {
+				createPopUp(AlertType.ERROR, "ERROR",
+					"Encountered and error while saving. Can not save game.");
+			}
+		}
 	}
 }
