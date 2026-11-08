@@ -76,6 +76,7 @@ public class ReversiView extends Application implements Observer {
 	 * sets the {@link #scoreLabel} field. Lastly, the event of closing the
 	 * window is defined and the {@link onWindowClose()} method is called.
 	 * 
+	 * @author Daniel Shapiro
 	 * @param programStage A Stage object that is being added to.
 	 */
 	@Override

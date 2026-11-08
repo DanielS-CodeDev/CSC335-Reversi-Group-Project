@@ -98,9 +98,6 @@ public class ReversiModel extends Observable {
 		}
 	}
 	
-	
-	
-	
 	/**
 	 * Notifies the observers of ReversiModel that a piece changed at position
 	 * (i, j) on the board to the piece color. The pieceType element passed to
